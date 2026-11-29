@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="宇樂飛行哩程">
 <title>宇樂的華航飛行哩程</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
@@ -11,33 +15,46 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #app{height:100%;display:flex;flex-direction:column}
-#stage{position:relative;flex:0 0 40%;min-height:230px;background:#9fd8ff}
+#stage{position:relative;flex:0 0 40%;min-height:235px;background:#9fd8ff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#who{position:absolute;left:8px;top:8px;border:0;background:var(--card);color:var(--ink);border-radius:16px;padding:7px 12px;font-weight:600;font-size:15px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-#mapbox{position:absolute;right:8px;top:8px;width:min(46%,210px);background:rgba(255,255,255,.88);border-radius:12px;padding:3px}
+#topbtns{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:54%;z-index:3}
+#topbtns button{border:0;background:rgba(255,255,255,.92);color:#1d2b3a;border-radius:16px;padding:6px 10px;font-weight:700;font-size:13px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+@media (prefers-color-scheme:dark){#topbtns button{background:rgba(27,42,58,.9);color:#f0f6fc}}
+#topbtns button svg{width:15px;height:15px;flex:0 0 auto}
+/* 小地圖：游標靠近(hover)或點擊自動放大 */
+#mapbox{position:absolute;right:8px;top:8px;width:min(42%,196px);background:rgba(255,255,255,.92);border-radius:12px;padding:4px;z-index:5;cursor:pointer;transform-origin:top right;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.22)}
 #mapbox svg{width:100%;display:block}
+#mapbox.big{transform:scale(1.85);box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:15}
+@media(hover:hover){#mapbox:hover{transform:scale(1.85);box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:15}}
+@media(max-width:480px){#mapbox.big{transform:scale(1.75)}}
+@keyframes radarPulse{0%{r:4;opacity:.9}100%{r:13;opacity:0}}
+.rpulse{animation:radarPulse 1.8s infinite ease-out}
 #hud{position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);border-radius:14px;padding:7px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #fly{font-weight:700;font-size:15px}
 .track{position:relative;height:12px;background:var(--line);border-radius:7px;margin-top:5px}
-.track i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:7px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2bb673,#34d399);border-radius:7px}
 .track u{position:absolute;top:-2px;width:4px;height:16px;background:var(--sub);border-radius:2px;opacity:.55}
 #side{flex:1;min-height:0;display:flex;flex-direction:column}
 #content{flex:1;overflow-y:auto;padding:12px 14px 18px;-webkit-overflow-scrolling:touch}
-#tabs{display:flex;background:var(--card);border-top:1px solid var(--line)}
-#tabs button{flex:1;border:0;background:none;color:var(--sub);font-size:12px;font-family:inherit;padding:6px 0}
-#tabs b{display:block;font-size:22px;font-weight:400}#tabs button.on{color:var(--acc);font-weight:700}
+/* 升級版底部導覽列（自訂雙色 SVG 圖示） */
+#tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding:3px 0}
+#tabs button{flex:1;border:0;background:none;color:var(--sub);font-size:11px;font-weight:600;font-family:inherit;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:color .15s}
+#tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+#tabs button .ico-fill{fill:currentColor;opacity:.14;stroke:none}
+#tabs button.on{color:var(--acc);font-weight:800}
+#tabs button.on svg{transform:translateY(-2px) scale(1.08)}
+#tabs button.on .ico-fill{opacity:.25}
 @media(min-width:900px){#app{flex-direction:row}#stage{flex:1}#side{flex:0 0 440px;border-left:1px solid var(--line);flex-direction:column-reverse}#tabs{border-top:0;border-bottom:1px solid var(--line)}}
 .pn{display:none}.pn.on{display:block}
 .card{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .tkc{border:2px dashed var(--acc)}
 h2{font-size:17px;margin:14px 0 6px}.pn>h2:first-child{margin-top:0}
 .sub{color:var(--sub);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.gb{border:3px solid var(--ok);background:rgba(43,182,115,.15);color:var(--ink);border-radius:14px;padding:10px 6px;min-height:56px;font-size:15px;font-family:inherit}
-.gb.r{border-color:var(--bad);background:rgba(229,72,77,.15)}.gb b{display:block;font-size:22px;font-weight:400}
-.btn{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:13px;min-height:48px;font-weight:700;font-size:16px;font-family:inherit;width:100%;margin-top:8px}.btn.g{background:var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.gb{border:3px solid var(--ok);background:rgba(43,182,115,.14);color:var(--ink);border-radius:14px;padding:10px 6px;min-height:56px;font-size:15px;font-family:inherit;font-weight:600;cursor:pointer}
+.gb.r{border-color:var(--bad);background:rgba(229,72,77,.14)}.gb b{display:block;font-size:24px;font-weight:400}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:13px;min-height:48px;font-weight:700;font-size:16px;font-family:inherit;width:100%;margin-top:8px;cursor:pointer}.btn.g{background:var(--line);color:var(--ink)}
 .msg{text-align:center;font-size:17px;min-height:26px;margin:6px 0}
-.bar{height:12px;background:var(--line);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
 input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:3px 0}
 .row{display:flex;gap:8px}.row>*{flex:1}.row input:first-child{flex:0 0 90px}
 .log,.tk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -45,25 +62,148 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:20;padding:16px}
 .ov>div{background:var(--card);border-radius:24px;padding:20px;text-align:center;width:100%;max-width:340px;max-height:90%;overflow-y:auto}.ov .e{font-size:76px}
-.us{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.us button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 4px;font-weight:600;font-size:17px;font-family:inherit}.us b{display:block;font-size:38px;font-weight:400}
+.us{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.us button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 4px;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer}.us b{display:block;font-size:38px;font-weight:400}
+
+/* ---------- 擬真駕駛艙小遊戲樣式 ---------- */
+.cockpit{background:linear-gradient(180deg,#122030 0%,#1d324a 100%);color:#f0f6fc;border-radius:20px;padding:14px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.28);user-select:none;-webkit-user-select:none}
+.cp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cp-head b{font-size:17px}
+.mute-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:4px 10px;font-size:13px;font-family:inherit;cursor:pointer}
+.gauges{display:grid;grid-template-columns:1fr 84px 1fr;gap:8px;align-items:center;margin:8px 0}
+.gauge{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 4px}
+.gauge span{display:block;font-size:11px;color:#9fb2c6;letter-spacing:.5px}
+.gauge b{font-size:18px;font-family:monospace;color:#4ade80}
+/* 動態地平線姿態儀 */
+.horizon{width:84px;height:84px;border-radius:50%;overflow:hidden;position:relative;border:3px solid #64748b;box-shadow:inset 0 0 12px rgba(0,0,0,.6);margin:0 auto;background:#38bdf8}
+.hor-ball{position:absolute;inset:-30px;background:linear-gradient(180deg,#2b9bf0 0%,#7dd3fc 49.5%,#fff 49.5%,#fff 50.5%,#a16207 50.5%,#713f12 100%);transition:transform .08s linear}
+.hor-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hor-mark::before{content:"";width:44px;height:3px;background:#ff7a1a;border-radius:2px;box-shadow:0 0 4px #000}
+.hor-mark::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#ff7a1a;border:2px solid #fff}
+/* 塔台信號燈 */
+.tower{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.42);border-radius:14px;padding:10px 12px;margin:8px 0;border:2px solid rgba(255,255,255,.15);text-align:left;transition:all .2s}
+.tower.go{background:rgba(43,182,115,.22);border-color:#2bb673;box-shadow:0 0 14px rgba(43,182,115,.35)}
+.tower.stop{background:rgba(229,72,77,.22);border-color:#e5484d}
+.tower.warn{background:rgba(245,158,11,.25);border-color:#f59e0b}
+.tower .lamp{font-size:34px;line-height:1;flex:0 0 auto}
+.tower .tmsg{font-size:15px;font-weight:700;line-height:1.3}
+.steps{display:flex;gap:6px;margin:8px 0 12px}
+.steps i{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.16);transition:all .25s}
+.steps i.on{background:#ff9440;box-shadow:0 0 8px #ff9440}
+/* 控制區：左轉右轉 + 實體感油門拉桿 */
+.ctrl-grid{display:grid;grid-template-columns:1fr 126px;gap:12px;align-items:stretch;margin-top:8px}
+.yoke-box{display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:rgba(0,0,0,.28);border-radius:16px;padding:10px;border:1px solid rgba(255,255,255,.1)}
+.yoke-lbl{font-size:12px;color:#9fb2c6}
+.yoke-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.ybtn{border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;font-size:20px;font-weight:700;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;touch-action:none}
+.ybtn span{font-size:12px;margin-top:2px;font-weight:600}
+.ybtn:active,.ybtn.on{background:#3b82f6;border-color:#93c5fd;transform:scale(.96)}
+/* 垂直油門拉桿 */
+.thr-wrap{position:relative;height:170px;background:linear-gradient(180deg,rgba(43,182,115,.32) 0%,rgba(43,182,115,.32) 22%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.55) 100%);border:2px solid rgba(255,255,255,.2);border-radius:18px;touch-action:none;overflow:hidden}
+.thr-zone{position:absolute;top:0;left:0;right:0;height:22%;border-bottom:2px dashed #34d399;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#6ee7b7;pointer-events:none}
+.thr-slot{position:absolute;left:50%;top:22px;bottom:22px;width:10px;margin-left:-5px;background:#0b131d;border-radius:5px;box-shadow:inset 0 0 6px #000;pointer-events:none}
+.thr-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#ff7a1a,#fbbf24,#34d399);border-radius:5px}
+.thr-knob{position:absolute;left:8px;right:8px;bottom:8px;height:46px;background:linear-gradient(180deg,#ff9440,#e05a00);border:2px solid #ffd1a8;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;cursor:grab;pointer-events:none}
+.thr-wrap.ready .thr-knob{background:linear-gradient(180deg,#34d399,#059669);border-color:#a7f3d0}
+.thr-wrap.locked{opacity:.65}
+.start-btn{border:0;border-radius:16px;padding:16px 12px;width:100%;font-size:20px;font-weight:800;font-family:inherit;color:#fff;background:linear-gradient(180deg,#ff9440,#ff6a00);box-shadow:0 5px 0 #b84700;cursor:pointer;margin-top:6px}
+.start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b84700}
+
+/* 7日飛行印章牆 */
+.stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;text-align:center}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 2px;font-size:12px}
+.st b{display:block;font-size:20px;margin:2px 0}
+.st.ok{border-color:var(--ok);background:rgba(43,182,115,.12)}
 </style>
 </head>
 <body>
 <div id="app">
  <div id="stage">
   <canvas id="c"></canvas>
-  <button id="who"></button>
-  <div id="mapbox"><svg id="mm" viewBox="0 0 300 100"><rect width="300" height="100" fill="#bfe3ff" rx="8"/><g fill="#7cc46a"><ellipse cx="37" cy="86" rx="6" ry="14" transform="rotate(15 37 86)"/><ellipse cx="121" cy="73" rx="5" ry="2"/><ellipse cx="162" cy="40" rx="8" ry="10"/><ellipse cx="194" cy="33" rx="10" ry="4"/><ellipse cx="244" cy="21" rx="38" ry="8" transform="rotate(-25 244 21)"/></g><path d="M259 24l-4 5h8z" fill="#fff" stroke="#6a7fa0"/><path id="mrt" d="M29 92Q150 8 280 22" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><path id="mfl" d="M29 92Q150 8 280 22" fill="none" stroke="#ff7a1a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 999"/><text x="44" y="97" font-size="10" fill="#1d2b3a">小港</text><text x="282" y="38" font-size="10" text-anchor="end" fill="#1d2b3a">成田</text><text id="mpl" font-size="16" text-anchor="middle" dominant-baseline="central">✈️</text></svg></div>
+  <div id="topbtns">
+   <button id="who"></button>
+   <button id="camv">🎥 遠景</button>
+   <button id="livv">🎨 標準機</button>
+   <button id="skyv">☀️ 自動天色</button>
+  </div>
+  <div id="mapbox" title="靠近或點擊可放大地圖">
+   <svg id="mm" viewBox="0 0 300 104">
+    <defs>
+     <linearGradient id="msea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+    </defs>
+    <rect width="300" height="104" fill="url(#msea)" rx="8"/>
+    <g stroke="#fff" stroke-opacity=".35" stroke-width=".7">
+     <line x1="0" y1="35" x2="300" y2="35"/><line x1="0" y1="70" x2="300" y2="70"/>
+     <line x1="75" y1="0" x2="75" y2="104"/><line x1="150" y1="0" x2="150" y2="104"/><line x1="225" y1="0" x2="225" y2="104"/>
+    </g>
+    <g fill="#6cc067" stroke="#4da348" stroke-width=".8">
+     <ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/>
+     <ellipse cx="121" cy="73" rx="6" ry="2.5"/>
+     <ellipse cx="162" cy="40" rx="9" ry="10"/>
+     <ellipse cx="194" cy="33" rx="10" ry="4.5"/>
+     <ellipse cx="244" cy="21" rx="38" ry="8.5" transform="rotate(-25 244 21)"/>
+    </g>
+    <path d="M259 24l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/>
+    <path id="mrt" d="M29 92Q150 8 280 22" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path id="mfl" d="M29 92Q150 8 280 22" fill="none" stroke="#ff7a1a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 999"/>
+    <text x="45" y="99" font-size="10" font-weight="700" fill="#0f172a">小港 KHH</text>
+    <text x="288" y="40" font-size="10" font-weight="700" text-anchor="end" fill="#0f172a">成田 NRT</text>
+    <circle id="mpulse" class="rpulse" cx="29" cy="92" r="6" fill="none" stroke="#ff7a1a" stroke-width="2"/>
+    <g id="mpl" transform="translate(29,92)">
+     <path d="M-7 2 L0 -2 L7 2 L0 -8 Z" fill="#1b3f9a" stroke="#fff" stroke-width="1.2"/>
+    </g>
+   </svg>
+  </div>
   <div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i></div></div>
  </div>
  <div id="side">
   <div id="content">
-   <div class="pn on" id="p1"><div class="card"><b id="trip"></b><div class="sub" id="nxt"></div></div><div id="tkban"></div>
-    <div class="card"><b>📒 今天</b><div class="msg" id="tsum"></div><div id="tlog"></div></div><div class="sub">拖曳上方畫面可旋轉視角,點飛機會按喇叭。</div><div class="sub" id="net" style="color:var(--bad)"></div></div>
-   <div class="pn" id="p2"><div class="card"><b>🛫 慢慢開飛機</b><div class="sub">綠燈才能按,太快會停。慢慢按 5 次成功 +10 公里(每天最多 3 次)</div>
-    <div class="msg" id="gmsg">準備好了就按開始</div><div class="bar"><i id="gbar"></i></div><button class="btn" id="gbtn">開始</button></div></div>
+   <div class="pn on" id="p1">
+    <div class="card"><b id="trip"></b><div class="sub" id="nxt"></div></div>
+    <div id="tkban"></div>
+    <div class="card"><b>⚡ 常用快速紀錄</b><div class="sub" style="margin-bottom:8px">點一下直接幫飛機加油或提醒</div><div class="grid" id="qact"></div></div>
+    <div class="card"><b>📒 今天表現</b><div class="msg" id="tsum"></div><div id="tlog"></div></div>
+    <div class="sub">拖曳畫面可旋轉視角；左上可切換「塗裝／天色／跟拍」；靠近或點右上小地圖可放大。</div>
+    <div class="sub" id="net" style="color:var(--bad)"></div>
+   </div>
+   <div class="pn" id="p2">
+    <div class="cockpit">
+     <div class="cp-head">
+      <b>🧑‍✈️ 華航 A321neo 駕駛艙</b>
+      <button class="mute-btn" id="mbtn">🔊 語音開</button>
+     </div>
+     <div class="gauges">
+      <div class="gauge"><span>速度 SPD</span><b id="gspd">0 km/h</b></div>
+      <div class="horizon"><div class="hor-ball" id="hball"></div><div class="hor-mark"></div></div>
+      <div class="gauge"><span>高度 ALT</span><b id="galt">0 ft</b></div>
+     </div>
+     <div class="tower" id="gtow">
+      <span class="lamp" id="glamp">🛫</span>
+      <div class="tmsg" id="gmsg">按下方啟動引擎，耐心等綠燈再「慢慢推油門」穿過光圈！</div>
+     </div>
+     <div class="steps" id="gsteps"><i></i><i></i><i></i><i></i><i></i></div>
+     <button class="start-btn" id="gstart">🛫 啟動引擎出發（+10 公里）</button>
+     <div class="ctrl-grid" id="gctrl" style="display:none">
+      <div class="yoke-box">
+       <div class="yoke-lbl">✈️ 方向操縱桿（壓機翼對準光圈）</div>
+       <div class="yoke-btns">
+        <button class="ybtn" id="yleft">⬅️<span>左轉</span></button>
+        <button class="ybtn" id="yright">➡️<span>右轉</span></button>
+       </div>
+       <div class="yoke-lbl" id="gstage-txt">第 1 / 5 階段：等待起飛</div>
+      </div>
+      <div class="thr-wrap locked" id="thr">
+       <div class="thr-zone">🟢 慢慢推到這</div>
+       <div class="thr-slot"><div class="thr-fill" id="thrfill"></div></div>
+       <div class="thr-knob" id="thrknob">⬆️ 油門</div>
+      </div>
+     </div>
+    </div>
+   </div>
    <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div></div>
-   <div class="pn" id="p4"><div class="card"><b>📒 最近紀錄</b><div id="alog"></div></div></div>
+   <div class="pn" id="p4">
+    <div class="card"><b>🏅 最近 7 天飛行印章</b><div class="sub">每天有往前飛就蓋一顆機長章</div><div class="stamps" id="stamps"></div></div>
+    <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
+   </div>
    <div class="pn" id="p5">
     <h2>➕ 好行為加哩程</h2><div class="grid" id="gd"></div>
     <h2>➖ 要提醒扣哩程</h2><div class="sub" id="fl">飛過的地標不會退回去。</div><div class="grid" id="bd"></div>
@@ -78,11 +218,32 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
     <div class="sub">到站獎勵(依序 6 行)</div><textarea id="er" rows="6"></textarea>
     <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></div>
   </div>
-  <div id="tabs"><button class="on" data-p="1"><b>✈️</b>飛行</button><button data-p="2"><b>🎮</b>遊戲</button><button data-p="3"><b>🎫</b>機票</button><button data-p="4"><b>📒</b>紀錄</button><button data-p="5" id="par"><b>🔒</b>管理(長按)</button></div>
+  <div id="tabs">
+   <button class="on" data-p="1">
+    <svg viewBox="0 0 24 24"><circle class="ico-fill" cx="12" cy="12" r="10"/><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+    <span>飛行</span>
+   </button>
+   <button data-p="2">
+    <svg viewBox="0 0 24 24"><circle class="ico-fill" cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="9"/><path d="M5 12h4l3 2 3-2h4"/><path d="M12 14v7"/></svg>
+    <span>開飛機</span>
+   </button>
+   <button data-p="3">
+    <svg viewBox="0 0 24 24"><rect class="ico-fill" x="3" y="6" width="18" height="12" rx="2"/><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3V9z"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg>
+    <span>機票</span>
+   </button>
+   <button data-p="4">
+    <svg viewBox="0 0 24 24"><rect class="ico-fill" x="4" y="3" width="16" height="18" rx="2"/><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <span>紀錄</span>
+   </button>
+   <button data-p="5" id="par">
+    <svg viewBox="0 0 24 24"><rect class="ico-fill" x="5" y="11" width="14" height="10" rx="2"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+    <span>管理(長按)</span>
+   </button>
+  </div>
  </div>
 </div>
 <div class="ov" id="login"><div>
-<div id="lg1"><h2 style="margin:0">你是誰?</h2><div class="sub">選擇身分登入</div><div class="us" id="us"></div></div>
+<div id="lg1"><h2 style="margin:0">你是誰?</h2><div class="sub">選擇身分登入(預設密碼 0916)</div><div class="us" id="us"></div></div>
 <div id="lg2" style="display:none"><div id="lgn" style="font-size:44px"></div><div class="sub">請輸入 4 位數密碼</div><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:26px;letter-spacing:8px"><div class="msg" id="lge" style="font-size:15px;color:var(--bad)"></div><button class="btn" id="lgo">登入</button><button class="btn g" id="lgb">換人</button></div>
 <div id="lgs" style="display:none"><h2>尚未設定雲端</h2><p class="sub">請把 Firebase 的 firebaseConfig 貼到 index.html 裡的 FIREBASE_CONFIG,再重新上傳。</p></div>
 </div></div>
@@ -114,10 +275,39 @@ let app,auth,db;if(cfgOK){app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);d
 let user=-1;
 const uName=()=>user>=0?USERS[user][1]:"";
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-function beep(f,d,t){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=t||"triangle";o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+
+/* 小地圖點擊放大（手機/平板）＋點外部縮小 */
+$("mapbox").addEventListener("click",e=>{e.stopPropagation();$("mapbox").classList.toggle("big")});
+document.addEventListener("pointerdown",e=>{if(!$("mapbox").contains(e.target))$("mapbox").classList.remove("big")});
+
+/* ---------- 音效、噴射引擎聲與塔台語音 ---------- */
+let actx=null,engGain=null,engFilter=null,engOsc=null,voiceOn=true;
+function ensureAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
+function beep(f,d,t){try{ensureAudio();const o=actx.createOscillator(),g=actx.createGain();o.type=t||"triangle";o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.14,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function chime(){try{ensureAudio();[880,659.25].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.22;o.type="sine";o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.start(t);o.stop(t+.45)})}catch(e){}}
+function engineStart(){try{ensureAudio();if(engGain)return;
+ const buf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ const src=actx.createBufferSource();src.buffer=buf;src.loop=true;
+ engFilter=actx.createBiquadFilter();engFilter.type="bandpass";engFilter.frequency.value=220;engFilter.Q.value=1.2;
+ engGain=actx.createGain();engGain.gain.value=.035;
+ src.connect(engFilter);engFilter.connect(engGain);engGain.connect(actx.destination);src.start();
+ engOsc=actx.createOscillator();const og=actx.createGain();engOsc.type="triangle";engOsc.frequency.value=75;og.gain.value=.025;
+ engOsc.connect(og);og.connect(engGain);engOsc.start();
+ engGain._src=src;
+}catch(e){}}
+function engineSet(lvl){try{if(!engGain||!actx)return;const t=actx.currentTime;
+ engFilter.frequency.setTargetAtTime(200+lvl*680,t,.12);
+ engOsc.frequency.setTargetAtTime(75+lvl*110,t,.12);
+ engGain.gain.setTargetAtTime(voiceOn?(.035+lvl*.085):0,t,.12);
+}catch(e){}}
+function engineStop(){try{if(!engGain)return;engGain._src.stop();engOsc.stop();engGain.disconnect();engGain=null;engFilter=null;engOsc=null}catch(e){}}
+function speak(txt){if(!voiceOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="zh-TW";u.rate=1.02;u.pitch=1.08;speechSynthesis.speak(u)}catch(e){}}
+$("mbtn").onclick=()=>{voiceOn=!voiceOn;$("mbtn").textContent=voiceOn?"🔊 語音開":"🔇 靜音";if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();engineSet(g.on?(g.n/5):0)};
+
 function pop(e,t,p){$("pe").textContent=e;$("pt").textContent=t;$("pp").textContent=p;$("pop").style.display="flex"}
 $("pb").onclick=()=>$("pop").style.display="none";
-/* 登入(帳號:代號@yule.app,密碼:yule-四位數,預設 0916) */
+/* 登入 */
 $("us").innerHTML=USERS.map((u,i)=>'<button data-u="'+i+'"><b>'+u[0]+"</b>"+u[1]+"</button>").join("");
 let pick=-1;
 function step(n){$("lg1").style.display=n===1?"block":"none";$("lg2").style.display=n===2?"block":"none";$("lgs").style.display=n===3?"block":"none";$("lge").textContent=""}
@@ -154,22 +344,38 @@ if(cfgOK){$("login").style.display="flex";
 else{$("login").style.display="flex";step(3)}
 addEventListener("offline",()=>$("net").textContent="目前沒有網路,無法記錄");addEventListener("online",()=>$("net").textContent="");
 /* 分頁 */
-function setTab(p){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",+x.dataset.p===p));document.querySelectorAll(".pn").forEach(x=>x.classList.toggle("on",x.id==="p"+p));$("content").scrollTop=0}
+function setTab(p){
+ if(p!==2&&g.on)stopGame();
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",+x.dataset.p===p));
+ document.querySelectorAll(".pn").forEach(x=>x.classList.toggle("on",x.id==="p"+p));
+ $("content").scrollTop=0
+}
 document.querySelectorAll("#tabs button").forEach(b=>{if(b.id!=="par")b.onclick=()=>setTab(+b.dataset.p)});
 let ht;$("par").addEventListener("pointerdown",()=>{ht=setTimeout(()=>setTab(5),900)});["pointerup","pointerleave"].forEach(e=>$("par").addEventListener(e,()=>clearTimeout(ht)));
 
-/* ---------- 3D ---------- */
+/* ---------- 3D 場景與日夜天色系統 ---------- */
 const T=THREE;let R;
 try{R=new T.WebGLRenderer({canvas:$("c"),antialias:true})}catch(e){pop("😢","此裝置不支援 3D","請換一個瀏覽器試試")}
-const scene=new T.Scene();scene.background=new T.Color(0x9fd8ff);scene.fog=new T.Fog(0x9fd8ff,60,150);
-const cam=new T.PerspectiveCamera(55,1,.1,300);
-scene.add(new T.HemisphereLight(0xffffff,0x77aa66,.95));const sun=new T.DirectionalLight(0xffffff,.7);sun.position.set(20,40,20);scene.add(sun);
+const scene=new T.Scene();scene.background=new T.Color(0x9fd8ff);scene.fog=new T.Fog(0x9fd8ff,60,155);
+const cam=new T.PerspectiveCamera(55,1,.1,320);
+const hemi=new T.HemisphereLight(0xffffff,0x77aa66,.95);scene.add(hemi);
+const sun=new T.DirectionalLight(0xffffff,.85);sun.position.set(22,42,24);scene.add(sun);
 const M=c=>new T.MeshLambertMaterial({color:c});
+const PM=(c,sh)=>new T.MeshPhongMaterial({color:c,shininess:sh||65,specular:0x555555,side:T.DoubleSide});
 const add=(m,x,y,z,p)=>{m.position.set(x,y,z);(p||scene).add(m);return m};
-const box=(w,h,d,c,x,y,z,p)=>add(new T.Mesh(new T.BoxGeometry(w,h,d),M(c)),x,y,z,p);
-const cyl=(a,b,h,c,x,y,z,p)=>add(new T.Mesh(new T.CylinderGeometry(a,b,h,18),M(c)),x,y,z,p);
-const ball=(r,c,x,y,z,p)=>add(new T.Mesh(new T.SphereGeometry(r,12,10),M(c)),x,y,z,p);
-const sea=add(new T.Mesh(new T.PlaneGeometry(400,300),M(0x2f8fd6)),0,-.1,0);sea.rotation.x=-Math.PI/2;
+const box=(w,h,d,c,x,y,z,p,mat)=>add(new T.Mesh(new T.BoxGeometry(w,h,d),mat||M(c)),x,y,z,p);
+const cyl=(a,b,h,c,x,y,z,p,mat)=>add(new T.Mesh(new T.CylinderGeometry(a,b,h,24),mat||M(c)),x,y,z,p);
+const ball=(r,c,x,y,z,p,mat)=>add(new T.Mesh(new T.SphereGeometry(r,16,12),mat||M(c)),x,y,z,p);
+const seaMat=M(0x2f8fd6);
+const sea=add(new T.Mesh(new T.PlaneGeometry(420,320),seaMat),0,-.1,0);sea.rotation.x=-Math.PI/2;
+
+/* 星空粒子（夜景顯示） */
+const starGeo=new T.BufferGeometry(),starPos=[];
+for(let i=0;i<260;i++){starPos.push((Math.random()-.5)*260,32+Math.random()*65,(Math.random()-.5)*220)}
+starGeo.setAttribute("position",new T.Float32BufferAttribute(starPos,3));
+const stars=new T.Points(starGeo,new T.PointsMaterial({color:0xffffff,size:.65,transparent:true,opacity:.9}));
+stars.visible=false;scene.add(stars);
+
 function isl(x,z,sx,sz,r){const g=new T.Group();const a=cyl(1,1.05,.5,0xf2dfa0,0,0,0,g);a.scale.set(sx+.8,1,sz+.8);const b=cyl(1,1,.7,0x6fbf5f,0,.2,0,g);b.scale.set(sx,1,sz);g.position.set(x,0,z);g.rotation.y=r||0;scene.add(g);return g}
 const tw=isl(-44,22,6,16,.25);[[-1,-5],[1,0],[0,6]].forEach(a=>add(new T.Mesh(new T.ConeGeometry(2.2,5,8),M(0x4f8f4a)),a[0]*2,3,a[1]*2,tw));
 box(8,.15,1.4,0x555555,-46,.4,22);box(1.6,5,1.6,0xcfd8e3,-49,2.8,26);box(3,1,3,0x4aa3df,-49,5.6,26);
@@ -181,33 +387,243 @@ const curve=new T.CatmullRomCurve3(P);
 const kmU=k=>{k=Math.max(0,Math.min(TOT,k));let i=0;while(i<5&&k>=MS[i+1].k)i++;return(i+(k-MS[i].k)/(MS[i+1].k-MS[i].k))/6};
 const uKm=u=>{const i=Math.min(5,Math.floor(u*6));return MS[i].k+(u*6-i)*(MS[i+1].k-MS[i].k)};
 const dots=[];for(let i=0;i<=100;i++){const u=i/100,d=ball(.3,0xffffff,0,0,0);d.position.copy(curve.getPoint(u));d.userData.k=uKm(u);dots.push(d)}
-for(let i=0;i<14;i++){const g=new T.Group();[[0,0,0,2.4],[2.2,-.3,.5,1.7],[-2.2,-.2,-.4,1.8]].forEach(a=>ball(a[3],0xffffff,a[0],a[1],a[2],g));g.position.set(-70+Math.random()*140,8+Math.random()*14+(Math.random()<.5?10:0),-50+Math.random()*80);scene.add(g)}
-function label(t){const cv=document.createElement("canvas");cv.width=340;cv.height=96;const x=cv.getContext("2d");x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(4,4,332,88,28):x.rect(4,4,332,88);x.fill();x.fillStyle="#1d2b3a";x.font="bold 38px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(t,170,50);
- const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true}));s.scale.set(9,2.5,1);return s}
+const cloudMat=M(0xffffff);
+for(let i=0;i<14;i++){const g=new T.Group();[[0,0,0,2.4],[2.2,-.3,.5,1.7],[-2.2,-.2,-.4,1.8]].forEach(a=>ball(a[3],0xffffff,a[0],a[1],a[2],g,cloudMat));g.position.set(-70+Math.random()*140,8+Math.random()*14+(Math.random()<.5?10:0),-50+Math.random()*80);scene.add(g)}
+function label(t){const cv=document.createElement("canvas");cv.width=360;cv.height=100;const x=cv.getContext("2d");x.shadowColor="rgba(0,0,0,.22)";x.shadowBlur=10;x.shadowOffsetY=4;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(8,8,344,82,26):x.rect(8,8,344,82);x.fill();x.shadowColor="transparent";x.fillStyle="#1d2b3a";x.font="bold 38px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(t,180,50);
+ const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true}));s.scale.set(9.2,2.6,1);return s}
 MS.forEach((m,i)=>add(label(m.e+m.n+" "+m.k),P[i].x,P[i].y+(i%6?5:6),P[i].z));
-/* 華航 A321neo */
-const LM=(c,d)=>new T.MeshLambertMaterial({color:c,side:T.DoubleSide});
-function wing(s,c){const sh=new T.Shape();sh.moveTo(.65,1.2);sh.lineTo(4.9,-1.15);sh.lineTo(4.9,-1.85);sh.lineTo(.65,-1);sh.closePath();
- const g=new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false});g.rotateX(Math.PI/2);const grp=new T.Group();
- [1,-1].forEach(d=>{const m=new T.Mesh(g,LM(c));m.scale.set(d*s,s,s);grp.add(m)});return grp}
+
+/* ---------- 升級版 華航 A321neo（含3種彩繪塗裝＋日夜發光窗＋落地燈＋接地煙） ---------- */
+function wing(s,c){const sh=new T.Shape();sh.moveTo(.65,1.2);sh.lineTo(4.95,-1.15);sh.lineTo(4.95,-1.85);sh.lineTo(.65,-1);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.13,bevelEnabled:false});g.rotateX(Math.PI/2);const grp=new T.Group();
+ [1,-1].forEach(d=>{const m=new T.Mesh(g,PM(c,55));m.scale.set(d*s,s,s);grp.add(m)});return grp}
 const pl=new T.Group();
-const fus=cyl(.75,.75,8,0xffffff,0,0,0,pl);fus.rotation.x=Math.PI/2;
-const belly=new T.Mesh(new T.CylinderGeometry(.77,.77,8,24,1,true,-1.35,2.7),LM(0x4766c9));belly.rotation.x=Math.PI/2;pl.add(belly);
-const tail=cyl(.75,.2,3,0xffffff,0,0,-5.5,pl);tail.rotation.x=Math.PI/2;
-const nz=ball(.75,0xffffff,0,0,4,pl);nz.scale.z=1.6;box(.55,.12,.35,0x2a3550,0,.36,4.75,pl);
-[-1,1].forEach(s=>{box(.02,.1,6.4,0x33405c,s*.73,.2,.4,pl);
- const e=cyl(.42,.4,1.6,0xc9d0da,s*1.9,-.62,1.1,pl);e.rotation.x=Math.PI/2;const f=cyl(.3,.3,.1,0x3c414d,s*1.9,-.62,1.93,pl);f.rotation.x=Math.PI/2;box(.12,.4,.7,0xaab2be,s*1.9,-.35,.7,pl)});
-const tx=document.createElement("canvas");tx.width=512;tx.height=64;const tc=tx.getContext("2d");tc.fillStyle="#1b3f9a";tc.font="italic bold 46px sans-serif";tc.textAlign="center";tc.textBaseline="middle";tc.fillText("CHINA AIRLINES",256,34);
-const tmap=new T.CanvasTexture(tx);
-[1,-1].forEach(s=>{const t=new T.Mesh(new T.PlaneGeometry(3.6,.45),new T.MeshBasicMaterial({map:tmap,transparent:true}));t.position.set(s*.6,.5,1.9);t.rotation.y=s*Math.PI/2;pl.add(t)});
-const wg=wing(1,0xe3eaf2);wg.position.set(0,-.25,.4);pl.add(wg);
-[1,-1].forEach(s=>{const sk=box(.08,.95,.75,0x4766c9,s*4.95,.25,-1.45,pl);sk.rotation.z=s*.18});
-const sh=new T.Shape();sh.moveTo(-4.2,.6);sh.lineTo(-5.6,3);sh.lineTo(-6.2,3);sh.lineTo(-6,.5);sh.closePath();
-const fin=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false}),LM(0xf3f0fb));fin.rotation.y=-Math.PI/2;fin.position.x=.06;pl.add(fin);
-const st=wing(.42,0xe3eaf2);st.position.set(0,.2,-6.2);pl.add(st);
-[1,-1].forEach(s=>{const fl=new T.Group();for(let i=0;i<5;i++){const a=i*Math.PI*2/5,p=ball(.2,0xe8607f,Math.cos(a)*.22,Math.sin(a)*.22,0,fl);p.scale.z=.25}ball(.1,0xa8284a,0,0,0,fl);fl.rotation.y=s*Math.PI/2;fl.position.set(s*.07,1.95,-5.4);fl.scale.setScalar(1.3);pl.add(fl)});
+const fusMat=PM(0xffffff,85),bellyMat=PM(0x3b5bc2,70),finMat=PM(0xf3f0fb,65),skMat=PM(0x3b5bc2,70);
+const fus=cyl(.75,.75,8.2,0xffffff,0,0,0,pl,fusMat);fus.rotation.x=Math.PI/2;
+const belly=new T.Mesh(new T.CylinderGeometry(.768,.768,8.2,28,1,true,-1.32,2.64),bellyMat);belly.rotation.x=Math.PI/2;pl.add(belly);
+const tail=cyl(.75,.2,3.1,0xffffff,0,0,-5.6,pl,fusMat);tail.rotation.x=Math.PI/2;
+const nz=ball(.75,0xffffff,0,0,4.08,pl,fusMat);nz.scale.z=1.62;
+const radome=ball(.28,0xf8fafc,0,.74,-1.5,pl,PM(0xf8fafc,75));radome.scale.set(.75,.48,2.4);
+
+/* A321neo 招牌「黑眼罩」(Zorro Mask) 駕駛艙 */
+const maskMat=PM(0x111827,120),glassMat=PM(0x38bdf8,140);
+const maskC=box(.56,.22,.16,0x111827,0,.32,4.78,pl,maskMat);maskC.rotation.x=-.35;
+const glC=box(.44,.12,.04,0x38bdf8,0,.33,4.86,pl,glassMat);glC.rotation.x=-.35;
+[-1,1].forEach(s=>{
+ const ms=box(.42,.20,.14,0x111827,s*.40,.27,4.55,pl,maskMat);ms.rotation.y=s*.72;ms.rotation.x=-.2;
+ const gs=box(.30,.11,.04,0x38bdf8,s*.43,.28,4.58,pl,glassMat);gs.rotation.y=s*.72;gs.rotation.x=-.2;
+});
+
+/* 動態產生客艙小窗＋彩繪貼圖（支援 3 種塗裝 × 日夜模式） */
+const LIVERIES=[
+ {id:"std",label:"🎨 標準機",fus:0xffffff,belly:0x3b5bc2,fin:0xf3f0fb,sk:0x3b5bc2,reg:"B-18101",title:"CHINA AIRLINES"},
+ {id:"magpie",label:"🐦 藍鵲號",fus:0xf8fafc,belly:0x1e3a8a,fin:0x1e3a8a,sk:0xf59e0b,reg:"B-18908",title:"CHINA AIRLINES"},
+ {id:"pika",label:"⚡ 皮卡丘",fus:0xfdf4ff,belly:0x7e22ce,fin:0x6b21a8,sk:0xfacc15,reg:"B-18101",title:"POKÉMON JET"}
+];
+let curLiv=parseInt(localStorage.getItem("yule_liv")||"0")%LIVERIES.length;
+let skyMode=parseInt(localStorage.getItem("yule_sky")||"0")%4; // 0:自動 1:白天 2:黃昏 3:夜景
+let isNight=false;
+
+function makeCabinTex(flip,livId,night){
+ const cv=document.createElement("canvas");cv.width=1024;cv.height=120;const x=cv.getContext("2d");
+ if(flip){x.translate(1024,0);x.scale(-1,1)}
+ /* 彩繪裝飾層 */
+ if(livId==="magpie"){
+  const gr=x.createLinearGradient(120,0,980,0);gr.addColorStop(0,"rgba(30,58,138,0)");gr.addColorStop(.5,"rgba(37,99,235,.55)");gr.addColorStop(1,"rgba(15,23,42,.9)");
+  x.fillStyle=gr;x.beginPath();x.moveTo(150,110);x.quadraticCurveTo(560,65,1010,20);x.lineTo(1010,120);x.closePath();x.fill();
+  x.strokeStyle="#f59e0b";x.lineWidth=4;x.beginPath();x.moveTo(260,100);x.quadraticCurveTo(640,68,990,34);x.stroke();
+ }else if(livId==="pika"){
+  const gr=x.createLinearGradient(0,0,1024,0);gr.addColorStop(0,"rgba(244,114,182,.35)");gr.addColorStop(.5,"rgba(168,85,247,.55)");gr.addColorStop(1,"rgba(99,102,241,.75)");
+  x.fillStyle=gr;x.fillRect(0,62,1024,58);
+  /* 閃電與星星裝飾 */
+  [210,390,640,760].forEach(sx=>{
+   x.fillStyle="#facc15";x.beginPath();x.moveTo(sx,66);x.lineTo(sx-12,86);x.lineTo(sx-2,86);x.lineTo(sx-10,108);x.lineTo(sx+14,82);x.lineTo(sx+3,82);x.closePath();x.fill();
+  });
+  [300,520,860].forEach(bx=>{
+   x.fillStyle="#ef4444";x.beginPath();x.arc(bx,88,12,Math.PI,0);x.fill();
+   x.fillStyle="#fff";x.beginPath();x.arc(bx,88,12,0,Math.PI);x.fill();
+   x.strokeStyle="#1e293b";x.lineWidth=2.5;x.beginPath();x.arc(bx,88,12,0,Math.PI*2);x.stroke();
+   x.beginPath();x.moveTo(bx-12,88);x.lineTo(bx+12,88);x.stroke();
+   x.fillStyle="#fff";x.beginPath();x.arc(bx,88,3.5,0,Math.PI*2);x.fill();x.stroke();
+  });
+ }
+ /* 前後艙門與逃生門框 */
+ x.strokeStyle=night?"rgba(148,163,184,.7)":"rgba(80,100,130,.75)";x.lineWidth=3;
+ [54,500,565,935].forEach(dx=>{
+  x.strokeRect(dx,18,32,74);
+  x.fillStyle=night?"#fde047":"#2a3b55";x.beginPath();x.roundRect?x.roundRect(dx+9,28,14,18,6):x.rect(dx+9,28,14,18);x.fill();
+ });
+ /* 28 扇獨立橢圓客艙小窗（夜晚透出暖黃光） */
+ for(let i=0;i<28;i++){
+  const wx=110+i*28;
+  if(wx>488&&wx<605)continue;
+  x.fillStyle=night?"#fde047":"#1e293b";x.beginPath();x.ellipse(wx,44,7,11,0,0,Math.PI*2);x.fill();
+  if(!night){x.fillStyle="rgba(186,230,253,.45)";x.beginPath();x.ellipse(wx-2,40,2.5,4,0,0,Math.PI*2);x.fill()}
+ }
+ const lv=LIVERIES.find(v=>v.id===livId)||LIVERIES[0];
+ x.fillStyle=livId==="pika"?"#fef08a":"#1e3a8a";x.font="bold 22px sans-serif";x.fillText(lv.reg,800,86);
+ return new T.CanvasTexture(cv);
+}
+const cabMats=[new T.MeshBasicMaterial({transparent:true,depthWrite:false}),new T.MeshBasicMaterial({transparent:true,depthWrite:false})];
+[1,-1].forEach((s,idx)=>{
+ const wStrip=new T.Mesh(new T.PlaneGeometry(7.2,.54),cabMats[idx]);
+ wStrip.position.set(s*.756,.11,.05);wStrip.rotation.y=s*Math.PI/2;pl.add(wStrip);
+});
+
+const titleMat=new T.MeshBasicMaterial({transparent:true});
+function updateTitleTex(txt,col){
+ const tx=document.createElement("canvas");tx.width=512;tx.height=64;const tc=tx.getContext("2d");
+ tc.fillStyle=col||"#1b3f9a";tc.font="italic bold 44px sans-serif";tc.textAlign="center";tc.textBaseline="middle";tc.fillText(txt,256,34);
+ if(titleMat.map)titleMat.map.dispose();
+ titleMat.map=new T.CanvasTexture(tx);titleMat.needsUpdate=true;
+}
+[1,-1].forEach(s=>{const t=new T.Mesh(new T.PlaneGeometry(3.5,.42),titleMat);t.position.set(s*.63,.51,1.95);t.rotation.y=s*Math.PI/2;pl.add(t)});
+
+/* 主翼 ＋ 翼尖小翼 ＋ 翼下整流罩 */
+const wg=wing(1,0xe6edf5);wg.position.set(0,-.25,.4);pl.add(wg);
+[1,-1].forEach(s=>{
+ const sk=box(.08,.98,.78,0x3b5bc2,s*5.0,.26,-1.45,pl,skMat);sk.rotation.z=s*.18;
+ [[2.1,-.42,-.45],[3.15,-.38,-.88],[4.1,-.34,-1.28]].forEach(fp=>{
+  const pod=cyl(.08,.04,.95,0xdbe4ef,s*fp[0],fp[1],fp[2],pl,PM(0xdbe4ef,40));pod.rotation.x=Math.PI/2;
+ });
+});
+
+/* 加大版 A321neo 雙渦輪引擎 ＋ 旋轉螺旋紋 */
+function makeSpinnerTex(){
+ const cv=document.createElement("canvas");cv.width=128;cv.height=128;const x=cv.getContext("2d");
+ x.fillStyle="#1f2937";x.fillRect(0,0,128,128);
+ x.strokeStyle="#ffffff";x.lineWidth=14;x.lineCap="round";x.beginPath();
+ for(let a=0;a<Math.PI*3.4;a+=.15){const r=a*4.8;const px=64+Math.cos(a)*r,py=64+Math.sin(a)*r;a===0?x.moveTo(px,py):x.lineTo(px,py)}
+ x.stroke();return new T.CanvasTexture(cv);
+}
+const spinMat=new T.MeshBasicMaterial({map:makeSpinnerTex()});
+const spinners=[];
+[-1,1].forEach(s=>{
+ const ex=s*1.92,ey=-.66,ez=1.12;
+ const nac=cyl(.50,.46,1.85,0xd1d8e0,ex,ey,ez,pl,PM(0xd1d8e0,80));nac.rotation.x=Math.PI/2;
+ const lip=new T.Mesh(new T.TorusGeometry(.48,.045,10,24),PM(0xe2e8f0,110));lip.position.set(ex,ey,ez+.92);pl.add(lip);
+ const fan=cyl(.43,.43,.08,0x1e293b,ex,ey,ez+.86,pl);fan.rotation.x=Math.PI/2;
+ const sp=new T.Mesh(new T.CircleGeometry(.22,18),spinMat);sp.position.set(ex,ey,ez+.92);pl.add(sp);spinners.push(sp);
+ const noz=cyl(.34,.28,.45,0x475569,ex,ey,ez-1.05,pl,PM(0x475569,60));noz.rotation.x=Math.PI/2;
+ box(.14,.44,.9,0xaab2be,ex,-.34,.75,pl,PM(0xaab2be,50));
+});
+
+/* 垂直尾翼 ＋ 華航紅梅花 ＋ 水平尾翼 */
+const sh=new T.Shape();sh.moveTo(-4.2,.6);sh.lineTo(-5.6,3.1);sh.lineTo(-6.25,3.1);sh.lineTo(-6.05,.5);sh.closePath();
+const fin=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false}),finMat);fin.rotation.y=-Math.PI/2;fin.position.x=.06;pl.add(fin);
+const st=wing(.42,0xe6edf5);st.position.set(0,.2,-6.25);pl.add(st);
+const plumGrp=new T.Group();pl.add(plumGrp);
+[1,-1].forEach(s=>{const fl=new T.Group();for(let i=0;i<5;i++){const a=i*Math.PI*2/5,p=ball(.2,0xe8607f,Math.cos(a)*.22,Math.sin(a)*.22,0,fl);p.scale.z=.25}ball(.1,0xa8284a,0,0,0,fl);fl.rotation.y=s*Math.PI/2;fl.position.set(s*.07,1.98,-5.45);fl.scale.setScalar(1.32);plumGrp.add(fl)});
+
+/* 航空燈光（左紅右綠航行燈 ＋ 雙閃頻閃燈 ＋ 防撞燈） */
+const navL=ball(.13,0xff1e1e,5.08,.22,-1.45,pl,new T.MeshBasicMaterial({color:0xff1e1e}));
+const navR=ball(.13,0x1eff55,-5.08,.22,-1.45,pl,new T.MeshBasicMaterial({color:0x1eff55}));
+const strL=ball(.18,0xffffff,5.04,.24,-1.72,pl,new T.MeshBasicMaterial({color:0xffffff}));
+const strR=ball(.18,0xffffff,-5.04,.24,-1.72,pl,new T.MeshBasicMaterial({color:0xffffff}));
+const bcnT=ball(.13,0xff2222,0,.80,.35,pl,new T.MeshBasicMaterial({color:0xff2222}));
+const bcnB=ball(.13,0xff2222,0,-.80,-.35,pl,new T.MeshBasicMaterial({color:0xff2222}));
+
+/* 白色落地燈光束 (Landing Lights) */
+const landLights=new T.Group();pl.add(landLights);
+const beamMat=new T.MeshBasicMaterial({color:0xfffbeb,transparent:true,opacity:.26,side:T.DoubleSide,depthWrite:false});
+[[-.95,-.25,2.5],[.95,-.25,2.5],[0,-.85,4.1]].forEach(lp=>{
+ const cone=new T.Mesh(new T.ConeGeometry(.75,4.6,12,1,true),beamMat);
+ cone.rotation.x=-Math.PI/2;cone.position.set(lp[0],lp[1],lp[2]+2.3);landLights.add(cone);
+ ball(.12,0xffffff,lp[0],lp[1],lp[2],landLights,new T.MeshBasicMaterial({color:0xffffff}));
+});
+
+/* 可自動收放起落架 */
+const gearGrp=new T.Group();pl.add(gearGrp);
+const tireMat=M(0x1f2937),strutMat=PM(0xcbd5e1,80);
+cyl(.05,.05,.62,0xcbd5e1,0,-.95,3.5,gearGrp,strutMat);
+[-.09,.09].forEach(ox=>{const w=cyl(.14,.14,.07,0x1f2937,ox,-1.25,3.5,gearGrp,tireMat);w.rotation.z=Math.PI/2});
+[-1,1].forEach(s=>{
+ cyl(.06,.06,.70,0xcbd5e1,s*1.25,-.92,-.25,gearGrp,strutMat);
+ [-.12,.12].forEach(ox=>{const w=cyl(.18,.18,.09,0x1f2937,s*1.25+ox,-1.26,-.25,gearGrp,tireMat);w.rotation.z=Math.PI/2});
+});
+let gearDeploy=1;
+
 const V=new T.Group();V.add(pl);V.scale.setScalar(.5);scene.add(V);
-let cur=S.km,ang=.7,hop=0,wob=0,camP=new T.Vector3(),look=new T.Vector3(),drag=null,moved=0;
+
+/* 塗裝與日夜天色套用函式 */
+function refreshCabinTex(){
+ const lv=LIVERIES[curLiv];
+ if(cabMats[0].map)cabMats[0].map.dispose();
+ if(cabMats[1].map)cabMats[1].map.dispose();
+ cabMats[0].map=makeCabinTex(false,lv.id,isNight);cabMats[0].needsUpdate=true;
+ cabMats[1].map=makeCabinTex(true,lv.id,isNight);cabMats[1].needsUpdate=true;
+}
+function applyLivery(){
+ const lv=LIVERIES[curLiv];
+ fusMat.color.setHex(lv.fus);bellyMat.color.setHex(lv.belly);
+ finMat.color.setHex(lv.fin);skMat.color.setHex(lv.sk);
+ updateTitleTex(lv.title,lv.id==="pika"?"#7e22ce":"#1b3f9a");
+ refreshCabinTex();
+ $("livv").textContent=lv.label;
+ localStorage.setItem("yule_liv",String(curLiv));
+}
+$("livv").onclick=()=>{curLiv=(curLiv+1)%LIVERIES.length;applyLivery();hop=.6;beep(580,.12)};
+
+const SKY_LABELS=["☀️ 自動天色","☀️ 晴空","🌅 黃昏","🌙 夜景"];
+function applySky(){
+ let mode=skyMode;
+ if(mode===0){const hr=new Date().getHours();mode=(hr>=18||hr<6)?3:((hr>=16||hr<8)?2:1)}
+ isNight=(mode===3);
+ if(mode===1){
+  scene.background.setHex(0x9fd8ff);scene.fog.color.setHex(0x9fd8ff);
+  seaMat.color.setHex(0x2f8fd6);cloudMat.color.setHex(0xffffff);
+  hemi.color.setHex(0xffffff);hemi.intensity=.95;sun.color.setHex(0xffffff);sun.intensity=.85;
+  stars.visible=false;beamMat.opacity=.18;
+ }else if(mode===2){
+  scene.background.setHex(0xfb923c);scene.fog.color.setHex(0xfdba74);
+  seaMat.color.setHex(0x1e40af);cloudMat.color.setHex(0xffedd5);
+  hemi.color.setHex(0xffedd5);hemi.intensity=.82;sun.color.setHex(0xf97316);sun.intensity=1.0;
+  stars.visible=false;beamMat.opacity=.30;
+ }else{
+  scene.background.setHex(0x0b1528);scene.fog.color.setHex(0x0b1528);
+  seaMat.color.setHex(0x091a33);cloudMat.color.setHex(0x334155);
+  hemi.color.setHex(0x64748b);hemi.intensity=.52;sun.color.setHex(0x93c5fd);sun.intensity=.48;
+  stars.visible=true;beamMat.opacity=.44;
+ }
+ $("skyv").textContent=SKY_LABELS[skyMode];
+ localStorage.setItem("yule_sky",String(skyMode));
+ refreshCabinTex();
+}
+$("skyv").onclick=()=>{skyMode=(skyMode+1)%4;applySky();beep(500,.1)};
+applyLivery();applySky();
+
+/* 雙引擎飛機雲尾跡 ＋ 輪胎接地白煙 */
+const contrails=[];let cTick=0;
+const engLWorld=new T.Vector3(),engRWorld=new T.Vector3();
+function spawnContrail(pos,thick){
+ const m=new T.Mesh(new T.SphereGeometry(thick?.26:.17,8,6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:thick?.68:.45}));
+ m.position.copy(pos);m.userData={life:thick?42:32,max:thick?42:32,grow:thick?.028:.02};
+ scene.add(m);contrails.push(m);
+}
+function spawnTireSmoke(){
+ const base=V.position.clone();base.y-=.6;
+ for(let i=0;i<18;i++){
+  const m=new T.Mesh(new T.SphereGeometry(.28+Math.random()*.2,8,6),new T.MeshBasicMaterial({color:0xf8fafc,transparent:true,opacity:.78}));
+  m.position.copy(base).add(new T.Vector3((Math.random()-.5)*1.4,Math.random()*.3,(Math.random()-.5)*1.4));
+  m.userData={life:40+Math.random()*20,max:60,grow:.045};
+  scene.add(m);contrails.push(m);
+ }
+}
+
+/* 飛行模式專屬：金色航道光圈 + 迎面氣流線 */
+const ring=new T.Mesh(new T.TorusGeometry(3.2,.22,12,32),new T.MeshBasicMaterial({color:0xfbbf24}));
+ring.visible=false;scene.add(ring);
+const windGroup=new T.Group();windGroup.visible=false;scene.add(windGroup);
+const winds=[];
+for(let i=0;i<24;i++){
+ const w=new T.Mesh(new T.BoxGeometry(.07,.07,2.4),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.65}));
+ w.position.set((Math.random()-.5)*22,(Math.random()-.5)*12,-5+Math.random()*30);
+ windGroup.add(w);winds.push(w);
+}
+
+let cur=S.km,ang=.7,hop=0,wob=0,pitch=0,bank=0,latOff=0,steerDir=0,ringDist=18,ringX=0,chase=false,camP=new T.Vector3(),look=new T.Vector3(),drag=null,moved=0;
+function setChase(on){chase=on;$("camv").textContent=chase?"✈️ 跟拍":"🎥 遠景";camP.set(0,0,0)}
+$("camv").onclick=()=>setChase(!chase);
 const bursts=[];
 function burst(p,n){for(let i=0;i<(n||36);i++){const m=new T.Mesh(new T.BoxGeometry(.35,.35,.35),M(new T.Color().setHSL(Math.random(),.9,.55)));m.position.copy(p);m.userData={v:new T.Vector3((Math.random()-.5)*.6,.3+Math.random()*.4,(Math.random()-.5)*.6),life:70};scene.add(m);bursts.push(m)}}
 function resize(){if(!R)return;const w=$("stage").clientWidth,h=$("stage").clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -220,16 +636,90 @@ function honk(){hop=1;beep(440,.15);setTimeout(()=>beep(554,.25),160)}
 const tk=$("track");MS.forEach(m=>tk.insertAdjacentHTML("beforeend",'<u style="left:calc('+m.k/TOT*100+'% - 2px)"></u>'));
 const MP=$("mrt"),ML=MP.getTotalLength();
 MS.forEach(m=>{const q=MP.getPointAtLength(m.k/TOT*ML);$("mm").insertAdjacentHTML("beforeend",'<circle cx="'+q.x+'" cy="'+q.y+'" r="2.5" fill="#fff" stroke="#1d2b3a"/>')});
-function mapUpd(k){const f=k/TOT*ML,q=MP.getPointAtLength(f);$("mfl").setAttribute("stroke-dasharray",f+" "+ML);$("mpl").setAttribute("x",q.x);$("mpl").setAttribute("y",q.y)}
-let last=performance.now(),clock=0;const tmp=new T.Vector3();
+function mapUpd(k){
+ const f=k/TOT*ML,q=MP.getPointAtLength(f),q2=MP.getPointAtLength(Math.min(ML,f+2));
+ const deg=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+90;
+ $("mfl").setAttribute("stroke-dasharray",f+" "+ML);
+ $("mpl").setAttribute("transform","translate("+q.x+","+q.y+") rotate("+deg+")");
+ $("mpulse").setAttribute("cx",q.x);$("mpulse").setAttribute("cy",q.y);
+}
+let last=performance.now(),clock=0;const tmp=new T.Vector3(),rightV=new T.Vector3(),upV=new T.Vector3(0,1,0);
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16.7,3);last=now;clock+=dt;
  cur+=(S.km-cur)*Math.min(.025*dt,1);if(Math.abs(S.km-cur)<.2)cur=S.km;
  const u=kmU(cur),p=curve.getPoint(u),tn=curve.getTangent(u);
+ rightV.crossVectors(tn,upV).normalize();
  hop=Math.max(0,hop-.035*dt);wob=Math.max(0,wob-.03*dt);
- V.position.copy(p);V.position.y+=Math.sin(clock*.05)*.25;tmp.copy(p).add(tn);V.lookAt(tmp);
- pl.rotation.z=(hop>0?Math.sin(hop*Math.PI*2)*.9:0)+Math.sin(clock*.6)*wob*.25;
- const want=new T.Vector3(p.x+Math.sin(ang)*19,p.y+8,p.z+Math.cos(ang)*19);
- if(!camP.lengthSq())camP.copy(want);camP.lerp(want,.06*dt);cam.position.copy(camP);look.lerp(p,.1);cam.lookAt(look);
+ const targetPitch=g.on?(thrPct*.65+(g.n*.08)):0;
+ pitch+=(targetPitch-pitch)*.08*dt;
+ const targetBank=g.on?(steerDir*.55):0;
+ bank+=(targetBank-bank)*.12*dt;
+ if(g.on){latOff=Math.max(-3.8,Math.min(3.8,latOff+steerDir*.09*dt))}else{latOff+=(0-latOff)*.08*dt}
+
+ V.position.copy(p).addScaledVector(rightV,latOff);
+ V.position.y+=Math.sin(clock*.05)*.25+(pitch*1.6);
+ tmp.copy(V.position).add(tn);V.lookAt(tmp);
+ pl.rotation.z=(hop>0?Math.sin(hop*Math.PI*2)*.9:0)+Math.sin(clock*.6)*wob*.25 - bank;
+ pl.rotation.x=-pitch*.45;
+
+ /* 引擎螺旋紋旋轉 */
+ const spinSpd=g.on?(.22+g.n*.08+thrPct*.55):.16;
+ spinners.forEach(sp=>{sp.rotation.z+=spinSpd*dt});
+
+ /* 航空燈光閃爍（Airbus 雙閃頻閃燈 ＋ 紅色防撞燈） */
+ const stPhase=now%1400;
+ const stOn=(stPhase<70)||(stPhase>160&&stPhase<230);
+ strL.visible=stOn;strR.visible=stOn;
+ const bcnOn=(now%1150)<160;
+ bcnT.visible=bcnOn;bcnB.visible=bcnOn;
+
+ /* 起落架與落地燈自動控制 */
+ const needGear=(g.on?(g.n<3):(cur<45||cur>TOT-45));
+ gearDeploy+=((needGear?1:0)-gearDeploy)*.08*dt;
+ gearGrp.visible=gearDeploy>.05;
+ gearGrp.scale.y=Math.max(.01,gearDeploy);
+ landLights.visible=needGear||(g.on&&g.n<4);
+
+ /* 雙引擎飛機雲尾跡 */
+ cTick+=dt;
+ const airborne=g.on?(g.n>=2||thrPct>.3):(cur>35&&cur<TOT-35);
+ if(airborne&&cTick>(g.on?2.2:4.5)){
+  cTick=0;
+  engLWorld.set(1.92,-.66,-1.35);pl.localToWorld(engLWorld);
+  engRWorld.set(-1.92,-.66,-1.35);pl.localToWorld(engRWorld);
+  spawnContrail(engLWorld,g.on&&thrPct>.25);
+  spawnContrail(engRWorld,g.on&&thrPct>.25);
+ }
+ for(let i=contrails.length-1;i>=0;i--){
+  const c=contrails[i],q=c.userData;
+  c.scale.addScalar(q.grow*dt);
+  if(g.on)c.position.addScaledVector(tn,-.22*dt);
+  q.life-=dt;
+  c.material.opacity=Math.max(0,(q.life/q.max)*.55);
+  if(q.life<=0){scene.remove(c);c.geometry.dispose();c.material.dispose();contrails.splice(i,1)}
+ }
+
+ /* 更新駕駛艙動態地平線 */
+ if($("hball")){
+  const deg=(-bank*52).toFixed(1),ty=(pitch*26).toFixed(1);
+  $("hball").style.transform="rotate("+deg+"deg) translateY("+ty+"px)";
+ }
+
+ /* 飛行模式：氣流線與金色光圈 */
+ windGroup.visible=g.on;ring.visible=g.on;
+ if(g.on){
+  windGroup.position.copy(V.position);windGroup.lookAt(tmp);
+  const spd=.35+g.n*.18+thrPct*.45;
+  winds.forEach(w=>{w.position.z-=spd*dt;if(w.position.z<-8)w.position.z=24});
+  ringDist+=(15-ringDist)*.04*dt;
+  ring.position.copy(p).addScaledVector(tn,ringDist).addScaledVector(rightV,ringX);
+  ring.position.y+=1.2;ring.lookAt(V.position);ring.rotation.z=clock*.04;
+ }
+
+ let want;
+ if(chase){want=new T.Vector3(V.position.x-tn.x*7.2,V.position.y+2.5,V.position.z-tn.z*7.2)}
+ else{want=new T.Vector3(p.x+Math.sin(ang)*19,p.y+8,p.z+Math.cos(ang)*19)}
+ if(!camP.lengthSq())camP.copy(want);camP.lerp(want,.09*dt);cam.position.copy(camP);
+ const lTarget=chase?tmp:p;look.lerp(lTarget,.14);cam.lookAt(look);
  dots.forEach(d=>d.material.color.setHex(d.userData.k<=cur+.5?0xff7a1a:0xffffff));
  for(let i=bursts.length-1;i>=0;i--){const m=bursts[i],q=m.userData;m.position.add(q.v);q.v.y-=.015*dt;m.rotation.x+=.2;if(--q.life<=0){scene.remove(m);bursts.splice(i,1)}}
  const km=Math.round(cur);$("fly").textContent="已飛 "+km+" / "+TOT+" 公里(還有 "+(TOT-km)+")";$("bar").style.width=cur/TOT*100+"%";mapUpd(cur);
@@ -246,8 +736,8 @@ async function txn(fn){if(!db||user<0)return null;
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
 function fx(old,nk){beep(660,.15);setTimeout(()=>beep(880,.2),150);hop=1;setTimeout(()=>burst(V.position),500);
  const cr=MS.filter(m=>m.k>old&&m.k<=nk).pop();
- if(cr){const i=MS.indexOf(cr);setTimeout(()=>{burst(V.position,60);beep(523,.2);setTimeout(()=>beep(784,.4),220);
-  if(i===6){pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
+ if(cr){const i=MS.indexOf(cr);setTimeout(()=>{burst(V.position,60);chime();
+  if(i===6){spawnTireSmoke();pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
 async function change(d,why){
  const r=await txn(q=>{const old=q.km;if(d>0&&old>=TOT)return{res:{full:true}};
   let nk=Math.max(0,Math.min(TOT,old+d)),hit=false;if(d<0){const f=floorK(old);if(nk<f){nk=f;hit=true}}
@@ -259,7 +749,7 @@ async function change(d,why){
  if(r.real>0)fx(r.old,r.nk);else{wob=1.5;beep(180,.4,"sawtooth");$("fl").textContent=r.hit?"飛過的地標不會退回去,已扣到地標為止。":"飛行距離減少了,一起加油!"}}
 async function collect(){const r=await txn(q=>{if(q.km<TOT)return null;q.tickets.push({d:today(),u:null});q.km=0;
  return{res:q.tickets.filter(t=>!t.u).length,log:[{t:"🎫收藏第 "+q.tickets.length+" 趟來回機票",k:0,type:"ticket"}]}});
- if(r){cur=0;burst(V.position,80);beep(784,.3);setTimeout(()=>beep(1046,.4),250);pop("🎫","收藏成功!","庫存 "+r+" 張來回機票。新的一趟開始囉!")}}
+ if(r){cur=0;burst(V.position,80);chime();pop("🎫","收藏成功!","庫存 "+r+" 張來回機票。新的一趟開始囉!")}}
 const kt=l=>l.type==="settings"?"📝":(l.k===0?"🎫":(l.k>0?"+":"")+l.k);
 const logRow=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc((USERS.find(u=>u[1]===l.u)||[""])[0])+" "+esc(l.t||"")+'</span><b style="color:var(--'+((l.k||0)>=0?"ok":"bad")+')">'+kt(l)+"</b></div>";
 function render(){
@@ -268,10 +758,20 @@ function render(){
  $("nxt").textContent=n?"下一站:"+n.e+n.n+"(再 "+(n.k-k)+" 公里)・獎勵:"+S.rw[ni-1]:"🎉 已抵達成田!";
  $("tkban").innerHTML=pend?'<div class="card tkc"><b>🎫 單程機票完成!</b><div class="sub">小港 ➜ 成田 ✅<br>成田 ➜ 小港 🎁 回程機票送給宇樂</div><button class="btn" id="coll">收藏來回機票,開始下一趟</button></div>':"";
  if(pend)$("coll").onclick=collect;
+ const qg=S.good.slice(0,3).map((g,i)=>'<button class="gb" data-qg="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>");
+ const qb=S.bad.slice(0,1).map((g,i)=>'<button class="gb r" data-qb="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>");
+ $("qact").innerHTML=qg.concat(qb).join("");
+ document.querySelectorAll("[data-qg]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.qg];change(g.k,g.e+g.n)});
+ document.querySelectorAll("[data-qb]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.qb];change(-g.k,g.e+g.n)});
  const td=S.log.filter(l=>l.d===today()),sum=td.reduce((a,l)=>a+(l.type==="km"?l.k:0),0);
  $("tsum").textContent=td.length?"今天 "+(sum>=0?"+":"")+sum+" 公里 "+(sum>=0?"🎉":"💪"):"今天還沒有紀錄";
  $("tlog").innerHTML=td.map(logRow).join("");
- const sums={};S.log.forEach(l=>{if(l.type==="km")sums[l.d]=(sums[l.d]||0)+l.k});let h="",cd="";
+ const sums={};S.log.forEach(l=>{if(l.type==="km")sums[l.d]=(sums[l.d]||0)+l.k});
+ const wk=["日","一","二","三","四","五","六"];let stH="";
+ for(let i=6;i>=0;i--){const dt=new Date(Date.now()-i*864e5-new Date().getTimezoneOffset()*6e4);const ds=dt.toISOString().slice(0,10);const v=sums[ds]||0;
+  stH+='<div class="st'+(v>0?" ok":"")+'"><span>'+ds.slice(8)+'日('+wk[dt.getUTCDay()]+')</span><b>'+(v>0?"✈️":(v<0?"💪":"⚪"))+'</b><span>'+(v>0?"+"+v:(v<0?v:"-"))+"</span></div>"}
+ $("stamps").innerHTML=stH;
+ let h="",cd="";
  S.log.slice(0,150).forEach(l=>{if(l.d!==cd){cd=l.d;const v=sums[cd]||0;h+='<div class="sub" style="margin-top:8px;font-weight:700">'+esc((cd||"").slice(5))+" 當日合計 "+(v>=0?"+":"")+v+"</div>"}h+=logRow(l)});
  $("alog").innerHTML=h||'<div class="sub">還沒有紀錄</div>';
  const yr=today().slice(0,4);
@@ -284,7 +784,7 @@ function render(){
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.b];change(-g.k,g.e+g.n)})}
 $("ca").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(n,$("cm").value||"加哩程")};
 $("cs").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(-n,$("cm").value||"扣哩程")};
-/* 條件清單:匯入 / 設定(每次修改都寫入紀錄) */
+/* 條件清單:匯入 / 設定 */
 const fmt=a=>a.map(g=>g.e+" "+g.n+" "+g.k).join("\n");
 const toObj=a=>({e:a[0],n:a[1],k:a[2]});
 const nm=(a,s)=>a.map(x=>s+x.e+x.n+" "+x.k);
@@ -314,20 +814,138 @@ let rc=0;$("rs").onclick=()=>{rc++;$("rm").textContent="再按一次確認:哩�
 $("npb").onclick=async()=>{const v=$("np").value.trim();if(!/^\d{4}$/.test(v)){$("npm").textContent="請輸入 4 位數字";return}
  try{await updatePassword(auth.currentUser,"yule-"+v);$("npm").textContent="密碼已變更,下次用新密碼登入";$("np").value=""}
  catch(e){$("npm").textContent=e.code==="auth/requires-recent-login"?"請按左上角名字登出,重新登入後再改":"變更失敗:"+(e.code||e.message)}};
-/* 遊戲 */
-let g={on:false,n:0,last:0,ok:false,t:null};
-const lamp=()=>$("gmsg").textContent=g.ok?"🟢 綠燈!現在可以按":"🔴 紅燈,等一下…";
-$("gbtn").onclick=async()=>{
- if(!g.on){g.on=true;g.n=0;g.ok=false;g.last=Date.now();$("gbtn").textContent="按!";$("gbar").style.width="0";g.t=setInterval(()=>{if(Date.now()-g.last>1500&&!g.ok){g.ok=true;lamp()}},200);lamp();return}
- if(!g.ok){$("gmsg").classList.remove("shake");void $("gmsg").offsetWidth;$("gmsg").classList.add("shake");$("gmsg").textContent="太快了!飛機慢下來,慢慢來~";g.n=Math.max(0,g.n-1);g.last=Date.now();beep(200,.3);$("gbar").style.width=g.n*20+"%";return}
- g.n++;g.ok=false;g.last=Date.now();hop=1;beep(500+g.n*100,.2);$("gbar").style.width=g.n*20+"%";lamp();
- if(g.n>=5){clearInterval(g.t);g.on=false;$("gbtn").textContent="再玩一次";
-  const r=await txn(q=>{if(q.gd.d!==today())q.gd={d:today(),n:0};if(q.km>=TOT)return{res:{full:true}};if(q.gd.n>=3)return{res:{max:true}};
-   q.gd.n++;const old=q.km,nk=Math.min(TOT,old+10);q.km=nk;return{res:{old,nk,n:q.gd.n},log:[{t:"🛫慢慢開飛機",k:nk-old}]}});
-  if(!r)return;
-  if(r.full)$("gmsg").textContent="先去「飛行」頁收藏來回機票喔!";
-  else if(r.max){$("gmsg").textContent="今天的飛行獎勵拿完囉,明天再來!";burst(V.position)}
-  else{$("gmsg").textContent="成功!+10 公里 🎉("+r.n+"/3)";fx(r.old,r.nk)}}};
+
+/* ---------- 擬真駕駛艙起飛遊戲（隨機長紅燈＋推油門＋左右轉＋光圈＋語音） ---------- */
+const STAGES=[
+ {spd:80,alt:0,name:"滑行至跑道",voice:"引擎啟動，滑行到跑道囉，請耐心等下一次綠燈"},
+ {spd:180,alt:0,name:"跑道加速衝刺",voice:"跑道加速中，表現很棒，請等綠燈"},
+ {spd:280,alt:600,name:"拉起機頭離地（收起落架）",voice:"起飛了！起落架收起來囉，穿過第一個天空光圈"},
+ {spd:520,alt:12000,name:"爬升穿越雲海",voice:"飛進雲海囉，再耐心等最後一次綠燈"},
+ {spd:850,alt:32000,name:"平穩巡航完成",voice:"恭喜宇樂機長，順利起飛完成任務！"}
+];
+const randRed=()=>3500+Math.floor(Math.random()*5000);
+const randGreen=()=>6000+Math.floor(Math.random()*4000);
+
+let g={on:false,n:0,last:0,wait:4500,greenAt:0,greenWait:8000,ok:false,t:null};
+let thrPct=0,thrDrag=false,thrStartT=0;
+
+function setThrUI(pct){
+ thrPct=Math.max(0,Math.min(1,pct));
+ const maxPx=170-46-16;
+ $("thrknob").style.bottom=(8+thrPct*maxPx)+"px";
+ $("thrfill").style.height=(thrPct*100)+"%";
+ const baseSpd=g.n>0?STAGES[g.n-1].spd:0,nextSpd=g.n<5?STAGES[g.n].spd:850;
+ const baseAlt=g.n>0?STAGES[g.n-1].alt:0,nextAlt=g.n<5?STAGES[g.n].alt:32000;
+ $("gspd").textContent=Math.round(baseSpd+(nextSpd-baseSpd)*thrPct)+" km/h";
+ $("galt").textContent=Math.round(baseAlt+(nextAlt-baseAlt)*thrPct).toLocaleString()+" ft";
+ if(g.on)engineSet((g.n*.14)+(thrPct*.35));
+}
+function updTower(state,msg){
+ const tw=$("gtow"),lp=$("glamp"),th=$("thr");
+ tw.className="tower"+(state?" "+state:"");
+ lp.textContent=state==="go"?"🟢":(state==="stop"?"🔴":(state==="warn"?"🟡":"🛫"));
+ $("gmsg").textContent=msg;
+ th.classList.toggle("ready",state==="go");
+ th.classList.toggle("locked",state!=="go");
+ document.querySelectorAll("#gsteps i").forEach((el,idx)=>el.classList.toggle("on",idx<g.n));
+ $("gstage-txt").textContent=g.n<5?"第 "+(g.n+1)+" / 5 階段："+STAGES[g.n].name:"🎉 巡航任務完成！";
+}
+function resetRed(msg){
+ g.ok=false;g.last=Date.now();g.wait=randRed();
+ if(msg)updTower("stop",msg);
+}
+function stopGame(){
+ clearInterval(g.t);g.on=false;g.ok=false;steerDir=0;setThrUI(0);engineStop();
+ $("gstart").style.display="block";$("gctrl").style.display="none";
+}
+$("gstart").onclick=()=>{
+ ensureAudio();chime();engineStart();setChase(true);spawnTireSmoke();
+ g.on=true;g.n=0;ringX=(Math.random()-.5)*4;ringDist=24;
+ $("gstart").style.display="none";$("gctrl").style.display="grid";
+ setThrUI(0);
+ resetRed("🔴 紅燈等待！塔台管制中，先別推油門喔…");
+ speak("塔台呼叫宇樂機長，請耐心等綠燈亮起，再慢慢往上推油門");
+ clearInterval(g.t);
+ g.t=setInterval(()=>{
+  const now=Date.now();
+  if(!g.ok&&now-g.last>=g.wait){
+   g.ok=true;g.greenAt=now;g.greenWait=randGreen();
+   beep(660,.12);
+   updTower("go","🟢 綠燈清空！請把油門「慢慢往上推」");
+   speak("綠燈了，請慢慢推油門");
+  }else if(g.ok&&!thrDrag&&now-g.greenAt>=g.greenWait){
+   beep(300,.15);
+   resetRed("🔴 跑道有其他飛機經過，請再耐心等一下喔…");
+   speak("跑道有其他飛機，變成紅燈囉，請等一下");
+  }
+ },200);
+};
+/* 左右轉操縱桿 */
+function bindSteer(id,dir){
+ const el=$(id);
+ const on=e=>{e.preventDefault();steerDir=dir;el.classList.add("on")};
+ const off=()=>{if(steerDir===dir)steerDir=0;el.classList.remove("on")};
+ el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);
+ el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off);
+}
+bindSteer("yleft",-1);bindSteer("yright",1);
+
+/* 實體感油門推桿互動 */
+const thrEl=$("thr");
+function calcPct(clientY){const r=thrEl.getBoundingClientRect();return 1-(clientY-r.top-28)/(r.height-56)}
+thrEl.addEventListener("pointerdown",e=>{
+ if(!g.on)return;
+ thrEl.setPointerCapture(e.pointerId);
+ if(!g.ok){
+  $("gtow").classList.remove("shake");void $("gtow").offsetWidth;$("gtow").classList.add("shake");
+  beep(200,.3,"sawtooth");
+  resetRed("🔴 現在是紅燈喔！要重新耐心等綠燈再推～");
+  speak("現在是紅燈，請宇樂機長再等一下喔");
+  return;
+ }
+ thrDrag=true;thrStartT=Date.now();
+});
+thrEl.addEventListener("pointermove",async e=>{
+ if(!thrDrag||!g.on||!g.ok)return;
+ const p=Math.max(0,Math.min(1,calcPct(e.clientY)));
+ setThrUI(p);
+ if(p>=0.86){
+  thrDrag=false;
+  const elapsed=Date.now()-thrStartT;
+  if(elapsed<750){
+   $("gtow").classList.remove("shake");void $("gtow").offsetWidth;$("gtow").classList.add("shake");
+   beep(240,.25,"sawtooth");setThrUI(0);g.greenAt=Date.now();
+   updTower("warn","🟡 推太快囉！飛機晃動了，請慢慢往上推～");
+   speak("推太快囉，請機長慢慢推");
+   return;
+  }
+  g.n++;hop=1;ringDist=2;burst(ring.position,28);
+  if(g.n===3)spawnTireSmoke();
+  beep(520+g.n*90,.2);
+  setTimeout(()=>{ringDist=26;ringX=(Math.random()-.5)*4.5},350);
+  const st=STAGES[g.n-1];
+  setThrUI(0);
+  if(g.n<5){
+   resetRed("✅ "+st.name+"！請耐心等下一個綠燈…");
+   speak(st.voice);
+  }else{
+   clearInterval(g.t);g.on=false;chime();engineStop();
+   updTower("go","🎉 "+st.name+"！");
+   speak(st.voice);
+   $("gstart").textContent="🛫 再飛一趟（+10 公里）";
+   $("gstart").style.display="block";$("gctrl").style.display="none";
+   const r=await txn(q=>{if(q.gd.d!==today())q.gd={d:today(),n:0};if(q.km>=TOT)return{res:{full:true}};if(q.gd.n>=3)return{res:{max:true}};
+    q.gd.n++;const old=q.km,nk=Math.min(TOT,old+10);q.km=nk;return{res:{old,nk,n:q.gd.n},log:[{t:"🛫機長起飛任務",k:nk-old}]}});
+   if(!r)return;
+   if(r.full)updTower("","先去「飛行」頁收藏來回機票喔！");
+   else if(r.max){updTower("","今天的 3 趟起飛任務完成囉，明天再飛！");burst(V.position)}
+   else{updTower("go","任務成功！+10 公里 🎉（今日 "+r.n+"/3 趟）");fx(r.old,r.nk)}
+  }
+ }
+});
+function endThr(){if(thrDrag){thrDrag=false;setThrUI(0)}}
+thrEl.addEventListener("pointerup",endThr);thrEl.addEventListener("pointercancel",endThr);
+
 cfg();render();
 </script>
 </body>
