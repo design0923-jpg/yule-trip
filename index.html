@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>宇樂的華航飛行哩程</title>
+<style>
+:root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
+:root[data-theme="dark"]{--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{height:100%;display:flex;flex-direction:column}
+#stage{position:relative;flex:0 0 40%;min-height:230px;background:#9fd8ff}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#who{position:absolute;left:8px;top:8px;border:0;background:var(--card);color:var(--ink);border-radius:16px;padding:7px 12px;font-weight:600;font-size:15px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#mapbox{position:absolute;right:8px;top:8px;width:min(46%,210px);background:rgba(255,255,255,.88);border-radius:12px;padding:3px}
+#mapbox svg{width:100%;display:block}
+#hud{position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);border-radius:14px;padding:7px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#fly{font-weight:700;font-size:15px}
+.track{position:relative;height:12px;background:var(--line);border-radius:7px;margin-top:5px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:7px}
+.track u{position:absolute;top:-2px;width:4px;height:16px;background:var(--sub);border-radius:2px;opacity:.55}
+#side{flex:1;min-height:0;display:flex;flex-direction:column}
+#content{flex:1;overflow-y:auto;padding:12px 14px 18px;-webkit-overflow-scrolling:touch}
+#tabs{display:flex;background:var(--card);border-top:1px solid var(--line)}
+#tabs button{flex:1;border:0;background:none;color:var(--sub);font-size:12px;font-family:inherit;padding:6px 0}
+#tabs b{display:block;font-size:22px;font-weight:400}#tabs button.on{color:var(--acc);font-weight:700}
+@media(min-width:900px){#app{flex-direction:row}#stage{flex:1}#side{flex:0 0 440px;border-left:1px solid var(--line);flex-direction:column-reverse}#tabs{border-top:0;border-bottom:1px solid var(--line)}}
+.pn{display:none}.pn.on{display:block}
+.card{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tkc{border:2px dashed var(--acc)}
+h2{font-size:17px;margin:14px 0 6px}.pn>h2:first-child{margin-top:0}
+.sub{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gb{border:3px solid var(--ok);background:rgba(43,182,115,.15);color:var(--ink);border-radius:14px;padding:10px 6px;min-height:56px;font-size:15px;font-family:inherit}
+.gb.r{border-color:var(--bad);background:rgba(229,72,77,.15)}.gb b{display:block;font-size:22px;font-weight:400}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:13px;min-height:48px;font-weight:700;font-size:16px;font-family:inherit;width:100%;margin-top:8px}.btn.g{background:var(--line);color:var(--ink)}
+.msg{text-align:center;font-size:17px;min-height:26px;margin:6px 0}
+.bar{height:12px;background:var(--line);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:3px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}.row input:first-child{flex:0 0 90px}
+.log,.tk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tk{background:var(--card);border:2px dashed var(--acc);border-radius:14px;padding:10px 12px;margin-bottom:8px}.tk .gb{min-height:44px;flex:0 0 auto;padding:6px 12px}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:20;padding:16px}
+.ov>div{background:var(--card);border-radius:24px;padding:20px;text-align:center;width:100%;max-width:340px;max-height:90%;overflow-y:auto}.ov .e{font-size:76px}
+.us{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.us button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 4px;font-weight:600;font-size:17px;font-family:inherit}.us b{display:block;font-size:38px;font-weight:400}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="stage">
+  <canvas id="c"></canvas>
+  <button id="who"></button>
+  <div id="mapbox"><svg id="mm" viewBox="0 0 300 100"><rect width="300" height="100" fill="#bfe3ff" rx="8"/><g fill="#7cc46a"><ellipse cx="37" cy="86" rx="6" ry="14" transform="rotate(15 37 86)"/><ellipse cx="121" cy="73" rx="5" ry="2"/><ellipse cx="162" cy="40" rx="8" ry="10"/><ellipse cx="194" cy="33" rx="10" ry="4"/><ellipse cx="244" cy="21" rx="38" ry="8" transform="rotate(-25 244 21)"/></g><path d="M259 24l-4 5h8z" fill="#fff" stroke="#6a7fa0"/><path id="mrt" d="M29 92Q150 8 280 22" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><path id="mfl" d="M29 92Q150 8 280 22" fill="none" stroke="#ff7a1a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 999"/><text x="44" y="97" font-size="10" fill="#1d2b3a">小港</text><text x="282" y="38" font-size="10" text-anchor="end" fill="#1d2b3a">成田</text><text id="mpl" font-size="16" text-anchor="middle" dominant-baseline="central">✈️</text></svg></div>
+  <div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i></div></div>
+ </div>
+ <div id="side">
+  <div id="content">
+   <div class="pn on" id="p1"><div class="card"><b id="trip"></b><div class="sub" id="nxt"></div></div><div id="tkban"></div>
+    <div class="card"><b>📒 今天</b><div class="msg" id="tsum"></div><div id="tlog"></div></div><div class="sub">拖曳上方畫面可旋轉視角,點飛機會按喇叭。</div><div class="sub" id="net" style="color:var(--bad)"></div></div>
+   <div class="pn" id="p2"><div class="card"><b>🛫 慢慢開飛機</b><div class="sub">綠燈才能按,太快會停。慢慢按 5 次成功 +10 公里(每天最多 3 次)</div>
+    <div class="msg" id="gmsg">準備好了就按開始</div><div class="bar"><i id="gbar"></i></div><button class="btn" id="gbtn">開始</button></div></div>
+   <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div></div>
+   <div class="pn" id="p4"><div class="card"><b>📒 最近紀錄</b><div id="alog"></div></div></div>
+   <div class="pn" id="p5">
+    <h2>➕ 好行為加哩程</h2><div class="grid" id="gd"></div>
+    <h2>➖ 要提醒扣哩程</h2><div class="sub" id="fl">飛過的地標不會退回去。</div><div class="grid" id="bd"></div>
+    <h2>✏️ 自訂</h2><div class="row"><input id="cn" type="number" value="10" inputmode="numeric"><input id="cm" placeholder="原因(選填)"></div>
+    <div class="row" style="margin-top:6px"><button class="gb" id="ca"><b>＋</b>加</button><button class="gb r" id="cs"><b>－</b>扣</button></div>
+    <h2>📥 匯入行為清單</h2><div class="sub">每行一項:<br>＋ 🧦 襪子帶回家 20<br>－ 💥 碰撞同學 30<br>(＋/－ 可省略,負數視為扣;也可貼 Excel 或 CSV)</div>
+    <textarea id="imp" rows="5" placeholder="貼上清單"></textarea><input type="file" id="impf" accept=".txt,.csv,text/plain,text/csv">
+    <select id="impm"><option value="add">加入現有清單</option><option value="rep">取代現有清單</option></select>
+    <div class="row"><button class="btn" id="impb">匯入</button><button class="btn g" id="expb">匯出現有</button></div><div class="msg" id="impr" style="font-size:14px"></div>
+    <h2>🔑 變更我的密碼</h2><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數"><button class="gb" id="npb">變更</button></div><div class="msg" id="npm" style="font-size:14px"></div>
+    <h2>⚙️ 設定</h2><div class="sub">加分/扣分:每行 圖示 名稱 公里數</div><textarea id="eg" rows="5"></textarea><textarea id="eb" rows="4"></textarea>
+    <div class="sub">到站獎勵(依序 6 行)</div><textarea id="er" rows="6"></textarea>
+    <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></div>
+  </div>
+  <div id="tabs"><button class="on" data-p="1"><b>✈️</b>飛行</button><button data-p="2"><b>🎮</b>遊戲</button><button data-p="3"><b>🎫</b>機票</button><button data-p="4"><b>📒</b>紀錄</button><button data-p="5" id="par"><b>🔒</b>管理(長按)</button></div>
+ </div>
+</div>
+<div class="ov" id="login"><div>
+<div id="lg1"><h2 style="margin:0">你是誰?</h2><div class="sub">選擇身分登入(預設密碼 0916)</div><div class="us" id="us"></div></div>
+<div id="lg2" style="display:none"><div id="lgn" style="font-size:44px"></div><div class="sub">請輸入 4 位數密碼</div><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:26px;letter-spacing:8px"><div class="msg" id="lge" style="font-size:15px;color:var(--bad)"></div><button class="btn" id="lgo">登入</button><button class="btn g" id="lgb">換人</button></div>
+<div id="lgs" style="display:none"><h2>尚未設定雲端</h2><p class="sub">請把 Firebase 的 firebaseConfig 貼到 index.html 裡的 FIREBASE_CONFIG,再重新上傳。</p></div>
+</div></div>
+<div class="ov" id="pop"><div><div class="e" id="pe"></div><h2 id="pt"></h2><p id="pp"></p><button class="btn" id="pb">太棒了!</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,collection,onSnapshot,query,orderBy,limit,runTransaction,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MS=[{k:0,n:"小港機場",e:"🛫"},{k:400,n:"台灣東北外海",e:"🌊"},{k:850,n:"沖繩上空",e:"🏝️"},{k:1400,n:"九州外海",e:"☁️"},{k:1850,n:"四國外海",e:"🌤️"},{k:2200,n:"富士山",e:"🗻"},{k:2450,n:"成田機場",e:"🛬"}];
+const TOT=2450;
+const USERS=[["👨","爸爸"],["👩","媽媽"],["🌻","頌恩老師"],["🐠","nemo老師"],["🏫","園長"]];
+const FIREBASE_CONFIG={apiKey:"貼上",authDomain:"貼上",projectId:"貼上",storageBucket:"貼上",messagingSenderId:"貼上",appId:"貼上"};
+const UID=["dad","mom","songen","nemo","principal"];
+const DEF={km:0,good:[{e:"🧦",n:"襪子帶回家",k:20},{e:"🧸",n:"玩具自己收好",k:20},{e:"🤝",n:"不碰撞同學",k:30},{e:"🙏",n:"好好說對不起",k:30},{e:"💪",n:"主動幫忙",k:30}],bad:[{e:"💥",n:"碰撞/推同學",k:30},{e:"🧺",n:"丟玩具不收",k:20},{e:"😤",n:"大吵不聽勸",k:20}],rw:["挑一台玩具車","看飛機起降","吃一頓喜歡的餐","畫一架自己的飛機","搭一次高鐵","日本機票!"],tickets:[],gd:{d:"",n:0},log:[]};
+let S=JSON.parse(JSON.stringify(DEF));
+const cfgOK=!String(FIREBASE_CONFIG.apiKey).startsWith("貼上");
+let app,auth,db;if(cfgOK){app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);db=getFirestore(app)}
+let user=-1;
+const uName=()=>user>=0?USERS[user][1]:"";
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function beep(f,d,t){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=t||"triangle";o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function pop(e,t,p){$("pe").textContent=e;$("pt").textContent=t;$("pp").textContent=p;$("pop").style.display="flex"}
+$("pb").onclick=()=>$("pop").style.display="none";
+/* 登入(帳號:代號@yule.app,密碼:yule-四位數,預設 0916) */
+$("us").innerHTML=USERS.map((u,i)=>'<button data-u="'+i+'"><b>'+u[0]+"</b>"+u[1]+"</button>").join("");
+let pick=-1;
+function step(n){$("lg1").style.display=n===1?"block":"none";$("lg2").style.display=n===2?"block":"none";$("lgs").style.display=n===3?"block":"none";$("lge").textContent=""}
+document.querySelectorAll("#us button").forEach(b=>b.onclick=()=>{pick=+b.dataset.u;$("lgn").textContent=USERS[pick][0]+" "+USERS[pick][1];$("pin").value="";step(2);setTimeout(()=>$("pin").focus(),50)});
+$("lgb").onclick=()=>step(1);
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
+$("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pin)){$("lge").textContent="請輸入 4 位數密碼";return}
+ const em=UID[pick]+"@yule.app",pw="yule-"+pin;$("lge").textContent="登入中…";
+ try{await signInWithEmailAndPassword(auth,em,pw)}
+ catch(e){const c=e.code||"";
+  if(pin==="0916"&&/user-not-found|invalid-credential|wrong-password|invalid-login/.test(c)){
+   try{await createUserWithEmailAndPassword(auth,em,pw)}catch(e2){$("lge").textContent=e2.code==="auth/email-already-in-use"?"密碼錯誤":"登入失敗:"+(e2.code||e2.message)}
+  }else $("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤":"登入失敗:"+(c||e.message)}};
+function who(){$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
+$("who").onclick=()=>{if(auth)signOut(auth)};
+/* 資料同步 */
+let unsubs=[],firstSnap=true;
+function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連線失敗:"+(e.code||e.message)};
+ unsubs.push(onSnapshot(doc(db,"state","main"),async s=>{
+  if(!s.exists()){await setDoc(doc(db,"state","main"),{km:0,tickets:[],gd:{d:"",n:0}});return}
+  const d=s.data();const km=d.km||0;
+  if(firstSnap||(km===0&&S.km>=TOT)){cur=km;firstSnap=false}
+  S.km=km;S.tickets=d.tickets||[];S.gd=d.gd||{d:"",n:0};$("net").textContent="";render()},er));
+ unsubs.push(onSnapshot(doc(db,"settings","main"),async s=>{
+  if(!s.exists()){await setDoc(doc(db,"settings","main"),{good:DEF.good,bad:DEF.bad,rw:DEF.rw});return}
+  const d=s.data();S.good=d.good||S.good;S.bad=d.bad||S.bad;S.rw=d.rw||S.rw;
+  if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")cfg();render()},er));
+ unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(200)),s=>{S.log=s.docs.map(x=>x.data());render()},er))}
+function stop(){unsubs.forEach(f=>f());unsubs=[];firstSnap=true}
+if(cfgOK){$("login").style.display="flex";
+ onAuthStateChanged(auth,u=>{
+  if(u){const i=UID.indexOf((u.email||"").split("@")[0]);if(i<0){signOut(auth);return}user=i;$("login").style.display="none";who();start();render()}
+  else{user=-1;stop();who();step(1);$("login").style.display="flex"}})}
+else{$("login").style.display="flex";step(3)}
+addEventListener("offline",()=>$("net").textContent="目前沒有網路,無法記錄");addEventListener("online",()=>$("net").textContent="");
+/* 分頁 */
+function setTab(p){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",+x.dataset.p===p));document.querySelectorAll(".pn").forEach(x=>x.classList.toggle("on",x.id==="p"+p));$("content").scrollTop=0}
+document.querySelectorAll("#tabs button").forEach(b=>{if(b.id!=="par")b.onclick=()=>setTab(+b.dataset.p)});
+let ht;$("par").addEventListener("pointerdown",()=>{ht=setTimeout(()=>setTab(5),900)});["pointerup","pointerleave"].forEach(e=>$("par").addEventListener(e,()=>clearTimeout(ht)));
+
+/* ---------- 3D ---------- */
+const T=THREE;let R;
+try{R=new T.WebGLRenderer({canvas:$("c"),antialias:true})}catch(e){pop("😢","此裝置不支援 3D","請換一個瀏覽器試試")}
+const scene=new T.Scene();scene.background=new T.Color(0x9fd8ff);scene.fog=new T.Fog(0x9fd8ff,60,150);
+const cam=new T.PerspectiveCamera(55,1,.1,300);
+scene.add(new T.HemisphereLight(0xffffff,0x77aa66,.95));const sun=new T.DirectionalLight(0xffffff,.7);sun.position.set(20,40,20);scene.add(sun);
+const M=c=>new T.MeshLambertMaterial({color:c});
+const add=(m,x,y,z,p)=>{m.position.set(x,y,z);(p||scene).add(m);return m};
+const box=(w,h,d,c,x,y,z,p)=>add(new T.Mesh(new T.BoxGeometry(w,h,d),M(c)),x,y,z,p);
+const cyl=(a,b,h,c,x,y,z,p)=>add(new T.Mesh(new T.CylinderGeometry(a,b,h,18),M(c)),x,y,z,p);
+const ball=(r,c,x,y,z,p)=>add(new T.Mesh(new T.SphereGeometry(r,12,10),M(c)),x,y,z,p);
+const sea=add(new T.Mesh(new T.PlaneGeometry(400,300),M(0x2f8fd6)),0,-.1,0);sea.rotation.x=-Math.PI/2;
+function isl(x,z,sx,sz,r){const g=new T.Group();const a=cyl(1,1.05,.5,0xf2dfa0,0,0,0,g);a.scale.set(sx+.8,1,sz+.8);const b=cyl(1,1,.7,0x6fbf5f,0,.2,0,g);b.scale.set(sx,1,sz);g.position.set(x,0,z);g.rotation.y=r||0;scene.add(g);return g}
+const tw=isl(-44,22,6,16,.25);[[-1,-5],[1,0],[0,6]].forEach(a=>add(new T.Mesh(new T.ConeGeometry(2.2,5,8),M(0x4f8f4a)),a[0]*2,3,a[1]*2,tw));
+box(8,.15,1.4,0x555555,-46,.4,22);box(1.6,5,1.6,0xcfd8e3,-49,2.8,26);box(3,1,3,0x4aa3df,-49,5.6,26);
+isl(-12,3,3.5,3,0);isl(8,-8,5,6,.4);isl(24,-17,7,3,-.3);isl(48,-26,14,22,-.5);
+add(new T.Mesh(new T.ConeGeometry(5,10,16),M(0x6a7fa0)),34,5,-22);add(new T.Mesh(new T.ConeGeometry(1.9,3.8,16),M(0xffffff)),34,8.1,-22);
+box(8,.15,1.4,0x555555,52,.5,-30);cyl(.9,1.2,6,0xf2f2f2,56,3.4,-34);cyl(1.8,1.4,1.4,0xe0392b,56,6.8,-34);
+const P=[[-46,1.2,22],[-26,11,12],[-12,14,3],[8,15,-8],[24,14,-17],[34,15,-22],[52,1.5,-30]].map(a=>new T.Vector3(...a));
+const curve=new T.CatmullRomCurve3(P);
+const kmU=k=>{k=Math.max(0,Math.min(TOT,k));let i=0;while(i<5&&k>=MS[i+1].k)i++;return(i+(k-MS[i].k)/(MS[i+1].k-MS[i].k))/6};
+const uKm=u=>{const i=Math.min(5,Math.floor(u*6));return MS[i].k+(u*6-i)*(MS[i+1].k-MS[i].k)};
+const dots=[];for(let i=0;i<=100;i++){const u=i/100,d=ball(.3,0xffffff,0,0,0);d.position.copy(curve.getPoint(u));d.userData.k=uKm(u);dots.push(d)}
+for(let i=0;i<14;i++){const g=new T.Group();[[0,0,0,2.4],[2.2,-.3,.5,1.7],[-2.2,-.2,-.4,1.8]].forEach(a=>ball(a[3],0xffffff,a[0],a[1],a[2],g));g.position.set(-70+Math.random()*140,8+Math.random()*14+(Math.random()<.5?10:0),-50+Math.random()*80);scene.add(g)}
+function label(t){const cv=document.createElement("canvas");cv.width=340;cv.height=96;const x=cv.getContext("2d");x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(4,4,332,88,28):x.rect(4,4,332,88);x.fill();x.fillStyle="#1d2b3a";x.font="bold 38px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(t,170,50);
+ const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true}));s.scale.set(9,2.5,1);return s}
+MS.forEach((m,i)=>add(label(m.e+m.n+" "+m.k),P[i].x,P[i].y+(i%6?5:6),P[i].z));
+/* 華航 A321neo */
+const LM=(c,d)=>new T.MeshLambertMaterial({color:c,side:T.DoubleSide});
+function wing(s,c){const sh=new T.Shape();sh.moveTo(.65,1.2);sh.lineTo(4.9,-1.15);sh.lineTo(4.9,-1.85);sh.lineTo(.65,-1);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false});g.rotateX(Math.PI/2);const grp=new T.Group();
+ [1,-1].forEach(d=>{const m=new T.Mesh(g,LM(c));m.scale.set(d*s,s,s);grp.add(m)});return grp}
+const pl=new T.Group();
+const fus=cyl(.75,.75,8,0xffffff,0,0,0,pl);fus.rotation.x=Math.PI/2;
+const belly=new T.Mesh(new T.CylinderGeometry(.77,.77,8,24,1,true,-1.35,2.7),LM(0x4766c9));belly.rotation.x=Math.PI/2;pl.add(belly);
+const tail=cyl(.75,.2,3,0xffffff,0,0,-5.5,pl);tail.rotation.x=Math.PI/2;
+const nz=ball(.75,0xffffff,0,0,4,pl);nz.scale.z=1.6;box(.55,.12,.35,0x2a3550,0,.36,4.75,pl);
+[-1,1].forEach(s=>{box(.02,.1,6.4,0x33405c,s*.73,.2,.4,pl);
+ const e=cyl(.42,.4,1.6,0xc9d0da,s*1.9,-.62,1.1,pl);e.rotation.x=Math.PI/2;const f=cyl(.3,.3,.1,0x3c414d,s*1.9,-.62,1.93,pl);f.rotation.x=Math.PI/2;box(.12,.4,.7,0xaab2be,s*1.9,-.35,.7,pl)});
+const tx=document.createElement("canvas");tx.width=512;tx.height=64;const tc=tx.getContext("2d");tc.fillStyle="#1b3f9a";tc.font="italic bold 46px sans-serif";tc.textAlign="center";tc.textBaseline="middle";tc.fillText("CHINA AIRLINES",256,34);
+const tmap=new T.CanvasTexture(tx);
+[1,-1].forEach(s=>{const t=new T.Mesh(new T.PlaneGeometry(3.6,.45),new T.MeshBasicMaterial({map:tmap,transparent:true}));t.position.set(s*.6,.5,1.9);t.rotation.y=s*Math.PI/2;pl.add(t)});
+const wg=wing(1,0xe3eaf2);wg.position.set(0,-.25,.4);pl.add(wg);
+[1,-1].forEach(s=>{const sk=box(.08,.95,.75,0x4766c9,s*4.95,.25,-1.45,pl);sk.rotation.z=s*.18});
+const sh=new T.Shape();sh.moveTo(-4.2,.6);sh.lineTo(-5.6,3);sh.lineTo(-6.2,3);sh.lineTo(-6,.5);sh.closePath();
+const fin=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false}),LM(0xf3f0fb));fin.rotation.y=-Math.PI/2;fin.position.x=.06;pl.add(fin);
+const st=wing(.42,0xe3eaf2);st.position.set(0,.2,-6.2);pl.add(st);
+[1,-1].forEach(s=>{const fl=new T.Group();for(let i=0;i<5;i++){const a=i*Math.PI*2/5,p=ball(.2,0xe8607f,Math.cos(a)*.22,Math.sin(a)*.22,0,fl);p.scale.z=.25}ball(.1,0xa8284a,0,0,0,fl);fl.rotation.y=s*Math.PI/2;fl.position.set(s*.07,1.95,-5.4);fl.scale.setScalar(1.3);pl.add(fl)});
+const V=new T.Group();V.add(pl);V.scale.setScalar(.5);scene.add(V);
+let cur=S.km,ang=.7,hop=0,wob=0,camP=new T.Vector3(),look=new T.Vector3(),drag=null,moved=0;
+const bursts=[];
+function burst(p,n){for(let i=0;i<(n||36);i++){const m=new T.Mesh(new T.BoxGeometry(.35,.35,.35),M(new T.Color().setHSL(Math.random(),.9,.55)));m.position.copy(p);m.userData={v:new T.Vector3((Math.random()-.5)*.6,.3+Math.random()*.4,(Math.random()-.5)*.6),life:70};scene.add(m);bursts.push(m)}}
+function resize(){if(!R)return;const w=$("stage").clientWidth,h=$("stage").clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener("resize",resize);if(window.ResizeObserver)new ResizeObserver(resize).observe($("stage"));resize();
+const cv=$("c");
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;moved=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(drag===null)return;const d=e.clientX-drag;drag=e.clientX;moved+=Math.abs(d);ang-=d*.01});
+cv.addEventListener("pointerup",()=>{drag=null;if(moved<8)honk()});
+function honk(){hop=1;beep(440,.15);setTimeout(()=>beep(554,.25),160)}
+const tk=$("track");MS.forEach(m=>tk.insertAdjacentHTML("beforeend",'<u style="left:calc('+m.k/TOT*100+'% - 2px)"></u>'));
+const MP=$("mrt"),ML=MP.getTotalLength();
+MS.forEach(m=>{const q=MP.getPointAtLength(m.k/TOT*ML);$("mm").insertAdjacentHTML("beforeend",'<circle cx="'+q.x+'" cy="'+q.y+'" r="2.5" fill="#fff" stroke="#1d2b3a"/>')});
+function mapUpd(k){const f=k/TOT*ML,q=MP.getPointAtLength(f);$("mfl").setAttribute("stroke-dasharray",f+" "+ML);$("mpl").setAttribute("x",q.x);$("mpl").setAttribute("y",q.y)}
+let last=performance.now(),clock=0;const tmp=new T.Vector3();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16.7,3);last=now;clock+=dt;
+ cur+=(S.km-cur)*Math.min(.025*dt,1);if(Math.abs(S.km-cur)<.2)cur=S.km;
+ const u=kmU(cur),p=curve.getPoint(u),tn=curve.getTangent(u);
+ hop=Math.max(0,hop-.035*dt);wob=Math.max(0,wob-.03*dt);
+ V.position.copy(p);V.position.y+=Math.sin(clock*.05)*.25;tmp.copy(p).add(tn);V.lookAt(tmp);
+ pl.rotation.z=(hop>0?Math.sin(hop*Math.PI*2)*.9:0)+Math.sin(clock*.6)*wob*.25;
+ const want=new T.Vector3(p.x+Math.sin(ang)*19,p.y+8,p.z+Math.cos(ang)*19);
+ if(!camP.lengthSq())camP.copy(want);camP.lerp(want,.06*dt);cam.position.copy(camP);look.lerp(p,.1);cam.lookAt(look);
+ dots.forEach(d=>d.material.color.setHex(d.userData.k<=cur+.5?0xff7a1a:0xffffff));
+ for(let i=bursts.length-1;i>=0;i--){const m=bursts[i],q=m.userData;m.position.add(q.v);q.v.y-=.015*dt;m.rotation.x+=.2;if(--q.life<=0){scene.remove(m);bursts.splice(i,1)}}
+ const km=Math.round(cur);$("fly").textContent="已飛 "+km+" / "+TOT+" 公里(還有 "+(TOT-km)+")";$("bar").style.width=cur/TOT*100+"%";mapUpd(cur);
+ if(R)R.render(scene,cam)}
+requestAnimationFrame(frame);
+
+/* ---------- 邏輯 ---------- */
+const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
+async function txn(fn){if(!db||user<0)return null;
+ try{return await runTransaction(db,async t=>{const ref=doc(db,"state","main"),s=await t.get(ref);
+  const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
+  const out=fn(q);if(!out)return null;t.set(ref,q);
+  (out.log||[]).forEach(l=>t.set(doc(collection(db,"logs")),Object.assign({ts:Date.now(),d:today(),u:uName(),km:q.km,type:"km"},l)));return out.res})}
+ catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
+function fx(old,nk){beep(660,.15);setTimeout(()=>beep(880,.2),150);hop=1;setTimeout(()=>burst(V.position),500);
+ const cr=MS.filter(m=>m.k>old&&m.k<=nk).pop();
+ if(cr){const i=MS.indexOf(cr);setTimeout(()=>{burst(V.position,60);beep(523,.2);setTimeout(()=>beep(784,.4),220);
+  if(i===6){pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
+async function change(d,why){
+ const r=await txn(q=>{const old=q.km;if(d>0&&old>=TOT)return{res:{full:true}};
+  let nk=Math.max(0,Math.min(TOT,old+d)),hit=false;if(d<0){const f=floorK(old);if(nk<f){nk=f;hit=true}}
+  const real=nk-old;if(real===0)return{res:{real:0,hit}};q.km=nk;
+  return{res:{old,nk,real,hit},log:[{t:why||(d>0?"加哩程":"扣哩程"),k:real}]}});
+ if(!r)return;
+ if(r.full){beep(300,.15);setTab(1);return}
+ if(r.real===0){$("fl").textContent=r.hit?"已經在地標了,不再扣囉(飛過的地標不會退回去)":"已經到終點";beep(300,.15);return}
+ if(r.real>0)fx(r.old,r.nk);else{wob=1.5;beep(180,.4,"sawtooth");$("fl").textContent=r.hit?"飛過的地標不會退回去,已扣到地標為止。":"飛行距離減少了,一起加油!"}}
+async function collect(){const r=await txn(q=>{if(q.km<TOT)return null;q.tickets.push({d:today(),u:null});q.km=0;
+ return{res:q.tickets.filter(t=>!t.u).length,log:[{t:"🎫收藏第 "+q.tickets.length+" 趟來回機票",k:0,type:"ticket"}]}});
+ if(r){cur=0;burst(V.position,80);beep(784,.3);setTimeout(()=>beep(1046,.4),250);pop("🎫","收藏成功!","庫存 "+r+" 張來回機票。新的一趟開始囉!")}}
+const kt=l=>l.type==="settings"?"📝":(l.k===0?"🎫":(l.k>0?"+":"")+l.k);
+const logRow=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc((USERS.find(u=>u[1]===l.u)||[""])[0])+" "+esc(l.t||"")+'</span><b style="color:var(--'+((l.k||0)>=0?"ok":"bad")+')">'+kt(l)+"</b></div>";
+function render(){
+ const k=S.km,pend=k>=TOT,ni=MS.findIndex(m=>m.k>k),n=ni<0?null:MS[ni];
+ $("trip").textContent="第 "+(S.tickets.length+1)+" 趟・小港 ✈ 成田";
+ $("nxt").textContent=n?"下一站:"+n.e+n.n+"(再 "+(n.k-k)+" 公里)・獎勵:"+S.rw[ni-1]:"🎉 已抵達成田!";
+ $("tkban").innerHTML=pend?'<div class="card tkc"><b>🎫 單程機票完成!</b><div class="sub">小港 ➜ 成田 ✅<br>成田 ➜ 小港 🎁 回程機票送給宇樂</div><button class="btn" id="coll">收藏來回機票,開始下一趟</button></div>':"";
+ if(pend)$("coll").onclick=collect;
+ const td=S.log.filter(l=>l.d===today()),sum=td.reduce((a,l)=>a+(l.type==="km"?l.k:0),0);
+ $("tsum").textContent=td.length?"今天 "+(sum>=0?"+":"")+sum+" 公里 "+(sum>=0?"🎉":"💪"):"今天還沒有紀錄";
+ $("tlog").innerHTML=td.map(logRow).join("");
+ const sums={};S.log.forEach(l=>{if(l.type==="km")sums[l.d]=(sums[l.d]||0)+l.k});let h="",cd="";
+ S.log.slice(0,150).forEach(l=>{if(l.d!==cd){cd=l.d;const v=sums[cd]||0;h+='<div class="sub" style="margin-top:8px;font-weight:700">'+esc((cd||"").slice(5))+" 當日合計 "+(v>=0?"+":"")+v+"</div>"}h+=logRow(l)});
+ $("alog").innerHTML=h||'<div class="sub">還沒有紀錄</div>';
+ const yr=today().slice(0,4);
+ $("tsum2").textContent="庫存 "+S.tickets.filter(t=>!t.u).length+" 張來回機票・"+yr+" 年已收藏 "+S.tickets.filter(t=>(t.d||"").slice(0,4)===yr).length+" 張(目標約 4 張)";
+ $("tlist").innerHTML=S.tickets.length?S.tickets.map((t,i)=>'<div class="tk"><div><b>第 '+(i+1)+' 趟來回</b><div class="sub">小港 ⇄ 成田・收藏 '+esc((t.d||"").slice(5))+"</div></div>"+(t.u?'<span class="sub">已出發 '+esc(t.u.slice(5))+"</span>":'<button class="gb" data-t="'+i+'">出發使用</button>')+"</div>").join(""):'<div class="sub">還沒有庫存機票。單程滿 '+TOT+" 公里就送回程機票!</div>";
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(b.dataset.c){const i=+b.dataset.t;txn(q=>{if(!q.tickets[i]||q.tickets[i].u)return null;q.tickets[i].u=today();return{res:1,log:[{t:"✈️使用第 "+(i+1)+" 趟機票出發",k:0,type:"ticket"}]}})}else{b.dataset.c=1;b.textContent="再按確認";setTimeout(()=>{delete b.dataset.c;b.textContent="出發使用"},3000)}});
+ $("gd").innerHTML=S.good.map((g,i)=>'<button class="gb" data-g="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>").join("");
+ $("bd").innerHTML=S.bad.map((g,i)=>'<button class="gb r" data-b="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>").join("");
+ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.g];change(g.k,g.e+g.n)});
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.b];change(-g.k,g.e+g.n)})}
+$("ca").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(n,$("cm").value||"加哩程")};
+$("cs").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(-n,$("cm").value||"扣哩程")};
+/* 條件清單:匯入 / 設定(每次修改都寫入紀錄) */
+const fmt=a=>a.map(g=>g.e+" "+g.n+" "+g.k).join("\n");
+const toObj=a=>({e:a[0],n:a[1],k:a[2]});
+const nm=(a,s)=>a.map(x=>s+x.e+x.n+" "+x.k);
+async function saveSet(g,b,rw){
+ const o=new Set(nm(S.good,"+").concat(nm(S.bad,"−"))),w=new Set(nm(g,"+").concat(nm(b,"−")));
+ const ad=[...w].filter(x=>!o.has(x)),rm=[...o].filter(x=>!w.has(x)),rc=rw.join("|")!==S.rw.join("|");
+ if(!ad.length&&!rm.length&&!rc)return false;
+ try{await setDoc(doc(db,"settings","main"),{good:g,bad:b,rw});
+  await setDoc(doc(collection(db,"logs")),{ts:Date.now(),d:today(),u:uName(),km:S.km,k:0,type:"settings",t:"更新條件:"+(ad.length?"新增 "+ad.join("、")+" ":"")+(rm.length?"移除 "+rm.join("、")+" ":"")+(rc?"修改獎勵":""),snap:JSON.stringify({good:g,bad:b,rw})});return true}
+ catch(e){pop("📶","沒有儲存成功","請檢查網路後再試");return false}}
+function parseList(t){const o={good:[],bad:[]};t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l[0]==="#")return;let p=l.split(/[\t,，;；]+|\s+/).filter(Boolean),ty=null;
+ if(/^(\+|＋|加|good|add)$/i.test(p[0])){ty="good";p.shift()}else if(/^(-|－|−|扣|bad|minus)$/i.test(p[0])){ty="bad";p.shift()}
+ const lk=p.pop()||"";if(!ty)ty=/^[-−－]/.test(lk)?"bad":"good";const km=parseInt(lk.replace(/[^\d]/g,""));if(!km||!p.length)return;
+ o[ty].push(p.length>=2?[p[0],p.slice(1).join(" "),km]:["⭐",p[0],km])});return o}
+$("impf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("imp").value=r.result};r.readAsText(f)};
+$("impb").onclick=async()=>{const o=parseList($("imp").value),n=o.good.length+o.bad.length;if(!n){$("impr").textContent="沒有讀到可匯入的項目,請檢查格式";return}
+ let g=S.good.slice(),b=S.bad.slice();
+ if($("impm").value==="rep"){if(o.good.length)g=o.good.map(toObj);if(o.bad.length)b=o.bad.map(toObj)}
+ else{o.good.forEach(x=>{if(!g.some(y=>y.n===x[1]))g.push(toObj(x))});o.bad.forEach(x=>{if(!b.some(y=>y.n===x[1]))b.push(toObj(x))})}
+ const ok=await saveSet(g,b,S.rw);$("impr").textContent=ok?"已匯入 "+n+" 項(加分 "+o.good.length+"、扣分 "+o.bad.length+"),所有人的畫面都會更新":"沒有新增項目(可能都已存在)";if(ok)$("imp").value=""};
+$("expb").onclick=()=>{$("imp").value=S.good.map(g=>"+ "+g.e+" "+g.n+" "+g.k).concat(S.bad.map(g=>"- "+g.e+" "+g.n+" "+g.k)).join("\n");$("impr").textContent="已把現有清單放進上方,可複製備份"};
+function cfg(){$("eg").value=fmt(S.good);$("eb").value=fmt(S.bad);$("er").value=S.rw.join("\n")}
+$("sv").onclick=async()=>{const g=parseList($("eg").value).good.map(toObj),b=parseList($("eb").value).good.map(toObj),r=$("er").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ if(await saveSet(g.length?g:S.good,b.length?b:S.bad,S.rw.map((x,i)=>r[i]||x)))pop("✅","已儲存","所有人的畫面都會更新")};
+let rc=0;$("rs").onclick=()=>{rc++;$("rm").textContent="再按一次確認:哩程歸零(紀錄與庫存機票保留)";setTimeout(()=>{rc=0;$("rm").textContent=""},3000);
+ if(rc>=2){rc=0;txn(q=>{q.km=0;return{res:1,log:[{t:"🔄重新開始旅程",k:0,type:"ticket"}]}}).then(()=>{cur=0;$("rm").textContent="已重來"})}};
+$("npb").onclick=async()=>{const v=$("np").value.trim();if(!/^\d{4}$/.test(v)){$("npm").textContent="請輸入 4 位數字";return}
+ try{await updatePassword(auth.currentUser,"yule-"+v);$("npm").textContent="密碼已變更,下次用新密碼登入";$("np").value=""}
+ catch(e){$("npm").textContent=e.code==="auth/requires-recent-login"?"請按左上角名字登出,重新登入後再改":"變更失敗:"+(e.code||e.message)}};
+/* 遊戲 */
+let g={on:false,n:0,last:0,ok:false,t:null};
+const lamp=()=>$("gmsg").textContent=g.ok?"🟢 綠燈!現在可以按":"🔴 紅燈,等一下…";
+$("gbtn").onclick=async()=>{
+ if(!g.on){g.on=true;g.n=0;g.ok=false;g.last=Date.now();$("gbtn").textContent="按!";$("gbar").style.width="0";g.t=setInterval(()=>{if(Date.now()-g.last>1500&&!g.ok){g.ok=true;lamp()}},200);lamp();return}
+ if(!g.ok){$("gmsg").classList.remove("shake");void $("gmsg").offsetWidth;$("gmsg").classList.add("shake");$("gmsg").textContent="太快了!飛機慢下來,慢慢來~";g.n=Math.max(0,g.n-1);g.last=Date.now();beep(200,.3);$("gbar").style.width=g.n*20+"%";return}
+ g.n++;g.ok=false;g.last=Date.now();hop=1;beep(500+g.n*100,.2);$("gbar").style.width=g.n*20+"%";lamp();
+ if(g.n>=5){clearInterval(g.t);g.on=false;$("gbtn").textContent="再玩一次";
+  const r=await txn(q=>{if(q.gd.d!==today())q.gd={d:today(),n:0};if(q.km>=TOT)return{res:{full:true}};if(q.gd.n>=3)return{res:{max:true}};
+   q.gd.n++;const old=q.km,nk=Math.min(TOT,old+10);q.km=nk;return{res:{old,nk,n:q.gd.n},log:[{t:"🛫慢慢開飛機",k:nk-old}]}});
+  if(!r)return;
+  if(r.full)$("gmsg").textContent="先去「飛行」頁收藏來回機票喔!";
+  else if(r.max){$("gmsg").textContent="今天的飛行獎勵拿完囉,明天再來!";burst(V.position)}
+  else{$("gmsg").textContent="成功!+10 公里 🎉("+r.n+"/3)";fx(r.old,r.nk)}}};
+cfg();render();
+</script>
+</body>
+</html>
