@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3f9a">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="宇樂飛行哩程">
 <title>宇樂的華航飛行哩程</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%AE%87%E6%A8%82%E7%9A%84%E8%8F%AF%E8%88%AA%E9%A3%9B%E8%A1%8C%E5%93%A9%E7%A8%8B%22%2C%22short_name%22%3A%22%E5%AE%87%E6%A8%82%E9%A3%9B%E8%A1%8C%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23eef6fc%22%2C%22theme_color%22%3A%22%231b3f9a%22%7D">
 <style>
 :root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
@@ -63,6 +67,22 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:20;padding:16px}
 .ov>div{background:var(--card);border-radius:24px;padding:20px;text-align:center;width:100%;max-width:340px;max-height:90%;overflow-y:auto}.ov .e{font-size:76px}
 .us{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.us button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 4px;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer}.us b{display:block;font-size:38px;font-weight:400}
+
+/* 撤銷與補救卡片 */
+.remedy{border:2px solid #f59e0b;background:rgba(245,158,11,.12);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.remedy .rbtn{border:0;background:linear-gradient(90deg,#10b981,#059669);color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;font-family:inherit;width:100%;margin-top:8px;cursor:pointer}
+.undo-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:13px}
+.undo-btn{border:1px solid var(--sub);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+/* 週報統計條 */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 12px;text-align:center}
+.stat-box{background:var(--bg);border-radius:12px;padding:8px 4px;border:1px solid var(--line)}
+.stat-box span{display:block;font-size:11px;color:var(--sub)}
+.stat-box b{font-size:17px}
+.rank-row{margin:6px 0;font-size:14px}
+.rank-head{display:flex;justify-content:space-between;margin-bottom:3px}
+.rank-bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.rank-bar i{display:block;height:100%;border-radius:4px}
+.pwa-btn{border:1px dashed var(--acc);background:rgba(255,122,26,.08);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;font-family:inherit;width:100%;margin-top:8px;cursor:pointer}
 
 /* ---------- 擬真駕駛艙小遊戲樣式 ---------- */
 .cockpit{background:linear-gradient(180deg,#122030 0%,#1d324a 100%);color:#f0f6fc;border-radius:20px;padding:14px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.28);user-select:none;-webkit-user-select:none}
@@ -160,9 +180,15 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
    <div class="pn on" id="p1">
     <div class="card"><b id="trip"></b><div class="sub" id="nxt"></div></div>
     <div id="tkban"></div>
-    <div class="card"><b>⚡ 常用快速紀錄</b><div class="sub" style="margin-bottom:8px">點一下直接幫飛機加油或提醒</div><div class="grid" id="qact"></div></div>
+    <div id="remban"></div>
+    <div class="card">
+     <b>⚡ 常用快速紀錄</b><div class="sub" style="margin-bottom:8px">點一下直接幫飛機加油或提醒</div>
+     <div class="grid" id="qact"></div>
+     <div id="undobar"></div>
+    </div>
     <div class="card"><b>📒 今天表現</b><div class="msg" id="tsum"></div><div id="tlog"></div></div>
     <div class="sub">拖曳畫面可旋轉視角；左上可切換「塗裝／天色／跟拍」；靠近或點右上小地圖可放大。</div>
+    <button class="pwa-btn" id="pwabtn">📲 加到手機主畫面，像 App 一樣點開使用</button>
     <div class="sub" id="net" style="color:var(--bad)"></div>
    </div>
    <div class="pn" id="p2">
@@ -202,9 +228,17 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
    <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div></div>
    <div class="pn" id="p4">
     <div class="card"><b>🏅 最近 7 天飛行印章</b><div class="sub">每天有往前飛就蓋一顆機長章</div><div class="stamps" id="stamps"></div></div>
+    <div class="card">
+     <b>📊 本週行為趨勢週報（近 7 天）</b>
+     <div class="sub">提供職能治療師、心理師與老師參考趨勢</div>
+     <div id="wrep"></div>
+     <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
+    </div>
     <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
    <div class="pn" id="p5">
+    <div id="remban5"></div>
+    <div id="undobar5"></div>
     <h2>➕ 好行為加哩程</h2><div class="grid" id="gd"></div>
     <h2>➖ 要提醒扣哩程</h2><div class="sub" id="fl">飛過的地標不會退回去。</div><div class="grid" id="bd"></div>
     <h2>✏️ 自訂</h2><div class="row"><input id="cn" type="number" value="10" inputmode="numeric"><input id="cm" placeholder="原因(選填)"></div>
@@ -276,6 +310,35 @@ let user=-1;
 const uName=()=>user>=0?USERS[user][1]:"";
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 
+/* 動態產生 iOS 專用 180x180 PNG App 圖示（避免部分 iOS 版本不顯示 SVG 圖示） */
+(function makePngIcon(){
+ try{
+  const c=document.createElement("canvas");c.width=180;c.height=180;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,"#1b3f9a");g.addColorStop(1,"#38bdf8");
+  x.fillStyle=g;x.fillRect(0,0,180,180);
+  x.fillStyle="rgba(244,114,182,.85)";x.beginPath();x.arc(130,48,22,0,Math.PI*2);x.fill();
+  x.fillStyle="#fff";x.beginPath();
+  x.moveTo(30,112);x.lineTo(84,82);x.lineTo(138,40);x.quadraticCurveTo(152,32,148,48);
+  x.lineTo(106,98);x.lineTo(128,140);x.lineTo(114,146);x.lineTo(86,110);x.lineTo(56,126);
+  x.lineTo(58,144);x.lineTo(48,148);x.lineTo(38,128);x.lineTo(22,120);x.closePath();x.fill();
+  $("ati").href=c.toDataURL("image/png");
+ }catch(e){}
+})();
+
+/* 加入主畫面教學 / PWA 觸發 */
+let defPrompt=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e});
+if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){
+ $("pwabtn").style.display="none";
+}
+$("pwabtn").onclick=async()=>{
+ if(defPrompt){defPrompt.prompt();defPrompt=null;return}
+ const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+ pop("📲","加到手機主畫面當 App",isIOS
+  ?"iPhone 請點 Safari 下方的「分享 ⬆️」按鈕 → 往下滑點「加入主畫面」→ 按「新增」，桌面就會出現華航飛機圖示囉！"
+  :"Android 請點 Chrome 右上角「⋮」選單 → 點「加到主畫面」或「安裝應用程式」，就能像 App 一樣一鍵點開！");
+};
+
 /* 小地圖點擊放大（手機/平板）＋點外部縮小 */
 $("mapbox").addEventListener("click",e=>{e.stopPropagation();$("mapbox").classList.toggle("big")});
 document.addEventListener("pointerdown",e=>{if(!$("mapbox").contains(e.target))$("mapbox").classList.remove("big")});
@@ -335,7 +398,7 @@ function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連�
   if(!s.exists()){await setDoc(doc(db,"settings","main"),{good:DEF.good,bad:DEF.bad,rw:DEF.rw});return}
   const d=s.data();S.good=d.good||S.good;S.bad=d.bad||S.bad;S.rw=d.rw||S.rw;
   if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")cfg();render()},er));
- unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(200)),s=>{S.log=s.docs.map(x=>x.data());render()},er))}
+ unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.log=s.docs.map(x=>x.data());render()},er))}
 function stop(){unsubs.forEach(f=>f());unsubs=[];firstSnap=true}
 if(cfgOK){$("login").style.display="flex";
  onAuthStateChanged(auth,u=>{
@@ -414,20 +477,19 @@ const glC=box(.44,.12,.04,0x38bdf8,0,.33,4.86,pl,glassMat);glC.rotation.x=-.35;
  const gs=box(.30,.11,.04,0x38bdf8,s*.43,.28,4.58,pl,glassMat);gs.rotation.y=s*.72;gs.rotation.x=-.2;
 });
 
-/* 動態產生客艙小窗＋彩繪貼圖（支援 3 種塗裝 × 日夜模式） */
+/* 動態產生客艙小窗＋彩繪貼圖 */
 const LIVERIES=[
  {id:"std",label:"🎨 標準機",fus:0xffffff,belly:0x3b5bc2,fin:0xf3f0fb,sk:0x3b5bc2,reg:"B-18101",title:"CHINA AIRLINES"},
  {id:"magpie",label:"🐦 藍鵲號",fus:0xf8fafc,belly:0x1e3a8a,fin:0x1e3a8a,sk:0xf59e0b,reg:"B-18908",title:"CHINA AIRLINES"},
  {id:"pika",label:"⚡ 皮卡丘",fus:0xfdf4ff,belly:0x7e22ce,fin:0x6b21a8,sk:0xfacc15,reg:"B-18101",title:"POKÉMON JET"}
 ];
 let curLiv=parseInt(localStorage.getItem("yule_liv")||"0")%LIVERIES.length;
-let skyMode=parseInt(localStorage.getItem("yule_sky")||"0")%4; // 0:自動 1:白天 2:黃昏 3:夜景
+let skyMode=parseInt(localStorage.getItem("yule_sky")||"0")%4;
 let isNight=false;
 
 function makeCabinTex(flip,livId,night){
  const cv=document.createElement("canvas");cv.width=1024;cv.height=120;const x=cv.getContext("2d");
  if(flip){x.translate(1024,0);x.scale(-1,1)}
- /* 彩繪裝飾層 */
  if(livId==="magpie"){
   const gr=x.createLinearGradient(120,0,980,0);gr.addColorStop(0,"rgba(30,58,138,0)");gr.addColorStop(.5,"rgba(37,99,235,.55)");gr.addColorStop(1,"rgba(15,23,42,.9)");
   x.fillStyle=gr;x.beginPath();x.moveTo(150,110);x.quadraticCurveTo(560,65,1010,20);x.lineTo(1010,120);x.closePath();x.fill();
@@ -435,7 +497,6 @@ function makeCabinTex(flip,livId,night){
  }else if(livId==="pika"){
   const gr=x.createLinearGradient(0,0,1024,0);gr.addColorStop(0,"rgba(244,114,182,.35)");gr.addColorStop(.5,"rgba(168,85,247,.55)");gr.addColorStop(1,"rgba(99,102,241,.75)");
   x.fillStyle=gr;x.fillRect(0,62,1024,58);
-  /* 閃電與星星裝飾 */
   [210,390,640,760].forEach(sx=>{
    x.fillStyle="#facc15";x.beginPath();x.moveTo(sx,66);x.lineTo(sx-12,86);x.lineTo(sx-2,86);x.lineTo(sx-10,108);x.lineTo(sx+14,82);x.lineTo(sx+3,82);x.closePath();x.fill();
   });
@@ -447,13 +508,11 @@ function makeCabinTex(flip,livId,night){
    x.fillStyle="#fff";x.beginPath();x.arc(bx,88,3.5,0,Math.PI*2);x.fill();x.stroke();
   });
  }
- /* 前後艙門與逃生門框 */
  x.strokeStyle=night?"rgba(148,163,184,.7)":"rgba(80,100,130,.75)";x.lineWidth=3;
  [54,500,565,935].forEach(dx=>{
   x.strokeRect(dx,18,32,74);
   x.fillStyle=night?"#fde047":"#2a3b55";x.beginPath();x.roundRect?x.roundRect(dx+9,28,14,18,6):x.rect(dx+9,28,14,18);x.fill();
  });
- /* 28 扇獨立橢圓客艙小窗（夜晚透出暖黃光） */
  for(let i=0;i<28;i++){
   const wx=110+i*28;
   if(wx>488&&wx<605)continue;
@@ -515,7 +574,7 @@ const st=wing(.42,0xe6edf5);st.position.set(0,.2,-6.25);pl.add(st);
 const plumGrp=new T.Group();pl.add(plumGrp);
 [1,-1].forEach(s=>{const fl=new T.Group();for(let i=0;i<5;i++){const a=i*Math.PI*2/5,p=ball(.2,0xe8607f,Math.cos(a)*.22,Math.sin(a)*.22,0,fl);p.scale.z=.25}ball(.1,0xa8284a,0,0,0,fl);fl.rotation.y=s*Math.PI/2;fl.position.set(s*.07,1.98,-5.45);fl.scale.setScalar(1.32);plumGrp.add(fl)});
 
-/* 航空燈光（左紅右綠航行燈 ＋ 雙閃頻閃燈 ＋ 防撞燈） */
+/* 航空燈光 */
 const navL=ball(.13,0xff1e1e,5.08,.22,-1.45,pl,new T.MeshBasicMaterial({color:0xff1e1e}));
 const navR=ball(.13,0x1eff55,-5.08,.22,-1.45,pl,new T.MeshBasicMaterial({color:0x1eff55}));
 const strL=ball(.18,0xffffff,5.04,.24,-1.72,pl,new T.MeshBasicMaterial({color:0xffffff}));
@@ -523,7 +582,7 @@ const strR=ball(.18,0xffffff,-5.04,.24,-1.72,pl,new T.MeshBasicMaterial({color:0
 const bcnT=ball(.13,0xff2222,0,.80,.35,pl,new T.MeshBasicMaterial({color:0xff2222}));
 const bcnB=ball(.13,0xff2222,0,-.80,-.35,pl,new T.MeshBasicMaterial({color:0xff2222}));
 
-/* 白色落地燈光束 (Landing Lights) */
+/* 白色落地燈光束 */
 const landLights=new T.Group();pl.add(landLights);
 const beamMat=new T.MeshBasicMaterial({color:0xfffbeb,transparent:true,opacity:.26,side:T.DoubleSide,depthWrite:false});
 [[-.95,-.25,2.5],[.95,-.25,2.5],[0,-.85,4.1]].forEach(lp=>{
@@ -661,25 +720,21 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
  pl.rotation.z=(hop>0?Math.sin(hop*Math.PI*2)*.9:0)+Math.sin(clock*.6)*wob*.25 - bank;
  pl.rotation.x=-pitch*.45;
 
- /* 引擎螺旋紋旋轉 */
  const spinSpd=g.on?(.22+g.n*.08+thrPct*.55):.16;
  spinners.forEach(sp=>{sp.rotation.z+=spinSpd*dt});
 
- /* 航空燈光閃爍（Airbus 雙閃頻閃燈 ＋ 紅色防撞燈） */
  const stPhase=now%1400;
  const stOn=(stPhase<70)||(stPhase>160&&stPhase<230);
  strL.visible=stOn;strR.visible=stOn;
  const bcnOn=(now%1150)<160;
  bcnT.visible=bcnOn;bcnB.visible=bcnOn;
 
- /* 起落架與落地燈自動控制 */
  const needGear=(g.on?(g.n<3):(cur<45||cur>TOT-45));
  gearDeploy+=((needGear?1:0)-gearDeploy)*.08*dt;
  gearGrp.visible=gearDeploy>.05;
  gearGrp.scale.y=Math.max(.01,gearDeploy);
  landLights.visible=needGear||(g.on&&g.n<4);
 
- /* 雙引擎飛機雲尾跡 */
  cTick+=dt;
  const airborne=g.on?(g.n>=2||thrPct>.3):(cur>35&&cur<TOT-35);
  if(airborne&&cTick>(g.on?2.2:4.5)){
@@ -698,13 +753,11 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
   if(q.life<=0){scene.remove(c);c.geometry.dispose();c.material.dispose();contrails.splice(i,1)}
  }
 
- /* 更新駕駛艙動態地平線 */
  if($("hball")){
   const deg=(-bank*52).toFixed(1),ty=(pitch*26).toFixed(1);
   $("hball").style.transform="rotate("+deg+"deg) translateY("+ty+"px)";
  }
 
- /* 飛行模式：氣流線與金色光圈 */
  windGroup.visible=g.on;ring.visible=g.on;
  if(g.on){
   windGroup.position.copy(V.position);windGroup.lookAt(tmp);
@@ -726,7 +779,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
  if(R)R.render(scene,cam)}
 requestAnimationFrame(frame);
 
-/* ---------- 邏輯 ---------- */
+/* ---------- 核心邏輯（含撤銷上一筆 & 補救機制） ---------- */
 const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
 async function txn(fn){if(!db||user<0)return null;
  try{return await runTransaction(db,async t=>{const ref=doc(db,"state","main"),s=await t.get(ref);
@@ -738,26 +791,102 @@ function fx(old,nk){beep(660,.15);setTimeout(()=>beep(880,.2),150);hop=1;setTime
  const cr=MS.filter(m=>m.k>old&&m.k<=nk).pop();
  if(cr){const i=MS.indexOf(cr);setTimeout(()=>{burst(V.position,60);chime();
   if(i===6){spawnTireSmoke();pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
-async function change(d,why){
+async function change(d,why,extra){
  const r=await txn(q=>{const old=q.km;if(d>0&&old>=TOT)return{res:{full:true}};
-  let nk=Math.max(0,Math.min(TOT,old+d)),hit=false;if(d<0){const f=floorK(old);if(nk<f){nk=f;hit=true}}
+  let nk=Math.max(0,Math.min(TOT,old+d)),hit=false;
+  if(d<0&&!(extra&&extra.bypassFloor)){const f=floorK(old);if(nk<f){nk=f;hit=true}}
   const real=nk-old;if(real===0)return{res:{real:0,hit}};q.km=nk;
-  return{res:{old,nk,real,hit},log:[{t:why||(d>0?"加哩程":"扣哩程"),k:real}]}});
+  return{res:{old,nk,real,hit},log:[Object.assign({t:why||(d>0?"加哩程":"扣哩程"),k:real},extra||{})]}});
  if(!r)return;
  if(r.full){beep(300,.15);setTab(1);return}
  if(r.real===0){$("fl").textContent=r.hit?"已經在地標了,不再扣囉(飛過的地標不會退回去)":"已經到終點";beep(300,.15);return}
  if(r.real>0)fx(r.old,r.nk);else{wob=1.5;beep(180,.4,"sawtooth");$("fl").textContent=r.hit?"飛過的地標不會退回去,已扣到地標為止。":"飛行距離減少了,一起加油!"}}
+
+/* 1. 撤銷上一筆（新增一筆相反紀錄，保留完整歷史） */
+async function undoLog(l){
+ if(!l||!l.k)return;
+ await change(-l.k,"↩️撤銷："+l.t,{undoOf:l.ts,bypassFloor:true});
+}
+/* 2. 補救機制（犯錯後做好補救，加回一半公里數） */
+async function repairLog(l){
+ if(!l||l.k>=0)return;
+ const half=Math.max(1,Math.round(Math.abs(l.k)/2));
+ await change(half,"🩹補救："+l.t,{repairOf:l.ts});
+ pop("🩹","太棒了，勇敢補救！","犯錯沒關係，願意自己收拾與修正最棒了！加回 +"+half+" 公里 ✈️");
+}
+
 async function collect(){const r=await txn(q=>{if(q.km<TOT)return null;q.tickets.push({d:today(),u:null});q.km=0;
  return{res:q.tickets.filter(t=>!t.u).length,log:[{t:"🎫收藏第 "+q.tickets.length+" 趟來回機票",k:0,type:"ticket"}]}});
  if(r){cur=0;burst(V.position,80);chime();pop("🎫","收藏成功!","庫存 "+r+" 張來回機票。新的一趟開始囉!")}}
 const kt=l=>l.type==="settings"?"📝":(l.k===0?"🎫":(l.k>0?"+":"")+l.k);
 const logRow=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc((USERS.find(u=>u[1]===l.u)||[""])[0])+" "+esc(l.t||"")+'</span><b style="color:var(--'+((l.k||0)>=0?"ok":"bad")+')">'+kt(l)+"</b></div>";
+
+/* 3. 週報統計與 CSV 匯出 */
+function renderWeeklyReport(){
+ const cutoff=Date.now()-7*864e5;
+ const wkLogs=S.log.filter(l=>l.type==="km"&&(l.ts||0)>=cutoff&&!l.undoOf);
+ const undoneSet=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));
+ const valid=wkLogs.filter(l=>!undoneSet.has(l.ts));
+ let plus=0,minus=0;
+ const gMap={},bMap={};
+ valid.forEach(l=>{
+  if(l.k>0){plus+=l.k;const key=(l.t||"").replace(/^🩹補救：/,"");gMap[key]=(gMap[key]||0)+1}
+  else if(l.k<0){minus+=Math.abs(l.k);const key=l.t||"扣哩程";bMap[key]=(bMap[key]||0)+1}
+ });
+ const net=plus-minus;
+ const topG=Object.entries(gMap).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const topB=Object.entries(bMap).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const maxG=topG.length?topG[0][1]:1,maxB=topB.length?topB[0][1]:1;
+ let html='<div class="stat-grid">'
+  +'<div class="stat-box"><span>本週加分</span><b style="color:var(--ok)">+'+plus+'</b></div>'
+  +'<div class="stat-box"><span>本週扣分</span><b style="color:var(--bad)">-'+minus+'</b></div>'
+  +'<div class="stat-box"><span>淨飛行</span><b style="color:var(--acc)">'+(net>=0?"+":"")+net+'</b></div>'
+  +'</div>';
+ html+='<div class="sub" style="font-weight:700;margin-top:6px">🌟 最常獲得加分</div>';
+ html+=topG.length?topG.map(([n,c])=>'<div class="rank-row"><div class="rank-head"><span>'+esc(n)+'</span><b>'+c+' 次</b></div><div class="rank-bar"><i style="width:'+(c/maxG*100)+'%;background:var(--ok)"></i></div></div>').join(""):'<div class="sub">近 7 天尚無加分紀錄</div>';
+ html+='<div class="sub" style="font-weight:700;margin-top:10px">⚠️ 最常需要提醒</div>';
+ html+=topB.length?topB.map(([n,c])=>'<div class="rank-row"><div class="rank-head"><span>'+esc(n)+'</span><b>'+c+' 次</b></div><div class="rank-bar"><i style="width:'+(c/maxB*100)+'%;background:var(--bad)"></i></div></div>').join(""):'<div class="sub">近 7 天表現超棒，沒有扣分紀錄！</div>';
+ $("wrep").innerHTML=html;
+}
+$("csvbtn").onclick=()=>{
+ const rows=[["日期","時間","操作者","類型","行為項目","哩程變動","操作後總哩程"]];
+ S.log.forEach(l=>{
+  const dt=new Date(l.ts||Date.now());
+  const tm=dt.toTimeString().slice(0,8);
+  const tp=l.undoOf?"撤銷":(l.repairOf?"補救":(l.type==="settings"?"設定":(l.type==="ticket"?"機票":(l.k>=0?"加分":"扣分"))));
+  rows.push([l.d||"",tm,l.u||"",tp,l.t||"",l.k||0,l.km||0]);
+ });
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="宇樂飛行哩程紀錄_"+today()+".csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
 function render(){
  const k=S.km,pend=k>=TOT,ni=MS.findIndex(m=>m.k>k),n=ni<0?null:MS[ni];
  $("trip").textContent="第 "+(S.tickets.length+1)+" 趟・小港 ✈ 成田";
  $("nxt").textContent=n?"下一站:"+n.e+n.n+"(再 "+(n.k-k)+" 公里)・獎勵:"+S.rw[ni-1]:"🎉 已抵達成田!";
  $("tkban").innerHTML=pend?'<div class="card tkc"><b>🎫 單程機票完成!</b><div class="sub">小港 ➜ 成田 ✅<br>成田 ➜ 小港 🎁 回程機票送給宇樂</div><button class="btn" id="coll">收藏來回機票,開始下一趟</button></div>':"";
  if(pend)$("coll").onclick=collect;
+
+ /* 找出最近一筆可撤銷紀錄 & 今天尚未補救的扣分紀錄 */
+ const undoneSet=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));
+ const repairedSet=new Set(S.log.filter(l=>l.repairOf).map(l=>l.repairOf));
+ const lastKm=S.log.find(l=>l.type==="km"&&l.k!==0&&!l.undoOf&&!undoneSet.has(l.ts));
+ const lastBadToday=S.log.find(l=>l.type==="km"&&l.d===today()&&l.k<0&&!l.undoOf&&!undoneSet.has(l.ts)&&!repairedSet.has(l.ts));
+
+ const remHtml=lastBadToday?('<div class="remedy"><b>🩹 犯錯可以補救喔！</b><div class="sub">剛剛因「'+esc(lastBadToday.t)+'」扣了 '+Math.abs(lastBadToday.k)+' 公里。如果宇樂已經自己收好或道歉補救，可以加回一半！</div><button class="rbtn" data-rem="1">✅ 宇樂已做好補救，加回 +'+Math.max(1,Math.round(Math.abs(lastBadToday.k)/2))+' 公里</button></div>'):"";
+ $("remban").innerHTML=remHtml;$("remban5").innerHTML=remHtml;
+ document.querySelectorAll("[data-rem]").forEach(b=>b.onclick=()=>repairLog(lastBadToday));
+
+ const undoHtml=lastKm?('<div class="undo-bar"><span>上一筆：'+esc(lastKm.t)+' ('+(lastKm.k>0?"+":"")+lastKm.k+')</span><button class="undo-btn" data-undo="1">↩️ 撤銷這筆</button></div>'):"";
+ $("undobar").innerHTML=undoHtml;$("undobar5").innerHTML=undoHtml;
+ document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.c){undoLog(lastKm)}
+  else{b.dataset.c=1;b.textContent="再按確認撤銷";setTimeout(()=>{delete b.dataset.c;b.textContent="↩️ 撤銷這筆"},3000)}
+ });
+
  const qg=S.good.slice(0,3).map((g,i)=>'<button class="gb" data-qg="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>");
  const qb=S.bad.slice(0,1).map((g,i)=>'<button class="gb r" data-qb="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>");
  $("qact").innerHTML=qg.concat(qb).join("");
@@ -771,6 +900,7 @@ function render(){
  for(let i=6;i>=0;i--){const dt=new Date(Date.now()-i*864e5-new Date().getTimezoneOffset()*6e4);const ds=dt.toISOString().slice(0,10);const v=sums[ds]||0;
   stH+='<div class="st'+(v>0?" ok":"")+'"><span>'+ds.slice(8)+'日('+wk[dt.getUTCDay()]+')</span><b>'+(v>0?"✈️":(v<0?"💪":"⚪"))+'</b><span>'+(v>0?"+"+v:(v<0?v:"-"))+"</span></div>"}
  $("stamps").innerHTML=stH;
+ renderWeeklyReport();
  let h="",cd="";
  S.log.slice(0,150).forEach(l=>{if(l.d!==cd){cd=l.d;const v=sums[cd]||0;h+='<div class="sub" style="margin-top:8px;font-weight:700">'+esc((cd||"").slice(5))+" 當日合計 "+(v>=0?"+":"")+v+"</div>"}h+=logRow(l)});
  $("alog").innerHTML=h||'<div class="sub">還沒有紀錄</div>';
@@ -815,7 +945,7 @@ $("npb").onclick=async()=>{const v=$("np").value.trim();if(!/^\d{4}$/.test(v)){$
  try{await updatePassword(auth.currentUser,"yule-"+v);$("npm").textContent="密碼已變更,下次用新密碼登入";$("np").value=""}
  catch(e){$("npm").textContent=e.code==="auth/requires-recent-login"?"請按左上角名字登出,重新登入後再改":"變更失敗:"+(e.code||e.message)}};
 
-/* ---------- 擬真駕駛艙起飛遊戲（隨機長紅燈＋推油門＋左右轉＋光圈＋語音） ---------- */
+/* ---------- 擬真駕駛艙起飛遊戲 ---------- */
 const STAGES=[
  {spd:80,alt:0,name:"滑行至跑道",voice:"引擎啟動，滑行到跑道囉，請耐心等下一次綠燈"},
  {spd:180,alt:0,name:"跑道加速衝刺",voice:"跑道加速中，表現很棒，請等綠燈"},
@@ -880,7 +1010,6 @@ $("gstart").onclick=()=>{
   }
  },200);
 };
-/* 左右轉操縱桿 */
 function bindSteer(id,dir){
  const el=$(id);
  const on=e=>{e.preventDefault();steerDir=dir;el.classList.add("on")};
@@ -890,7 +1019,6 @@ function bindSteer(id,dir){
 }
 bindSteer("yleft",-1);bindSteer("yright",1);
 
-/* 實體感油門推桿互動 */
 const thrEl=$("thr");
 function calcPct(clientY){const r=thrEl.getBoundingClientRect();return 1-(clientY-r.top-28)/(r.height-56)}
 thrEl.addEventListener("pointerdown",e=>{
