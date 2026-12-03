@@ -17,7 +17,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
 :root[data-theme="dark"]{--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}input,textarea,select{user-select:text;-webkit-user-select:text}
 #app{height:100%;display:flex;flex-direction:column}
 #stage{position:relative;flex:0 0 40%;min-height:235px;background:#9fd8ff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -67,6 +67,21 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:20;padding:16px}
 .ov>div{background:var(--card);border-radius:24px;padding:20px;text-align:center;width:100%;max-width:340px;max-height:90%;overflow-y:auto}.ov .e{font-size:76px}
 .us{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.us button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 4px;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer}.us b{display:block;font-size:38px;font-weight:400}
+
+
+/* 聖誕禮物進度卡（1.4米紅色電動聯結卡車） & 今日任務條 */
+.xmas-card{background:linear-gradient(135deg,#fff5f5 0%,#fef2f2 55%,#fffbeb 100%);border:2px solid #ef4444;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(239,68,68,.14)}
+@media (prefers-color-scheme:dark){.xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}}
+.xmas-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.xmas-badge{background:#dc2626;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.truck-svg{width:100%;height:auto;display:block;margin:8px 0 4px;border-radius:10px;background:rgba(255,255,255,.65);padding:4px}
+@media (prefers-color-scheme:dark){.truck-svg{background:rgba(15,23,42,.55)}}
+.xmas-parts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;text-align:center}
+.xp{background:rgba(0,0,0,.05);border:1px solid var(--line);border-radius:8px;padding:4px 2px;font-size:11px;opacity:.55}
+.xp.on{background:rgba(220,38,38,.14);border-color:#ef4444;opacity:1;font-weight:700}
+.xp b{display:block;font-size:15px}
+.daily-bar{margin:8px 0 4px;background:var(--bg);border-radius:12px;padding:8px 10px;border:1px solid var(--line)}
+.daily-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px}
 
 /* 撤銷與補救卡片 */
 .remedy{border:2px solid #f59e0b;background:rgba(245,158,11,.12);border-radius:16px;padding:12px 14px;margin-bottom:10px}
@@ -153,6 +168,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
    <button id="camv">🎥 遠景</button>
    <button id="livv">🎨 標準機</button>
    <button id="skyv">☀️ 自動天色</button>
+   <button id="xmasv">🎄 聖誕雪景</button>
   </div>
   <div id="mapbox" title="靠近或點擊可放大地圖">
    <svg id="mm" viewBox="0 0 300 104">
@@ -194,13 +210,51 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
     <div class="card"><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div></div>
     <div id="tkban"></div>
     <div id="remban"></div>
+    <div class="xmas-card" id="xmascard">
+     <div class="xmas-head">
+      <b>🎄 聖誕貨櫃：1.4米電動聯結卡車</b>
+      <span class="xmas-badge" id="xmasbadge">0 / 6 節</span>
+     </div>
+     <div class="sub" id="xmastxt">1400+零件・雙馬達遙控編程！累積好行為解鎖每一節車廂</div>
+     <svg class="truck-svg" viewBox="0 0 360 66">
+      <line x1="6" y1="56" x2="354" y2="56" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+      <!-- 5節聯結貨斗 (從左到右: 第5節..第1節) -->
+      <g id="tr5" opacity=".25"><rect x="10" y="30" width="44" height="16" rx="2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/><rect x="12" y="27" width="40" height="4" fill="#1e293b"/><circle cx="20" cy="50" r="5" fill="#1e293b"/><circle cx="44" cy="50" r="5" fill="#1e293b"/><line x1="54" y1="42" x2="62" y2="42" stroke="#475569" stroke-width="2.5"/></g>
+      <g id="tr4" opacity=".25"><rect x="62" y="30" width="44" height="16" rx="2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/><rect x="64" y="27" width="40" height="4" fill="#1e293b"/><circle cx="72" cy="50" r="5" fill="#1e293b"/><circle cx="96" cy="50" r="5" fill="#1e293b"/><line x1="106" y1="42" x2="114" y2="42" stroke="#475569" stroke-width="2.5"/></g>
+      <g id="tr3" opacity=".25"><rect x="114" y="30" width="44" height="16" rx="2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/><rect x="116" y="27" width="40" height="4" fill="#1e293b"/><circle cx="124" cy="50" r="5" fill="#1e293b"/><circle cx="148" cy="50" r="5" fill="#1e293b"/><line x1="158" y1="42" x2="166" y2="42" stroke="#475569" stroke-width="2.5"/></g>
+      <g id="tr2" opacity=".25"><rect x="166" y="30" width="44" height="16" rx="2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/><rect x="168" y="27" width="40" height="4" fill="#1e293b"/><circle cx="176" cy="50" r="5" fill="#1e293b"/><circle cx="200" cy="50" r="5" fill="#1e293b"/><line x1="210" y1="42" x2="218" y2="42" stroke="#475569" stroke-width="2.5"/></g>
+      <g id="tr1" opacity=".25"><rect x="218" y="30" width="44" height="16" rx="2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/><rect x="220" y="27" width="40" height="4" fill="#1e293b"/><circle cx="228" cy="50" r="5" fill="#1e293b"/><circle cx="252" cy="50" r="5" fill="#1e293b"/><line x1="262" y1="42" x2="270" y2="42" stroke="#475569" stroke-width="2.5"/></g>
+      <!-- 紅色重型牽引車頭 -->
+      <g id="tr0" opacity=".25">
+       <rect x="270" y="32" width="32" height="14" rx="2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/>
+       <path d="M302 16 H334 L342 30 V46 H302 Z" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/>
+       <rect x="318" y="20" width="16" height="10" rx="1.5" fill="#38bdf8"/>
+       <rect x="308" y="12" width="6" height="4" fill="#facc15"/><rect x="322" y="12" width="6" height="4" fill="#facc15"/>
+       <circle cx="280" cy="50" r="5.5" fill="#1e293b"/><circle cx="294" cy="50" r="5.5" fill="#1e293b"/><circle cx="330" cy="50" r="5.5" fill="#1e293b"/>
+      </g>
+      <!-- 遙控器徽章 -->
+      <g id="tr6" opacity=".25">
+       <rect x="316" y="3" width="36" height="14" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+       <circle cx="324" cy="10" r="2.5" fill="#ef4444"/><circle cx="344" cy="10" r="2.5" fill="#22c55e"/>
+      </g>
+     </svg>
+     <div class="xmas-parts" id="xmasparts"></div>
+    </div>
     <div class="card">
      <b>⚡ 常用快速紀錄</b><div class="sub" style="margin-bottom:8px">點一下直接幫飛機加油或提醒</div>
      <div class="grid" id="qact"></div>
      <div id="undobar"></div>
     </div>
-    <div class="card"><b>📒 今天表現</b><div class="msg" id="tsum"></div><div id="tlog"></div></div>
-    <div class="sub">拖曳畫面可旋轉視角；點飛機或海上的鐵達尼號會鳴笛放煙火喔！靠近或點右上小地圖可放大。</div>
+    <div class="card">
+     <b>📒 今天表現</b>
+     <div class="daily-bar">
+      <div class="daily-head"><span id="dlbl">🎯 今日機長任務</span><span id="dval">0 / 60 公里</span></div>
+      <div class="track"><i id="dbar" style="width:0%"></i></div>
+     </div>
+     <div class="msg" id="tsum"></div>
+     <div id="tlog"></div>
+    </div>
+    <div class="sub">拖曳畫面可旋轉視角；點飛機、鐵達尼號或聖誕老人雪橇都有驚喜音效！被扣分禮物會掉進海裡喔～</div>
     <button class="pwa-btn" id="pwabtn">📲 加到手機主畫面，像 App 一樣點開使用</button>
     <div class="sub" id="net" style="color:var(--bad)"></div>
    </div>
@@ -287,8 +341,8 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
     <span>紀錄</span>
    </button>
    <button data-p="5" id="par">
-    <svg viewBox="0 0 24 24"><rect class="ico-fill" x="5" y="11" width="14" height="10" rx="2"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
-    <span>管理(長按)</span>
+    <svg viewBox="0 0 24 24"><circle class="ico-fill" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>管理</span>
    </button>
   </div>
  </div>
@@ -365,6 +419,8 @@ let actx=null,engGain=null,engFilter=null,engOsc=null,voiceOn=true;
 function ensureAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
 function beep(f,d,t){try{ensureAudio();const o=actx.createOscillator(),g=actx.createGain();o.type=t||"triangle";o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.14,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 function chime(){try{ensureAudio();[880,659.25].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.22;o.type="sine";o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.start(t);o.stop(t+.45)})}catch(e){}}
+function jingleBells(){try{ensureAudio();[659.25,659.25,659.25,659.25,659.25,659.25,659.25,783.99,523.25,587.33,659.25].forEach((f,i)=>{const d=[0,.14,.28,.48,.62,.76,.96,1.12,1.28,1.44,1.60][i];const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.start(t);o.stop(t+.18)})}catch(e){}}
+function splashSound(){try{ensureAudio();const buf=actx.createBuffer(1,actx.sampleRate*.45,actx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(actx.sampleRate*.14));const src=actx.createBufferSource();src.buffer=buf;const flt=actx.createBiquadFilter();flt.type="bandpass";flt.frequency.value=420;const g=actx.createGain();g.gain.value=.28;src.connect(flt);flt.connect(g);g.connect(actx.destination);src.start()}catch(e){}}
 function engineStart(){try{ensureAudio();if(engGain)return;
  const isShip=(g.mode==="ship");
  const buf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),data=buf.getChannelData(0);
@@ -432,8 +488,7 @@ function setTab(p){
  document.querySelectorAll(".pn").forEach(x=>x.classList.toggle("on",x.id==="p"+p));
  $("content").scrollTop=0
 }
-document.querySelectorAll("#tabs button").forEach(b=>{if(b.id!=="par")b.onclick=()=>setTab(+b.dataset.p)});
-let ht;$("par").addEventListener("pointerdown",()=>{ht=setTimeout(()=>setTab(5),900)});["pointerup","pointerleave"].forEach(e=>$("par").addEventListener(e,()=>clearTimeout(ht)));
+document.querySelectorAll("#tabs button").forEach(b=>{b.onclick=()=>setTab(+b.dataset.p)});
 
 /* ---------- 3D 場景與日夜天色系統 ---------- */
 const T=THREE;let R;
@@ -458,12 +513,88 @@ starGeo.setAttribute("position",new T.Float32BufferAttribute(starPos,3));
 const stars=new T.Points(starGeo,new T.PointsMaterial({color:0xffffff,size:.65,transparent:true,opacity:.9}));
 stars.visible=false;scene.add(stars);
 
-function isl(x,z,sx,sz,r){const g=new T.Group();const a=cyl(1,1.05,.5,0xf2dfa0,0,0,0,g);a.scale.set(sx+.8,1,sz+.8);const b=cyl(1,1,.7,0x6fbf5f,0,.2,0,g);b.scale.set(sx,1,sz);g.position.set(x,0,z);g.rotation.y=r||0;scene.add(g);return g}
+const ISLANDS=[];
+function isl(x,z,sx,sz,r){
+ const g=new T.Group();
+ const a=cyl(1,1.05,.5,0xf2dfa0,0,0,0,g);a.scale.set(sx+.8,1,sz+.8);
+ const b=cyl(1,1,.7,0x6fbf5f,0,.2,0,g);b.scale.set(sx,1,sz);
+ g.position.set(x,0,z);g.rotation.y=r||0;scene.add(g);
+ ISLANDS.push({x,z,rx:sx+.8,rz:sz+.8,rot:r||0});
+ return g;
+}
 const tw=isl(-44,22,6,16,.25);[[-1,-5],[1,0],[0,6]].forEach(a=>add(new T.Mesh(new T.ConeGeometry(2.2,5,8),M(0x4f8f4a)),a[0]*2,3,a[1]*2,tw));
 box(8,.15,1.4,0x555555,-46,.4,22);box(1.6,5,1.6,0xcfd8e3,-49,2.8,26);box(3,1,3,0x4aa3df,-49,5.6,26);
 isl(-12,3,3.5,3,0);isl(8,-8,5,6,.4);isl(24,-17,7,3,-.3);isl(48,-26,14,22,-.5);
 add(new T.Mesh(new T.ConeGeometry(5,10,16),M(0x6a7fa0)),34,5,-22);add(new T.Mesh(new T.ConeGeometry(1.9,3.8,16),M(0xffffff)),34,8.1,-22);
 box(8,.15,1.4,0x555555,52,.5,-30);cyl(.9,1.2,6,0xf2f2f2,56,3.4,-34);cyl(1.8,1.4,1.4,0xe0392b,56,6.8,-34);
+
+/* 7 座深水港口座標（全部位於各島嶼海岸線外深水區，絕不開上陸地） */
+const PORTS=[
+ {k:0,    name:"小港外港",     x:-34.0, z:32.0,  px:-39.5, pz:29.5},
+ {k:400,  name:"台灣東北外港", x:-21.0, z:19.5,  px:-21.0, pz:19.5, buoy:true},
+ {k:850,  name:"沖繩那霸港",   x:-8.0,  z:10.5,  px:-10.5, pz:6.8},
+ {k:1400, name:"九州鹿兒島港", x:12.0,  z:2.0,   px:9.8,   pz:-1.8},
+ {k:1850, name:"四國高知港",   x:27.0,  z:-9.5,  px:25.0,  pz:-13.5},
+ {k:2200, name:"駿河灣清水港", x:37.5,  z:-1.0,  px:39.5,  pz:-6.5},
+ {k:2450, name:"東京灣橫濱港", x:50.5,  z:4.5,   px:51.0,  pz:-1.5}
+];
+const shipCurve=new T.CatmullRomCurve3(PORTS.map(pt=>new T.Vector3(pt.x,0,pt.z)));
+
+/* 建造 3D 港口木棧橋、繫船柱與紅白燈塔 */
+PORTS.forEach(pt=>{
+ const pg=new T.Group();
+ if(pt.buoy){
+  cyl(.35,.48,.45,0xf59e0b,pt.x,.22,pt.z,pg,PM(0xf59e0b,70));
+  cyl(.08,.08,.9,0xffffff,pt.x,.85,pt.z,pg);
+  ball(.16,0x34d399,pt.x,1.35,pt.z,pg,new T.MeshBasicMaterial({color:0x34d399}));
+ }else{
+  const dx=pt.x-pt.px,dz=pt.z-pt.pz,len=Math.hypot(dx,dz);
+  const mx=(pt.x+pt.px)/2,mz=(pt.z+pt.pz)/2;
+  const pier=box(1.3,.22,len,0x92400e,mx,.26,mz,pg,PM(0x92400e,45));
+  pier.rotation.y=Math.atan2(dx,dz);
+  /* 棧橋盡頭橫向停靠平台與繫船柱 */
+  const dock=box(3.4,.26,1.3,0xb45309,pt.x,.28,pt.z,pg,PM(0xb45309,50));
+  dock.rotation.y=Math.atan2(dx,dz);
+  [-1.3,1.3].forEach(off=>{
+   const bx=pt.x+Math.cos(Math.atan2(dx,dz))*off,bz=pt.z-Math.sin(Math.atan2(dx,dz))*off;
+   cyl(.11,.13,.35,0xfacc15,bx,.52,bz,pg,PM(0xfacc15,80));
+  });
+  /* 港口紅白燈塔 */
+  cyl(.32,.46,2.2,0xffffff,pt.px,1.25,pt.pz,pg,PM(0xffffff,60));
+  cyl(.36,.38,.55,0xdc2626,pt.px,1.8,pt.pz,pg,PM(0xdc2626,60));
+  ball(.24,0xfef08a,pt.px,2.52,pt.pz,pg,new T.MeshBasicMaterial({color:0xfef08a}));
+ }
+ scene.add(pg);
+});
+
+/* 陸地碰撞防護：確保船首與船尾永遠保持在各島嶼海岸線外深水區 */
+function keepShipOffLand(pos){
+ const shipHalf=3.4;
+ for(let i=0;i<ISLANDS.length;i++){
+  const is=ISLANDS[i];
+  const dx=pos.x-is.x,dz=pos.z-is.z;
+  const c=Math.cos(is.rot),s=Math.sin(is.rot);
+  const lx=dx*c-dz*s,lz=dx*s+dz*c;
+  const rx=is.rx+shipHalf,rz=is.rz+shipHalf;
+  const norm=Math.hypot(lx/rx,lz/rz);
+  if(norm<1.0){
+   const sc=(norm<0.001)?1.0:(1.02/norm);
+   const nlx=(norm<0.001)?rx:(lx*sc);
+   const nlz=(norm<0.001)?0:(lz*sc);
+   pos.x=is.x+nlx*c+nlz*s;
+   pos.z=is.z-nlx*s+nlz*c;
+  }
+ }
+}
+function getNearestPort(pos){
+ let best=PORTS[0],bestD=1e9;
+ for(let i=0;i<PORTS.length;i++){
+  const d=Math.hypot(pos.x-PORTS[i].x,pos.z-PORTS[i].z);
+  if(d<bestD){bestD=d;best=PORTS[i]}
+ }
+ return best;
+}
+
 const P=[[-46,1.2,22],[-26,11,12],[-12,14,3],[8,15,-8],[24,14,-17],[34,15,-22],[52,1.5,-30]].map(a=>new T.Vector3(...a));
 const curve=new T.CatmullRomCurve3(P);
 const kmU=k=>{k=Math.max(0,Math.min(TOT,k));let i=0;while(i<5&&k>=MS[i+1].k)i++;return(i+(k-MS[i].k)/(MS[i+1].k-MS[i].k))/6};
@@ -622,50 +753,66 @@ cyl(.05,.05,.62,0xcbd5e1,0,-.95,3.5,gearGrp,strutMat);
 let gearDeploy=1;
 
 
-/* ---------- 鐵達尼號 (RMS Titanic) 3D 郵輪模型（外層航向群組 + 內層波浪搖擺群組，永不翻覆） ---------- */
-function makeShipHullShape(){
+/* ---------- 鐵達尼號 (RMS Titanic) 3D 雙段可斷裂郵輪模型（進水→船尾翹起→中央斷裂沉沒） ---------- */
+function makeBowShape(){
  const s=new T.Shape();
  s.moveTo(0,4.9);
  s.quadraticCurveTo(.68,2.6,.74,.4);
+ s.lineTo(.74,0);
+ s.lineTo(-.74,0);
+ s.lineTo(-.74,.4);
+ s.quadraticCurveTo(-.68,2.6,0,4.9);
+ return s;
+}
+function makeSternShape(){
+ const s=new T.Shape();
+ s.moveTo(-.74,0);
+ s.lineTo(.74,0);
  s.lineTo(.72,-3.4);
  s.quadraticCurveTo(.62,-4.55,0,-4.85);
  s.quadraticCurveTo(-.62,-4.55,-.72,-3.4);
- s.lineTo(-.74,.4);
- s.quadraticCurveTo(-.68,2.6,0,4.9);
+ s.lineTo(-.74,0);
  return s;
 }
 const titanicGrp=new T.Group();
 const shipBody=new T.Group();
 titanicGrp.add(shipBody);
 
-const hullShape=makeShipHullShape();
-/* 紅色吃水線船底 (Y: 0.00 ~ 0.28) */
-const keelGeo=new T.ExtrudeGeometry(hullShape,{depth:.24,bevelEnabled:true,bevelThickness:.02,bevelSize:.03,bevelSegments:2});
-keelGeo.rotateX(Math.PI/2);
-const keelMesh=new T.Mesh(keelGeo,PM(0xdc2626,60));keelMesh.position.y=.26;shipBody.add(keelMesh);
+/* 前半船身 (bowHalf) 與後半船身 (sternHalf)，以船舯 z=0 為斷裂樞軸 */
+const bowHalf=new T.Group();shipBody.add(bowHalf);
+const sternHalf=new T.Group();shipBody.add(sternHalf);
 
-/* 黑色船身主體 (Y: 0.24 ~ 0.84) */
-const hullGeo=new T.ExtrudeGeometry(hullShape,{depth:.56,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2});
-hullGeo.rotateX(Math.PI/2);
-const hullMesh=new T.Mesh(hullGeo,PM(0x1e293b,85));hullMesh.position.y=.82;shipBody.add(hullMesh);
+function addHullPart(shape,parent){
+ const kGeo=new T.ExtrudeGeometry(shape,{depth:.24,bevelEnabled:true,bevelThickness:.02,bevelSize:.03,bevelSegments:2});
+ kGeo.rotateX(Math.PI/2);
+ const kMesh=new T.Mesh(kGeo,PM(0xdc2626,60));kMesh.position.y=.26;parent.add(kMesh);
 
-/* 金黃色船身飾線 ＋ 柚木甲板 (Y: 0.84 ~ 0.90) */
-const trimGeo=new T.ExtrudeGeometry(hullShape,{depth:.05,bevelEnabled:false});
-trimGeo.rotateX(Math.PI/2);
-const trimMesh=new T.Mesh(trimGeo,PM(0xfbbf24,90));trimMesh.position.y=.87;trimMesh.scale.set(1.015,1,1.005);shipBody.add(trimMesh);
-const deckMesh=new T.Mesh(trimGeo,PM(0xd97706,45));deckMesh.position.y=.88;deckMesh.scale.set(.97,1,.98);shipBody.add(deckMesh);
+ const hGeo=new T.ExtrudeGeometry(shape,{depth:.56,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2});
+ hGeo.rotateX(Math.PI/2);
+ const hMesh=new T.Mesh(hGeo,PM(0x1e293b,85));hMesh.position.y=.82;parent.add(hMesh);
+
+ const tGeo=new T.ExtrudeGeometry(shape,{depth:.05,bevelEnabled:false});
+ tGeo.rotateX(Math.PI/2);
+ const tMesh=new T.Mesh(tGeo,PM(0xfbbf24,90));tMesh.position.y=.87;tMesh.scale.set(1.015,1,1.005);parent.add(tMesh);
+ const dMesh=new T.Mesh(tGeo,PM(0xd97706,45));dMesh.position.y=.88;dMesh.scale.set(.97,1,.98);parent.add(dMesh);
+}
+addHullPart(makeBowShape(),bowHalf);
+addHullPart(makeSternShape(),sternHalf);
+
+/* 斷裂處內部隔艙壁板（平時閉合，斷裂時露出深色艙壁） */
+box(1.36,.72,.05,0x3f1d0b,0,.52,.01,bowHalf,PM(0x3f1d0b,30));
+box(1.36,.72,.05,0x3f1d0b,0,.52,-.01,sternHalf,PM(0x3f1d0b,30));
 
 /* 船身兩側舷窗貼圖（支援夜晚暖黃燈光） */
 function makeShipSideTex(night){
- const cv=document.createElement("canvas");cv.width=512;cv.height=64;const x=cv.getContext("2d");
- x.clearRect(0,0,512,64);
- for(let i=0;i<26;i++){
-  const wx=32+i*17;
+ const cv=document.createElement("canvas");cv.width=256;cv.height=64;const x=cv.getContext("2d");
+ x.clearRect(0,0,256,64);
+ for(let i=0;i<13;i++){
+  const wx=14+i*18;
   x.fillStyle=night?"#fde047":"#1e293b";
-  x.fillRect(wx,10,10,12);
-  x.fillRect(wx,28,10,10);
+  x.fillRect(wx,10,11,12);
+  x.fillRect(wx,28,11,10);
  }
- x.fillStyle="#fde047";x.font="bold 15px serif";x.fillText("TITANIC",414,54);
  return new T.CanvasTexture(cv);
 }
 const shipWinMat=new T.MeshBasicMaterial({map:makeShipSideTex(false),transparent:true,depthWrite:false});
@@ -674,68 +821,101 @@ function refreshShipTex(){
  shipWinMat.map=makeShipSideTex(isNight);shipWinMat.needsUpdate=true;
 }
 
-/* 白色三層上層建築 ＋ 駕駛台 ＋ 12 艘救生艇 */
-box(1.16,.34,5.5,0xffffff,0,1.04,-.15,shipBody,PM(0xffffff,70));
+/* 前半上層建築、駕駛台與前 6 艘救生艇 */
+box(1.16,.34,2.6,0xffffff,0,1.04,1.3,bowHalf,PM(0xffffff,70));
+box(.98,.26,2.05,0xf8fafc,0,1.32,1.025,bowHalf,PM(0xf8fafc,70));
+box(1.14,.22,.42,0xffffff,0,1.53,1.95,bowHalf,PM(0xffffff,75));
+box(1.08,.09,.06,0x38bdf8,0,1.55,2.16,bowHalf,PM(0x38bdf8,130));
 [1,-1].forEach(s=>{
- const wp=new T.Mesh(new T.PlaneGeometry(5.3,.32),shipWinMat);
- wp.position.set(s*.586,1.04,-.15);wp.rotation.y=s*Math.PI/2;shipBody.add(wp);
-});
-box(.98,.26,4.5,0xf8fafc,0,1.32,-.2,shipBody,PM(0xf8fafc,70));
-/* 駕駛台 (Bridge) */
-box(1.14,.22,.42,0xffffff,0,1.53,1.95,shipBody,PM(0xffffff,75));
-box(1.08,.09,.06,0x38bdf8,0,1.55,2.16,shipBody,PM(0x38bdf8,130));
-/* 兩側白色救生艇 */
-[-1,1].forEach(s=>{
- for(let i=0;i<6;i++){
-  const lb=ball(.11,0xffffff,s*.53,1.45,1.3-i*.58,shipBody,PM(0xffffff,65));
+ const wp=new T.Mesh(new T.PlaneGeometry(2.5,.32),shipWinMat);
+ wp.position.set(s*.586,1.04,1.3);wp.rotation.y=s*Math.PI/2;bowHalf.add(wp);
+ for(let i=0;i<3;i++){
+  const lb=ball(.11,0xffffff,s*.53,1.45,1.3-i*.55,bowHalf,PM(0xffffff,65));
   lb.scale.set(.65,.55,1.8);
  }
 });
 
-/* 行為獎勵解鎖：甲板彩色派對燈串（今日表現良好時亮起） */
-const partyLights=new T.Group();partyLights.visible=false;shipBody.add(partyLights);
-const partyCols=[0xff4d6d,0xfacc15,0x34d399,0x38bdf8,0xc084fc];
-[-1,1].forEach(s=>{
- for(let i=0;i<10;i++){
-  const c=partyCols[i%partyCols.length];
-  ball(.075,c,s*.56,1.48,2.1-i*.46,partyLights,new T.MeshBasicMaterial({color:c}));
+/* 後半上層建築與後 6 艘救生艇 */
+box(1.16,.34,2.9,0xffffff,0,1.04,-1.45,sternHalf,PM(0xffffff,70));
+box(.98,.26,2.45,0xf8fafc,0,1.32,-1.225,sternHalf,PM(0xf8fafc,70));
+[1,-1].forEach(s=>{
+ const wp=new T.Mesh(new T.PlaneGeometry(2.8,.32),shipWinMat);
+ wp.position.set(s*.586,1.04,-1.45);wp.rotation.y=s*Math.PI/2;sternHalf.add(wp);
+ for(let i=0;i<3;i++){
+  const lb=ball(.11,0xffffff,s*.53,1.45,-.45-i*.58,sternHalf,PM(0xffffff,65));
+  lb.scale.set(.65,.55,1.8);
  }
 });
 
-/* 四根經典黃黑煙囪（前3根排煙，第4根為通風裝飾煙囪） */
+/* 行為獎勵解鎖：甲板彩色派對燈串（前後半各一半） */
+const partyLightsF=new T.Group();partyLightsF.visible=false;bowHalf.add(partyLightsF);
+const partyLightsR=new T.Group();partyLightsR.visible=false;sternHalf.add(partyLightsR);
+const partyCols=[0xff4d6d,0xfacc15,0x34d399,0x38bdf8,0xc084fc];
+[-1,1].forEach(s=>{
+ for(let i=0;i<5;i++){
+  const c=partyCols[i%partyCols.length];
+  ball(.075,c,s*.56,1.48,2.1-i*.44,partyLightsF,new T.MeshBasicMaterial({color:c}));
+  ball(.075,c,s*.56,1.48,-.22-i*.46,partyLightsR,new T.MeshBasicMaterial({color:c}));
+ }
+});
+
+/* 四根經典黃黑煙囪（前2根在 bowHalf，後2根在 sternHalf） */
 const funnelTops=[];
 [1.35,.35,-.65,-1.65].forEach((fz,idx)=>{
+ const parentHalf=idx<2?bowHalf:sternHalf;
  const fg=new T.Group();fg.position.set(0,1.43,fz);fg.rotation.x=-.08;
  cyl(.18,.20,.76,0xd49b42,0,.38,0,fg,PM(0xd49b42,65));
  cyl(.188,.188,.20,0x111827,0,.84,0,fg,PM(0x111827,75));
- shipBody.add(fg);
+ parentHalf.add(fg);
  if(idx<3)funnelTops.push(fg);
 });
 
 /* 前後高聳桅杆 ＋ 瞭望台 ＋ 狀態信號燈 */
 const shipBeaconMat=new T.MeshBasicMaterial({color:0xfffbeb});
-[3.15,-2.95].forEach((mz,idx)=>{
- const mast=cyl(.035,.055,2.35,0xd97706,0,2.02,mz,shipBody,PM(0xd97706,55));
- mast.rotation.x=-.05;
- if(idx===0){
-  cyl(.14,.11,.14,0xffffff,0,2.32,mz-.02,shipBody,PM(0xffffff,65));
-  ball(.12,0xfffbeb,0,3.19,mz-.06,shipBody,shipBeaconMat);
- }
-});
+const fMast=cyl(.035,.055,2.35,0xd97706,0,2.02,3.15,bowHalf,PM(0xd97706,55));fMast.rotation.x=-.05;
+cyl(.14,.11,.14,0xffffff,0,2.32,3.13,bowHalf,PM(0xffffff,65));
+ball(.12,0xfffbeb,0,3.19,3.09,bowHalf,shipBeaconMat);
+const rMast=cyl(.035,.055,2.35,0xd97706,0,2.02,-2.95,sternHalf,PM(0xd97706,55));rMast.rotation.x=-.05;
+
 /* 船首紅綠航行燈 ＋ 船首探照燈光束 */
-ball(.08,0xff1e1e,.62,.92,2.3,shipBody,new T.MeshBasicMaterial({color:0xff1e1e}));
-ball(.08,0x1eff55,-.62,.92,2.3,shipBody,new T.MeshBasicMaterial({color:0x1eff55}));
+ball(.08,0xff1e1e,.62,.92,2.3,bowHalf,new T.MeshBasicMaterial({color:0xff1e1e}));
+ball(.08,0x1eff55,-.62,.92,2.3,bowHalf,new T.MeshBasicMaterial({color:0x1eff55}));
 const shipBeamMat=new T.MeshBasicMaterial({color:0xe0f2fe,transparent:true,opacity:.26,side:T.DoubleSide,depthWrite:false});
 const shipBeam=new T.Mesh(new T.ConeGeometry(1.6,9.5,14,1,true),shipBeamMat);
-shipBeam.rotation.x=-Math.PI/2;shipBeam.position.set(0,1.65,6.9);shipBody.add(shipBeam);
-ball(.14,0xffffff,0,1.65,2.2,shipBody,new T.MeshBasicMaterial({color:0xffffff}));
+shipBeam.rotation.x=-Math.PI/2;shipBeam.position.set(0,1.65,6.9);bowHalf.add(shipBeam);
+ball(.14,0xffffff,0,1.65,2.2,bowHalf,new T.MeshBasicMaterial({color:0xffffff}));
 
-titanicGrp.position.set(-41,.02,29);
+/* 沉船時漂浮在海面上的兩艘小救生艇 */
+const lifeboatsFloat=new T.Group();lifeboatsFloat.visible=false;titanicGrp.add(lifeboatsFloat);
+[-1.8,2.1].forEach((lx,li)=>{
+ const lb=new T.Group();lb.position.set(lx,.12,li===0?1.2:-1.0);lb.rotation.y=li===0?.4:-.5;
+ const b1=ball(.22,0xffffff,0,0,0,lb,PM(0xffffff,70));b1.scale.set(.7,.5,2.2);
+ box(.22,.06,.75,0xd97706,0,.04,0,lb);
+ lifeboatsFloat.add(lb);
+});
+
+titanicGrp.position.set(PORTS[0].x,.02,PORTS[0].z);
 scene.add(titanicGrp);
 
-/* 鐵達尼號煙囪蒸汽、船尾浪花與水門禮噴泉 */
-const shipSmokes=[];let sTick=0,shipHornAnim=0,shipMode="normal";
+/* 鐵達尼號煙囪蒸汽、船尾浪花、進水氣泡與斷裂音效 */
+const shipSmokes=[];let sTick=0,shipHornAnim=0,shipMode="normal",nearestPort=PORTS[0];
+let sinkTarget=0,sinkAnim=0,hullSnapped=false;
 const fWorld=new T.Vector3();
+
+function hullCrackSound(){
+ try{
+  ensureAudio();
+  /* 低頻金屬斷裂撞擊 ＋ 蒸汽爆裂聲 */
+  [65,52,41].forEach((f,i)=>{
+   const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.14;
+   o.type="sawtooth";o.frequency.setValueAtTime(f*1.8,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.45);
+   o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+   o.start(t);o.stop(t+.5);
+  });
+  splashSound();
+ }catch(e){}
+}
+
 function spawnShipSmoke(pos,big,isWater,backDir,spdMul){
  const col=isWater?0xe0f2fe:0xf1f5f9;
  const m=new T.Mesh(new T.SphereGeometry(isWater?.15:(big?.25:.16),7,6),new T.MeshBasicMaterial({color:col,transparent:true,opacity:big?.78:.5}));
@@ -747,7 +927,7 @@ function spawnShipSmoke(pos,big,isWater,backDir,spdMul){
 }
 function spawnBowSpray(backDir,spdMul){
  [-1,1].forEach(side=>{
-  const bp=new T.Vector3(side*.22,.14,4.65);shipBody.localToWorld(bp);
+  const bp=new T.Vector3(side*.22,.14,4.65);bowHalf.localToWorld(bp);
   const out=new T.Vector3(side*backDir.z,0,-side*backDir.x).multiplyScalar(.045*(spdMul||1));
   const m=new T.Mesh(new T.SphereGeometry(.14+Math.random()*.07,6,5),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.78}));
   m.position.copy(bp);
@@ -756,7 +936,7 @@ function spawnBowSpray(backDir,spdMul){
  });
 }
 function spawnShipWake(){
- const wp=new T.Vector3(0,.05,-4.9);shipBody.localToWorld(wp);
+ const wp=new T.Vector3(0,.05,-4.9);sternHalf.localToWorld(wp);
  const m=new T.Mesh(new T.RingGeometry(.18,.34,14),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,side:T.DoubleSide}));
  m.rotation.x=-Math.PI/2;m.position.copy(wp);
  m.userData={life:48,max:48,vy:0,vx:0,vz:0,grow:.038,isWake:true};
@@ -764,6 +944,16 @@ function spawnShipWake(){
 }
 function shipHorn(){
  shipHornAnim=1;
+ if(sinkAnim>=0.76){
+  /* SOS 求救摩斯電碼 */
+  [0,160,320,560,820,1080,1400,1560,1720].forEach((d,idx)=>{
+   const dur=(idx>=3&&idx<=5)?.20:.09;
+   setTimeout(()=>beep(620,dur,"sine"),d);
+  });
+  const hint=$("fl");
+  if(hint)hint.textContent="🆘 鐵達尼號已斷裂沉沒！完成「🩹 補救」或好行為加分，就能派工程船打撈修復！";
+  return;
+ }
  beep(110,.65,"sawtooth");beep(138.6,.65,"triangle");
  setTimeout(()=>{beep(110,.85,"sawtooth");beep(138.6,.85,"triangle")},720);
  funnelTops.forEach(fg=>{fWorld.set(0,.95,0);fg.localToWorld(fWorld);spawnShipSmoke(fWorld,true,false)});
@@ -773,7 +963,8 @@ function shipHorn(){
  }
  const hint=$("fl");
  if(hint){
-  if(shipMode==="paused")hint.textContent="⚓ 鐵達尼號拋錨等待中！做好補救或完成好行為就能重新啟航喔！";
+  if(sinkAnim>0.05)hint.textContent="🚨 船首進水傾斜中！已停靠「"+nearestPort.name+"」搶修，做好補救即可抽水起航！";
+  else if(shipMode==="paused")hint.textContent="⚓ 鐵達尼號已停靠「"+nearestPort.name+"」等待中！做好補救就能重新起航喔！";
   else if(shipMode==="turbo")hint.textContent="🚢✨ 嗚——！鐵達尼號全速水門禮護航中，並放了海上煙火！";
   else if(shipMode==="party")hint.textContent="🚢🎉 嗚——！鐵達尼號開燈慶祝宇樂今天的好表現！";
   else hint.textContent="🚢 嗚——！鐵達尼號鳴笛向宇樂機長打招呼！";
@@ -828,6 +1019,259 @@ function applySky(){
 }
 $("skyv").onclick=()=>{skyMode=(skyMode+1)%4;applySky();beep(500,.1)};
 applyLivery();applySky();
+
+/* ---------- 12月聖誕特別版 3D 裝飾（聖誕老人馴鹿雪橇載禮物繞飛＋扣分掉海＋聖誕島嶼） ---------- */
+function makeSantaHat(scale){
+ const g=new T.Group();
+ const brim=new T.Mesh(new T.TorusGeometry(.26,.085,10,20),M(0xffffff));brim.rotation.x=Math.PI/2;g.add(brim);
+ const cone=new T.Mesh(new T.ConeGeometry(.25,.62,16),M(0xdc2626));cone.position.set(0,.28,-.06);cone.rotation.x=-.28;g.add(cone);
+ ball(.09,0xffffff,0,.56,-.22,g);
+ g.scale.setScalar(scale||1);
+ return g;
+}
+const planeHat=makeSantaHat(1.15);planeHat.position.set(0,.78,3.2);pl.add(planeHat);
+const shipHat=makeSantaHat(1.15);shipHat.position.set(0,1.66,1.95);bowHalf.add(shipHat);
+
+/* 禮物盒產生器（紅/綠/藍/金/紫包裝＋十字緞帶＋蝴蝶結） */
+const GIFT_COLS=[0xef4444,0x22c55e,0x3b82f6,0xfacc15,0xa855f7,0xf97316,0xec4899,0x14b8a6];
+function makeGiftBox(col,sz){
+ const g=new T.Group(),s=sz||.36;
+ const ribCol=(col===0xfacc15)?0xdc2626:0xfef08a;
+ box(s,s,s,col,0,0,0,g,PM(col,65));
+ box(s*1.04,s*.22,s*1.04,ribCol,0,0,0,g,PM(ribCol,80));
+ box(s*.22,s*1.04,s*1.04,ribCol,0,0,0,g,PM(ribCol,80));
+ ball(s*.16,ribCol,0,s*.55,0,g,PM(ribCol,90));
+ return g;
+}
+
+/* 3D 馴鹿產生器（含四肢擺動＋鹿角＋魯道夫發光紅鼻子） */
+function makeReindeer(isRudolph){
+ const rg=new T.Group();
+ const fur=PM(0x92400e,45),belly=PM(0xd97706,40),antMat=PM(0xfde68a,60);
+ const body=cyl(.22,.24,.82,0x92400e,0,.48,0,rg,fur);body.rotation.x=Math.PI/2;
+ ball(.22,0x92400e,0,.48,.4,rg,fur);ball(.22,0x92400e,0,.48,-.4,rg,fur);
+ const neck=cyl(.12,.16,.42,0x92400e,0,.74,.38,rg,fur);neck.rotation.x=.35;
+ const head=ball(.18,0x92400e,0,.94,.52,rg,fur);head.scale.z=1.35;
+ /* 眼睛與鼻子 */
+ [-1,1].forEach(s=>ball(.035,0x111827,s*.11,.98,.60,rg,new T.MeshBasicMaterial({color:0x111827})));
+ if(isRudolph){
+  ball(.075,0xff1e1e,0,.92,.76,rg,new T.MeshBasicMaterial({color:0xff1e1e}));
+ }else{
+  ball(.055,0x1f2937,0,.92,.74,rg);
+ }
+ /* 鹿角 */
+ [-1,1].forEach(s=>{
+  const a1=cyl(.02,.03,.38,0xfde68a,s*.11,1.18,.46,rg,antMat);a1.rotation.z=-s*.28;a1.rotation.x=-.2;
+  const a2=cyl(.015,.02,.20,0xfde68a,s*.18,1.24,.50,rg,antMat);a2.rotation.z=-s*.7;
+ });
+ /* 尾巴 */
+ ball(.07,0xfef3c7,0,.58,-.46,rg);
+ /* 四隻腿 */
+ const legs=[];
+ [[.13,.22,.28],[-.13,.22,.28],[.13,.22,-.28],[-.13,.22,-.28]].forEach(lp=>{
+  const lg=cyl(.045,.035,.44,0x78350f,lp[0],lp[1],lp[2],rg,fur);
+  legs.push(lg);
+ });
+ rg.userData.legs=legs;
+ return rg;
+}
+
+/* 聖誕老人＋雙馴鹿雪橇＋滿車禮物 */
+const santaConvoy=new T.Group();
+const sleighGrp=new T.Group();santaConvoy.add(sleighGrp);
+
+/* 金色雪橇滑撬（左右兩道） */
+[-1,1].forEach(s=>{
+ box(.06,.06,2.1,0xfacc15,s*.46,.08,-.1,sleighGrp,PM(0xfacc15,110));
+ const tip=new T.Mesh(new T.TorusGeometry(.26,.035,8,16,Math.PI),PM(0xfacc15,110));
+ tip.rotation.y=Math.PI/2;tip.rotation.z=-Math.PI/2;tip.position.set(s*.46,.34,.92);sleighGrp.add(tip);
+ box(.05,.24,.06,0xfacc15,s*.46,.22,.45,sleighGrp,PM(0xfacc15,100));
+ box(.05,.24,.06,0xfacc15,s*.46,.22,-.55,sleighGrp,PM(0xfacc15,100));
+});
+
+/* 紅色華麗雪橇車身 ＋ 金邊 */
+box(.96,.42,1.85,0xdc2626,0,.44,-.15,sleighGrp,PM(0xdc2626,80));
+box(1.02,.07,1.92,0xfacc15,0,.66,-.15,sleighGrp,PM(0xfacc15,110));
+box(.96,.36,.22,0xdc2626,0,.76,-.98,sleighGrp,PM(0xdc2626,80));
+box(1.02,.08,.26,0xfacc15,0,.95,-.98,sleighGrp,PM(0xfacc15,110));
+/* 車頭擋風弧板 */
+box(.96,.24,.14,0xdc2626,0,.74,.74,sleighGrp,PM(0xdc2626,80));
+box(1.02,.06,.18,0xfacc15,0,.87,.74,sleighGrp,PM(0xfacc15,110));
+
+/* 聖誕老人本尊 */
+const santaBody=new T.Group();santaBody.position.set(0,.78,.28);sleighGrp.add(santaBody);
+cyl(.26,.32,.52,0xdc2626,0,.22,0,santaBody,PM(0xdc2626,60));
+cyl(.285,.295,.10,0x111827,0,.14,0,santaBody);
+box(.14,.12,.04,0xfacc15,0,.14,.28,santaBody,PM(0xfacc15,110));
+/* 頭部、白鬍子與聖誕帽 */
+ball(.21,0xfed7aa,0,.62,0,santaBody);
+const beard=ball(.20,0xffffff,0,.53,.11,santaBody);beard.scale.set(1.05,1.15,.85);
+ball(.05,0xf87171,0,.62,.20,santaBody);
+[-1,1].forEach(s=>ball(.03,0x111827,s*.08,.66,.18,santaBody,new T.MeshBasicMaterial({color:0x111827})));
+const sHat=makeSantaHat(.88);sHat.position.set(0,.76,0);santaBody.add(sHat);
+/* 左手拉韁繩，右手高舉揮手 */
+const leftArm=cyl(.07,.06,.38,0xdc2626,-.30,.36,.14,santaBody,PM(0xdc2626,60));leftArm.rotation.x=-.9;
+ball(.07,0xffffff,-.30,.24,.30,santaBody);
+const santaWaveArm=new T.Group();santaWaveArm.position.set(.30,.44,0);santaBody.add(santaWaveArm);
+const rightArm=cyl(.07,.06,.40,0xdc2626,.08,.16,0,santaWaveArm,PM(0xdc2626,60));rightArm.rotation.z=-.45;
+ball(.075,0xffffff,.16,.34,0,santaWaveArm);
+
+/* 雪橇後車斗載滿 8 顆彩色禮物盒（扣分時會掉一顆進海裡！） */
+const sleighGifts=[];
+const giftSlots=[
+ [-.24,.78,-.28,.34],[.22,.78,-.30,.36],[-.22,.78,-.68,.35],[.24,.78,-.66,.33],
+ [0,.82,-.46,.38],[-.18,1.08,-.42,.30],[.18,1.08,-.48,.29],[0,1.12,-.68,.28]
+];
+giftSlots.forEach((gs,idx)=>{
+ const gb=makeGiftBox(GIFT_COLS[idx%GIFT_COLS.length],gs[3]);
+ gb.position.set(gs[0],gs[1],gs[2]);
+ gb.rotation.y=(idx%3-.5)*.4;
+ sleighGrp.add(gb);
+ sleighGifts.push(gb);
+});
+
+/* 前方兩隻拉雪橇的馴鹿（最前面是紅鼻子魯道夫） */
+const deerRear=makeReindeer(false);deerRear.position.set(0,.12,1.85);santaConvoy.add(deerRear);
+const deerLead=makeReindeer(true);deerLead.position.set(0,.16,3.15);santaConvoy.add(deerLead);
+/* 金色韁繩連接雪橇與馴鹿 */
+[-1,1].forEach(s=>{
+ const rein=box(.025,.025,2.4,0xfacc15,s*.24,.66,1.85,santaConvoy,new T.MeshBasicMaterial({color:0xfacc15}));
+ rein.rotation.x=-.04;
+});
+
+santaConvoy.scale.setScalar(.82);
+scene.add(santaConvoy);
+
+/* 掉落海裡的禮物物理陣列 & 落海濺水特效 */
+const fallingGifts=[],santaDusts=[];let santaTick=0,santaWaveBoost=0;
+const sleighWorldPos=new T.Vector3();
+
+function spawnSantaDust(pos){
+ const m=new T.Mesh(new T.SphereGeometry(.12,6,5),new T.MeshBasicMaterial({color:0xfef08a,transparent:true,opacity:.85}));
+ m.position.copy(pos).add(new T.Vector3((Math.random()-.5)*.4,(Math.random()-.5)*.3,(Math.random()-.5)*.4));
+ m.userData={life:26,max:26,grow:.015};
+ scene.add(m);santaDusts.push(m);
+}
+
+function spawnSeaSplash(pos){
+ splashSound();
+ for(let r=0;r<2;r++){
+  const ringM=new T.Mesh(new T.RingGeometry(.2,.42,18),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,side:T.DoubleSide}));
+  ringM.rotation.x=-Math.PI/2;ringM.position.set(pos.x,.08+r*.03,pos.z);
+  ringM.userData={life:42+r*10,max:52,vy:0,vx:0,vz:0,grow:.085+r*.03,isWake:true};
+  scene.add(ringM);shipSmokes.push(ringM);
+ }
+ for(let i=0;i<16;i++){
+  const angW=Math.random()*Math.PI*2,spdW=.04+Math.random()*.07;
+  const drop=new T.Mesh(new T.SphereGeometry(.13,6,5),new T.MeshBasicMaterial({color:0xe0f2fe,transparent:true,opacity:.9}));
+  drop.position.set(pos.x,.2,pos.z);
+  drop.userData={life:26,max:26,vy:.12+Math.random()*.08,vx:Math.cos(angW)*spdW,vz:Math.sin(angW)*spdW,grow:.005,isWater:true};
+  scene.add(drop);shipSmokes.push(drop);
+ }
+}
+
+function dropGiftToSea(){
+ if(!xmasOn)return;
+ let chosenIdx=-1;
+ for(let i=sleighGifts.length-1;i>=0;i--){
+  if(sleighGifts[i].visible){chosenIdx=i;break}
+ }
+ const col=chosenIdx>=0?GIFT_COLS[chosenIdx%GIFT_COLS.length]:GIFT_COLS[Math.floor(Math.random()*GIFT_COLS.length)];
+ if(chosenIdx>=0)sleighGifts[chosenIdx].visible=false;
+ const fg=makeGiftBox(col,.46);
+ sleighWorldPos.set(0,.7,-.4);sleighGrp.localToWorld(sleighWorldPos);
+ fg.position.copy(sleighWorldPos);
+ fg.userData={
+  vx:(Math.random()-.5)*.06,
+  vy:.06,
+  vz:(Math.random()-.5)*.06,
+  rx:(Math.random()-.5)*.14,
+  rz:(Math.random()-.5)*.14,
+  inSea:false,
+  floatLife:260
+ };
+ scene.add(fg);
+ fallingGifts.push(fg);
+ const hint=$("fl");
+ if(hint)hint.textContent="🎁 哎呀！扣分了，一顆聖誕禮物從雪橇掉進海裡啦！做好「🩹 補救」就能救回來喔！";
+}
+
+function restoreGiftToSleigh(){
+ const hidden=sleighGifts.find(g=>!g.visible);
+ if(hidden){
+  hidden.visible=true;
+  sleighWorldPos.set(0,.9,-.4);sleighGrp.localToWorld(sleighWorldPos);
+  burst(sleighWorldPos,24);
+ }
+}
+
+/* 兩座島嶼上的聖誕樹、拐杖糖、雪人與禮物堆 */
+const treeOrns=[],starTops=[];
+const ornCols=[0xef4444,0xfacc15,0x38bdf8,0xf472b6];
+function buildIslandXmas(x,y,z,sc){
+ const grp=new T.Group();grp.position.set(x,y,z);grp.scale.setScalar(sc||1);
+ /* 發光聖誕樹 */
+ cyl(.22,.28,1.1,0x78350f,0,.55,0,grp);
+ [[1.8,2.2,1.6],[1.4,1.9,2.7],[1.0,1.6,3.7]].forEach(lv=>{
+  add(new T.Mesh(new T.ConeGeometry(lv[0],lv[1],12),M(0x15803d)),0,lv[2],0,grp);
+ });
+ const st=ball(.24,0xfacc15,0,4.65,0,grp,new T.MeshBasicMaterial({color:0xfacc15}));
+ starTops.push(st);
+ for(let i=0;i<12;i++){
+  const angO=i*Math.PI*2/6,hO=1.3+(i%3)*1.0,rO=1.45-(i%3)*.32;
+  const ob=ball(.11,ornCols[i%4],Math.cos(angO)*rO,hO,Math.sin(angO)*rO,grp,new T.MeshBasicMaterial({color:ornCols[i%4]}));
+  treeOrns.push(ob);
+ }
+ /* 可愛雪人 */
+ const sm=new T.Group();sm.position.set(-2.3,0,1.2);
+ ball(.52,0xffffff,0,.48,0,sm);ball(.36,0xffffff,0,1.18,0,sm);
+ const scar=new T.Mesh(new T.TorusGeometry(.32,.07,8,16),M(0xdc2626));scar.rotation.x=Math.PI/2;scar.position.y=.92;sm.add(scar);
+ const noseC=new T.Mesh(new T.ConeGeometry(.07,.28,8),M(0xf97316));noseC.rotation.x=Math.PI/2;noseC.position.set(0,1.18,.42);sm.add(noseC);
+ [-1,1].forEach(s=>ball(.04,0x111827,s*.12,1.26,.32,sm,new T.MeshBasicMaterial({color:0x111827})));
+ const smHat=makeSantaHat(.85);smHat.position.set(0,1.48,0);sm.add(smHat);
+ grp.add(sm);
+ /* 樹下禮物堆 */
+ [[1.5,.28,1.1,0xef4444,.55],[2.1,.24,.8,0x3b82f6,.48],[1.8,.64,.95,0xfacc15,.40]].forEach(gf=>{
+  const b=makeGiftBox(gf[3],gf[4]);b.position.set(gf[0],gf[1],gf[2]);grp.add(b);
+ });
+ /* 紅白拐杖糖 */
+ [-1.4,2.6].forEach((cx,ci)=>{
+  const cc=new T.Group();cc.position.set(cx,0,-1.1+ci*.6);
+  for(let k=0;k<6;k++)cyl(.09,.09,.28,k%2?0xffffff:0xdc2626,0,.14+k*.28,0,cc);
+  const arch=new T.Mesh(new T.TorusGeometry(.26,.09,8,14,Math.PI),M(0xdc2626));arch.position.set(.26,1.68,0);cc.add(arch);
+  grp.add(cc);
+ });
+ scene.add(grp);
+ return grp;
+}
+const xmasIslandJP=buildIslandXmas(44,.3,-23,1.05);
+const xmasIslandTW=buildIslandXmas(-41,.35,28,.85);
+
+/* 雙層 3D 飄雪粒子（細雪＋大雪花） */
+const snowGeo=new T.BufferGeometry(),snowPos=[];
+for(let i=0;i<320;i++){snowPos.push((Math.random()-.5)*150,Math.random()*38,(Math.random()-.5)*120)}
+snowGeo.setAttribute("position",new T.Float32BufferAttribute(snowPos,3));
+const snowPts=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:.42,transparent:true,opacity:.88}));
+scene.add(snowPts);
+
+const bigSnowGeo=new T.BufferGeometry(),bigSnowPos=[];
+for(let i=0;i<90;i++){bigSnowPos.push((Math.random()-.5)*130,Math.random()*34,(Math.random()-.5)*100)}
+bigSnowGeo.setAttribute("position",new T.Float32BufferAttribute(bigSnowPos,3));
+const bigSnowPts=new T.Points(bigSnowGeo,new T.PointsMaterial({color:0xe0f2fe,size:.78,transparent:true,opacity:.92}));
+scene.add(bigSnowPts);
+
+let xmasOn=(localStorage.getItem("yule_xmas")!=="0");
+function applyXmas(){
+ planeHat.visible=xmasOn;shipHat.visible=xmasOn;
+ xmasIslandJP.visible=xmasOn;xmasIslandTW.visible=xmasOn;
+ santaConvoy.visible=xmasOn;
+ snowPts.visible=xmasOn;bigSnowPts.visible=xmasOn;
+ $("xmasv").textContent=xmasOn?"🎄 聖誕雪景":"🌲 一般模式";
+ localStorage.setItem("yule_xmas",xmasOn?"1":"0");
+}
+$("xmasv").onclick=()=>{xmasOn=!xmasOn;applyXmas();if(xmasOn)jingleBells();else beep(500,.12)};
+applyXmas();
+
 
 /* 雙引擎飛機雲尾跡 ＋ 輪胎接地白煙 */
 const contrails=[];let cTick=0;
@@ -902,6 +1346,13 @@ cv.addEventListener("pointerup",e=>{
   ptrNDC.x=((e.clientX-rect.left)/rect.width)*2-1;
   ptrNDC.y=-((e.clientY-rect.top)/rect.height)*2+1;
   ray.setFromCamera(ptrNDC,cam);
+  if(xmasOn&&ray.intersectObjects(santaConvoy.children,true).length>0){
+   santaWaveBoost=1;jingleBells();
+   sleighWorldPos.set(0,.8,0);sleighGrp.localToWorld(sleighWorldPos);
+   burst(sleighWorldPos,35);
+   const hint=$("fl");if(hint)hint.textContent="🎅🔔 叮叮噹！聖誕老人載著滿車禮物跟宇樂機長揮手打招呼！";
+   return;
+  }
   if(ray.intersectObjects(titanicGrp.children,true).length>0){shipHorn();return}
   honk();
  }
@@ -995,7 +1446,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
 
  let want,lTarget;
  if(isShipGame){
-  const stn0=curve.getTangent(kmU(Math.max(0,cur-35)));
+  const stn0=shipCurve.getTangent(kmU(Math.max(0,cur)));
   const sRight0=new T.Vector3().crossVectors(stn0,upV).normalize();
   want=new T.Vector3(titanicGrp.position.x-stn0.x*9.2,2.85,titanicGrp.position.z-stn0.z*9.2).addScaledVector(sRight0,steerDir*.6);
   lTarget=new T.Vector3(titanicGrp.position.x+stn0.x*8.5,1.25,titanicGrp.position.z+stn0.z*8.5);
@@ -1011,30 +1462,94 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
  dots.forEach(d=>d.material.color.setHex(d.userData.k<=cur+.5?0xff7a1a:0xffffff));
  for(let i=bursts.length-1;i>=0;i--){const m=bursts[i],q=m.userData;m.position.add(q.v);q.v.y-=.015*dt;m.rotation.x+=.2;if(--q.life<=0){scene.remove(m);bursts.splice(i,1)}}
 
- /* 鐵達尼號海空雙航線護航 ＋ 船長高速破浪操控 */
- const shipU=kmU(Math.max(0,cur-35));
- const sp=curve.getPoint(shipU),stn=curve.getTangent(shipU);
+ /* 鐵達尼號深水航線護航 ＋ 進水下沉/斷裂物理 ＋ 靠港停泊 ＋ 陸地防撞 */
+ const shipU=kmU(Math.max(0,cur));
+ const sp=shipCurve.getPoint(shipU),stn=shipCurve.getTangent(shipU);
  const sRight=new T.Vector3().crossVectors(stn,upV).normalize();
+ nearestPort=getNearestPort(sp);
  shipSurge=Math.max(0,shipSurge-.03*dt);
  const shipSpdMul=isShipGame?(1.4+g.n*.55+thrPct*1.6+shipSurge*1.4):(shipMode==="turbo"?2.1:(shipMode==="party"?1.4:1.0));
- const sway=(shipMode==="paused"||isShipGame)?0:Math.sin(clock*.012)*1.1;
+ const isDocked=(shipMode==="paused"&&!isShipGame);
+ const sway=(isDocked||isShipGame)?0:Math.sin(clock*.012)*1.0;
  const surgeFwd=isShipGame?(Math.sin(shipSurge*Math.PI)*3.2+thrPct*1.2):0;
- const targetShipPos=new T.Vector3(sp.x,0,sp.z).addScaledVector(sRight,8.5+sway+shipLat).addScaledVector(stn,surgeFwd);
+
+ /* 正常航行沿深水航道前進；被扣分拋錨/進水時駛向最近港口碼頭停靠 */
+ const targetShipPos=isDocked
+  ?new T.Vector3(nearestPort.x,0,nearestPort.z)
+  :new T.Vector3(sp.x,0,sp.z).addScaledVector(sRight,sway+shipLat).addScaledVector(stn,surgeFwd);
+ keepShipOffLand(targetShipPos);
+
  if(!titanicGrp.userData.init){titanicGrp.position.copy(targetShipPos);titanicGrp.userData.init=true}
- const followRate=(shipMode==="paused"&&!isShipGame)?.005:(isShipGame?.14:.035);
+ const followRate=isDocked?.03:(isShipGame?.14:.035);
  titanicGrp.position.lerp(targetShipPos,Math.min(followRate*dt,1));
- titanicGrp.position.y=.02+Math.sin(clock*(isShipGame?.12:.06))*(isShipGame?.055:.035);
+ keepShipOffLand(titanicGrp.position);
+
+ /* 停靠港口時船身平行碼頭棧橋，航行時順著航向 */
+ const dockYaw=Math.atan2(-(nearestPort.z-nearestPort.pz),nearestPort.x-nearestPort.px);
  const rudderYaw=isShipGame?(-steerDir*.32):0;
- const targetYaw=Math.atan2(stn.x,stn.z)+rudderYaw;
+ const targetYaw=isDocked?dockYaw:(Math.atan2(stn.x,stn.z)+rudderYaw);
  let dyaw=targetYaw-titanicGrp.rotation.y;
  while(dyaw>Math.PI)dyaw-=Math.PI*2;
  while(dyaw<-Math.PI)dyaw+=Math.PI*2;
- titanicGrp.rotation.y+=dyaw*.11*dt;
+ titanicGrp.rotation.y+=dyaw*.09*dt;
+
+ /* 漸進式進水下沉 → 船尾高翹 → 船舯斷裂成兩半沉沒 */
+ const effectiveSinkTarget=isShipGame?0:sinkTarget;
+ const sinkRate=effectiveSinkTarget>sinkAnim?.0045:.012;
+ sinkAnim+=(effectiveSinkTarget-sinkAnim)*Math.min(sinkRate*dt,1);
+ if(Math.abs(effectiveSinkTarget-sinkAnim)<.002)sinkAnim=effectiveSinkTarget;
+
+ /* 偵測斷裂瞬間 (sinkAnim 跨過 0.76) 與打撈修復瞬間 */
+ if(sinkAnim>=0.76&&!hullSnapped){
+  hullSnapped=true;
+  hullCrackSound();
+  const midW=titanicGrp.position.clone();midW.y+=1.0;
+  burst(midW,55);
+  for(let k=0;k<10;k++)spawnShipSmoke(midW,true,false,stn,.3);
+ }else if(sinkAnim<0.55&&hullSnapped){
+  hullSnapped=false;
+  const midW=titanicGrp.position.clone();midW.y+=1.5;
+  burst(midW,45);
+ }
+
  shipHornAnim=Math.max(0,shipHornAnim-.025*dt);
- shipBody.rotation.z=Math.sin(clock*.05)*.03+(shipHornAnim>0?Math.sin(shipHornAnim*Math.PI*3)*.06:0)+(isShipGame?(-steerDir*.11):0);
- /* 加速衝刺時船頭微微昂起破浪 */
- shipBody.rotation.x=(isShipGame||shipMode==="turbo")?-(.018+thrPct*.045+shipSurge*.035):0;
- shipBeam.visible=isShipGame||isNight;
+ const waveRoll=Math.sin(clock*.05)*(sinkAnim>.76?.01:.03)+(shipHornAnim>0?Math.sin(shipHornAnim*Math.PI*3)*.06:0)+(isShipGame?(-steerDir*.11):0);
+
+ if(sinkAnim<=0.01){
+  /* 正常漂浮狀態 */
+  titanicGrp.position.y=.02+Math.sin(clock*(isShipGame?.12:.06))*(isShipGame?.055:.035);
+  shipBody.position.set(0,0,0);
+  shipBody.rotation.set((isShipGame||shipMode==="turbo")?-(.018+thrPct*.045+shipSurge*.035):0,0,waveRoll);
+  bowHalf.position.set(0,0,0);bowHalf.rotation.set(0,0,0);
+  sternHalf.position.set(0,0,0);sternHalf.rotation.set(0,0,0);
+  lifeboatsFloat.visible=false;
+ }else if(sinkAnim<0.76){
+  /* 階段 1 & 2：船首進水下沉、船身前傾、船尾逐漸高高翹起 */
+  const t=sinkAnim/0.76; // 0 -> 1
+  titanicGrp.position.y=.02;
+  shipBody.position.set(0,-t*.58,0);
+  shipBody.rotation.set(t*.46,0,waveRoll+t*.11);
+  bowHalf.position.set(0,0,0);bowHalf.rotation.set(0,0,0);
+  sternHalf.position.set(0,0,0);sternHalf.rotation.set(0,0,0);
+  lifeboatsFloat.visible=(t>.55);
+ }else{
+  /* 階段 3：船體已從中央斷裂！前半栽入海底，後半高高豎起再垂直沉沒 */
+  const t2=(sinkAnim-0.76)/0.24; // 0 -> 1
+  titanicGrp.position.y=.02;
+  shipBody.position.set(0,-.58-t2*2.2,0);
+  shipBody.rotation.set(0,0,waveRoll*.5);
+  /* 前半船身快速下栽沉沒 */
+  bowHalf.position.set(0,-t2*.95,t2*.35);
+  bowHalf.rotation.set(.52+t2*.45,0,.18);
+  /* 後半船身先回落拍擊水面(t2: 0~0.35)，再高高翹起垂直沉入海底(t2: 0.35~1.0) */
+  const sternPitch=t2<.35?(.46*(1-t2/.35)):(((t2-.35)/.65)*.78);
+  sternHalf.position.set(0,-Math.max(0,t2-.35)*.85,-t2*.28);
+  sternHalf.rotation.set(sternPitch,0,-.14);
+  lifeboatsFloat.visible=true;
+  lifeboatsFloat.position.y=.58+t2*2.2;
+ }
+
+ shipBeam.visible=(sinkAnim<0.65)&&(isShipGame||isNight);
  shipBeamMat.opacity=isNight?.36:(isShipGame?.20:.0);
 
  /* 海面高速波浪速度線（開船時迎面飛掠） */
@@ -1071,22 +1586,33 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
   });
  }
 
- /* 依行為狀態與航速切換煙囪蒸汽、船首破浪水花與尾浪 */
- partyLights.visible=(shipMode==="party"||shipMode==="turbo"||isShipGame);
- shipBeaconMat.color.setHex(shipMode==="paused"?((now%800)<400?0xf59e0b:0x451a03):(shipMode==="turbo"?0x34d399:0xfffbeb));
+ /* 依行為狀態與進水程度切換煙囪蒸汽、進水氣泡與浪花 */
+ const lightsOn=(sinkAnim<0.75)&&(shipMode==="party"||shipMode==="turbo"||isShipGame);
+ partyLightsF.visible=lightsOn;partyLightsR.visible=lightsOn;
+ shipBeaconMat.color.setHex(sinkAnim>0.02?((now%500)<250?0xef4444:0x450a0a):(shipMode==="paused"?((now%800)<400?0xf59e0b:0x451a03):(shipMode==="turbo"?0x34d399:0xfffbeb)));
  sTick+=dt;
- const smokeInterval=(shipMode==="paused"&&!isShipGame)?999:(isShipGame?2.2:(shipMode==="turbo"?3.2:(shipMode==="party"?4.8:7.5)));
+ const smokeInterval=sinkAnim>=0.85?5.5:(sinkAnim>0.02?4.2:((shipMode==="paused"&&!isShipGame)?999:(isShipGame?2.2:(shipMode==="turbo"?3.2:(shipMode==="party"?4.8:7.5)))));
  if(sTick>smokeInterval){
   sTick=0;
-  const activeFunnels=(shipMode==="normal"&&!isShipGame)?[funnelTops[0]]:funnelTops;
-  activeFunnels.forEach(fg=>{fWorld.set(0,.95,0);fg.localToWorld(fWorld);spawnShipSmoke(fWorld,shipMode==="turbo"||isShipGame,false,stn,shipSpdMul)});
-  spawnShipWake();
-  if(isShipGame||shipMode==="turbo"||shipMode==="party")spawnBowSpray(stn,shipSpdMul);
-  if(shipMode==="turbo"){
-   [-1,1].forEach(side=>{
-    fWorld.set(side*.75,.95,2.6);shipBody.localToWorld(fWorld);
-    spawnShipSmoke(fWorld,false,true,stn,shipSpdMul);
-   });
+  if(sinkAnim>0.02){
+   /* 進水／沉沒時從船首或海底冒出白色氣泡與水花 */
+   const bp=titanicGrp.position.clone().add(new T.Vector3((Math.random()-.5)*1.8,.18,(Math.random()-.5)*2.4));
+   spawnShipSmoke(bp,false,true,stn,.2);
+   if(sinkAnim<0.75){
+    fWorld.set(0,.95,0);funnelTops[0].localToWorld(fWorld);
+    spawnShipSmoke(fWorld,false,false,stn,.25);
+   }
+  }else{
+   const activeFunnels=(shipMode==="normal"&&!isShipGame)?[funnelTops[0]]:funnelTops;
+   activeFunnels.forEach(fg=>{fWorld.set(0,.95,0);fg.localToWorld(fWorld);spawnShipSmoke(fWorld,shipMode==="turbo"||isShipGame,false,stn,shipSpdMul)});
+   spawnShipWake();
+   if(isShipGame||shipMode==="turbo"||shipMode==="party")spawnBowSpray(stn,shipSpdMul);
+   if(shipMode==="turbo"){
+    [-1,1].forEach(side=>{
+     fWorld.set(side*.75,.95,2.6);bowHalf.localToWorld(fWorld);
+     spawnShipSmoke(fWorld,false,true,stn,shipSpdMul);
+    });
+   }
   }
  }
  for(let i=shipSmokes.length-1;i>=0;i--){
@@ -1097,6 +1623,78 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/16
   q.life-=dt;
   sm.material.opacity=Math.max(0,(q.life/q.max)*(q.isWake?.5:.48));
   if(q.life<=0){scene.remove(sm);sm.geometry.dispose();sm.material.dispose();shipSmokes.splice(i,1)}
+ }
+
+
+ /* 聖誕老人騎馴鹿雪橇載禮物圍繞飛機飛行 ＋ 掉落海面禮物物理 */
+ santaConvoy.visible=xmasOn;
+ if(xmasOn){
+  const orbAng=clock*.022;
+  const orbR=6.6,orbH=1.4+Math.sin(clock*.045)*.9;
+  const ox=V.position.x+Math.cos(orbAng)*orbR;
+  const oz=V.position.z+Math.sin(orbAng)*orbR;
+  const oy=V.position.y+orbH;
+  const ox2=V.position.x+Math.cos(orbAng+.05)*orbR;
+  const oz2=V.position.z+Math.sin(orbAng+.05)*orbR;
+  santaConvoy.position.set(ox,oy,oz);
+  santaConvoy.rotation.y=Math.atan2(ox2-ox,oz2-oz);
+  santaConvoy.rotation.z=-.18;
+  /* 馴鹿四肢奔跑擺動 ＋ 聖誕老人揮手 */
+  const gallop=Math.sin(clock*.28)*.55;
+  [deerRear,deerLead].forEach((dr,di)=>{
+   const ph=gallop*(di===0?1:-1);
+   dr.userData.legs[0].rotation.x=ph;dr.userData.legs[1].rotation.x=-ph;
+   dr.userData.legs[2].rotation.x=-ph;dr.userData.legs[3].rotation.x=ph;
+  });
+  santaWaveBoost=Math.max(0,santaWaveBoost-.02*dt);
+  santaWaveArm.rotation.z=Math.sin(clock*(santaWaveBoost>0?.38:.14))*(santaWaveBoost>0?.65:.32);
+  santaTick+=dt;
+  if(santaTick>3.2){
+   santaTick=0;
+   sleighWorldPos.set(0,.2,-.9);sleighGrp.localToWorld(sleighWorldPos);
+   spawnSantaDust(sleighWorldPos);
+  }
+  /* 雙層飄雪與聖誕樹星星閃爍 */
+  const pos=snowGeo.attributes.position.array;
+  for(let i=0;i<pos.length;i+=3){
+   pos[i+1]-=.065*dt;
+   pos[i]+=Math.sin(clock*.03+i)*.018*dt;
+   if(pos[i+1]<0)pos[i+1]=38;
+  }
+  snowGeo.attributes.position.needsUpdate=true;
+  const bpos=bigSnowGeo.attributes.position.array;
+  for(let i=0;i<bpos.length;i+=3){
+   bpos[i+1]-=.042*dt;
+   bpos[i+2]+=Math.cos(clock*.025+i)*.02*dt;
+   if(bpos[i+1]<0)bpos[i+1]=34;
+  }
+  bigSnowGeo.attributes.position.needsUpdate=true;
+  starTops.forEach(st=>st.scale.setScalar(1+Math.sin(clock*.15)*.16));
+ }
+ for(let i=santaDusts.length-1;i>=0;i--){
+  const sd=santaDusts[i],q=sd.userData;
+  sd.scale.addScalar(q.grow*dt);q.life-=dt;
+  sd.material.opacity=Math.max(0,(q.life/q.max)*.8);
+  if(q.life<=0){scene.remove(sd);sd.geometry.dispose();sd.material.dispose();santaDusts.splice(i,1)}
+ }
+ /* 扣分掉落海裡的禮物動畫（下墜 → 濺起海浪 → 海面漂浮） */
+ for(let i=fallingGifts.length-1;i>=0;i--){
+  const fg=fallingGifts[i],q=fg.userData;
+  if(!q.inSea){
+   fg.position.x+=q.vx*dt;fg.position.y+=q.vy*dt;fg.position.z+=q.vz*dt;
+   q.vy-=.013*dt;
+   fg.rotation.x+=q.rx*dt;fg.rotation.z+=q.rz*dt;
+   if(fg.position.y<=.14){
+    fg.position.y=.14;
+    q.inSea=true;
+    spawnSeaSplash(fg.position);
+   }
+  }else{
+   fg.position.y=.12+Math.sin(clock*.08+i)*.05;
+   fg.rotation.z=Math.sin(clock*.06+i)*.18;
+   q.floatLife-=dt;
+   if(q.floatLife<=0){scene.remove(fg);fallingGifts.splice(i,1)}
+  }
  }
 
  const km=Math.round(cur);$("fly").textContent="已飛 "+km+" / "+TOT+" 公里(還有 "+(TOT-km)+")";$("bar").style.width=cur/TOT*100+"%";mapUpd(cur);
@@ -1124,7 +1722,7 @@ async function change(d,why,extra){
  if(!r)return;
  if(r.full){beep(300,.15);setTab(1);return}
  if(r.real===0){$("fl").textContent=r.hit?"已經在地標了,不再扣囉(飛過的地標不會退回去)":"已經到終點";beep(300,.15);return}
- if(r.real>0)fx(r.old,r.nk);else{wob=1.5;beep(180,.4,"sawtooth");$("fl").textContent=r.hit?"飛過的地標不會退回去,已扣到地標為止。":"飛行距離減少了,一起加油!"}}
+ if(r.real>0){fx(r.old,r.nk);restoreGiftToSleigh()}else{wob=1.5;beep(180,.4,"sawtooth");dropGiftToSea();if(r.hit)$("fl").textContent="飛過的地標不會退回去,已扣到地標為止。"}}
 
 /* 1. 撤銷上一筆（新增一筆相反紀錄，保留完整歷史） */
 async function undoLog(l){
@@ -1217,11 +1815,61 @@ function render(){
  document.querySelectorAll("[data-qg]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.qg];change(g.k,g.e+g.n)});
  document.querySelectorAll("[data-qb]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.qb];change(-g.k,g.e+g.n)});
  const td=S.log.filter(l=>l.d===today()),sum=td.reduce((a,l)=>a+(l.type==="km"?l.k:0),0);
+ const dGoal=60,dPct=Math.max(0,Math.min(100,Math.round(sum/dGoal*100)));
+ $("dbar").style.width=dPct+"%";
+ $("dval").textContent=Math.max(0,sum)+" / "+dGoal+" 公里"+(sum>=dGoal?" ⭐":"");
+ $("dlbl").textContent=sum>=dGoal?"🏅 今日機長任務達成！獲得金星 ⭐":"🎯 今日機長任務（達標亮金星）";
  $("tsum").textContent=td.length?"今天 "+(sum>=0?"+":"")+sum+" 公里 "+(sum>=0?"🎉":"💪"):"今天還沒有紀錄";
- if(lastBadToday){shipMode="paused";$("shipst").textContent="⚓ 鐵達尼號拋錨等待中（做好補救即可重新起航）";$("shipst").style.color="var(--bad)"}
- else if(sum>=50){shipMode="turbo";$("shipst").textContent="🚢✨ 鐵達尼號全速水門禮護航中！（點船身可放煙火鳴笛）";$("shipst").style.color="var(--ok)"}
- else if(sum>0){shipMode="party";$("shipst").textContent="🚢🎉 鐵達尼號派對亮燈護航中！（再累積達 +50 啟動水門禮）";$("shipst").style.color="var(--ok)"}
- else{shipMode="normal";$("shipst").textContent="🚢 鐵達尼號海上同步巡航中（點船身會鳴笛打招呼）";$("shipst").style.color="var(--sub)"}
+
+ /* 聖誕禮物進度：1.4米紅色電動聯結卡車（6節車廂，每120公里解鎖1節） */
+ const decLogs=S.log.filter(l=>l.type==="km"&&(l.d||"")>="2026-12-01"&&!l.undoOf&&!undoneSet.has(l.ts));
+ const decKm=Math.max(0,decLogs.reduce((a,l)=>a+(l.k||0),0));
+ const stepKm=120;
+ const unlocked=Math.min(6,Math.floor(decKm/stepKm));
+ const PARTS=[
+  {e:"🚛",n:"車頭",id:"tr0"},
+  {e:"⚙️",n:"馬達",id:"tr1"},
+  {e:"🟥",n:"1-2斗",id:"tr2"},
+  {e:"🟥",n:"3-4斗",id:"tr3"},
+  {e:"🟥",n:"5-6尾",id:"tr4"},
+  {e:"🎮",n:"遙控",id:"tr5"}
+ ];
+ $("xmasbadge").textContent=unlocked+" / 6 節（"+decKm+" km）";
+ PARTS.forEach((pt,idx)=>{
+  const el=$(pt.id);if(el)el.setAttribute("opacity",idx<unlocked?"1":".25");
+ });
+ if($("tr6"))$("tr6").setAttribute("opacity",unlocked>=6?"1":".25");
+ $("xmasparts").innerHTML=PARTS.map((pt,idx)=>'<div class="xp'+(idx<unlocked?" on":"")+'"><b>'+pt.e+'</b>'+pt.n+'</div>').join("");
+ if(lastBadToday){
+  $("xmastxt").innerHTML='<span style="color:var(--bad);font-weight:700">🔧 卡車零件待檢修：完成上方「🩹 補救」即可繼續組裝！</span>';
+ }else if(unlocked>=6){
+  $("xmastxt").innerHTML='<span style="color:var(--ok);font-weight:700">🎉 1.4米超長電動聯結卡車全部組裝完成！準備迎接聖誕節！</span>';
+ }else{
+  const remToNext=stepKm-(decKm%stepKm);
+  $("xmastxt").textContent="已累積 "+decKm+" 公里，再 "+remToNext+" 公里解鎖下一節「"+PARTS[unlocked].n+"」零件！";
+ }
+ const unrepairedBads=td.filter(l=>l.type==="km"&&l.k<0&&!l.undoOf&&!undoneSet.has(l.ts)&&!repairedSet.has(l.ts));
+ const unrepairedPenalty=unrepairedBads.reduce((a,l)=>a+Math.abs(l.k||0),0);
+ const curPort=getNearestPort(shipCurve.getPoint(kmU(Math.max(0,S.km))));
+ if(unrepairedPenalty>0){
+  shipMode="paused";
+  if(unrepairedPenalty<=25){
+   sinkTarget=0.28;
+   $("shipst").textContent="⚓ 船首進水微傾！已停靠「"+curPort.name+"」排水檢修（做好補救即可起航）";
+  }else if(unrepairedPenalty<=50){
+   sinkTarget=0.62;
+   $("shipst").textContent="🚨 嚴重進水！船頭入水、船尾高高翹起（停靠「"+curPort.name+"」搶修中）";
+  }else{
+   sinkTarget=1.0;
+   $("shipst").textContent="🆘 船身進水過多已從中央斷裂沉沒！完成補救或好行為即可打撈重建！";
+  }
+  $("shipst").style.color="var(--bad)";
+ }else{
+  sinkTarget=0;
+  if(sum>=50){shipMode="turbo";$("shipst").textContent="🚢✨ 鐵達尼號全速水門禮護航中！（點船身可放煙火鳴笛）";$("shipst").style.color="var(--ok)"}
+  else if(sum>0){shipMode="party";$("shipst").textContent="🚢🎉 鐵達尼號派對亮燈護航中！（再累積達 +50 啟動水門禮）";$("shipst").style.color="var(--ok)"}
+  else{shipMode="normal";$("shipst").textContent="🚢 鐵達尼號深水航線護航中（目前鄰近「"+curPort.name+"」）";$("shipst").style.color="var(--sub)"}
+ }
  $("tlog").innerHTML=td.map(logRow).join("");
  const sums={};S.log.forEach(l=>{if(l.type==="km")sums[l.d]=(sums[l.d]||0)+l.k});
  const wk=["日","一","二","三","四","五","六"];let stH="";
@@ -1420,7 +2068,7 @@ thrEl.addEventListener("pointermove",async e=>{
   if(isShip){
    shipHornAnim=1;shipSurge=1;
    const gp=seaGate.position.clone();gp.y+=1.5;burst(gp,36);
-   for(let k=0;k<6;k++)spawnBowSpray(curve.getTangent(kmU(Math.max(0,cur-35))),2.6);
+   for(let k=0;k<6;k++)spawnBowSpray(shipCurve.getTangent(kmU(Math.max(0,cur))),2.6);
    beep(130,.35,"triangle");
   }else{
    hop=1;burst(ring.position,28);
