@@ -458,11 +458,13 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
     <div class="row" style="margin-top:6px"><button class="gb" id="ca"><b>＋</b>加</button><button class="gb r" id="cs"><b>－</b>扣</button></div>
     <h2>🔧 直接校準總哩程</h2><div class="sub">直接設定目前飛行進度（不影響今日表現、週報與聖誕卡車節數）</div>
     <div class="row"><input id="setk" type="number" placeholder="例如 1565" inputmode="numeric"><button class="gb" id="setkb">套用校準</button></div>
+    <div class="sub" style="margin-top:8px">♻️ 快速還原歷史哩程（最新 3 筆不同進度）</div><div id="kmbak" style="margin:4px 0 8px"></div>
     <h2>📥 匯入行為清單</h2><div class="sub">每行一項:<br>＋ 🧦 襪子帶回家 20<br>－ 💥 碰撞同學 30<br>(＋/－ 可省略,負數視為扣;也可貼 Excel 或 CSV)</div>
     <textarea id="imp" rows="5" placeholder="貼上清單"></textarea><input type="file" id="impf" accept=".txt,.csv,text/plain,text/csv">
     <select id="impm"><option value="add">加入現有清單</option><option value="rep">取代現有清單</option></select>
     <div class="row"><button class="btn" id="impb">匯入</button><button class="btn g" id="expb">匯出現有</button></div><div class="msg" id="impr" style="font-size:14px"></div>
     <h2>🔑 變更我的密碼</h2><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數"><button class="gb" id="npb">變更</button></div><div class="msg" id="npm" style="font-size:14px"></div>
+    <h2>♻️ 還原歷史設定</h2><div class="sub">每次修改設定都會自動備份在雲端紀錄裡，點一下就能找回先前的加扣分與到站獎勵</div><div id="setbak" style="margin:6px 0"></div>
     <h2>⚙️ 設定</h2><div class="sub">加分/扣分:每行 圖示 名稱 公里數</div><textarea id="eg" rows="5"></textarea><textarea id="eb" rows="4"></textarea>
     <div class="sub">到站獎勵(依序 6 行)</div><textarea id="er" rows="6"></textarea>
     <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></div>
@@ -621,7 +623,7 @@ function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連�
   if(firstSnap||(km===0&&S.km>=TOT)){cur=km;firstSnap=false}
   S.km=km;S.tickets=d.tickets||[];S.gd=d.gd||{d:"",n:0};$("net").textContent="";render()},er));
  unsubs.push(onSnapshot(doc(db,"settings","main"),async s=>{
-  if(!s.exists()){await setDoc(doc(db,"settings","main"),{good:DEF.good,bad:DEF.bad,rw:DEF.rw});return}
+  if(!s.exists()){if(!s.metadata.fromCache)await setDoc(doc(db,"settings","main"),{good:DEF.good,bad:DEF.bad,rw:DEF.rw});return}
   const d=s.data();S.good=d.good||S.good;S.bad=d.bad||S.bad;S.rw=d.rw||S.rw;
   if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")cfg();render()},er));
  unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.log=s.docs.map(x=>x.data());render()},er))}
@@ -2417,7 +2419,44 @@ function render(){
  $("gd").innerHTML=S.good.map((g,i)=>'<button class="gb" data-g="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>").join("");
  $("bd").innerHTML=S.bad.map((g,i)=>'<button class="gb r" data-b="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>").join("");
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.g];change(g.k,g.e+g.n)});
- document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.b];change(-g.k,g.e+g.n)})}
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.b];change(-g.k,g.e+g.n)});
+ const snaps=S.log.filter(l=>l.type==="settings"&&l.snap).slice(0,3);
+ if($("setbak")){
+  $("setbak").innerHTML=snaps.length?snaps.map((l,idx)=>{
+   let info="";try{const o=JSON.parse(l.snap);info="加分 "+(o.good||[]).length+" 項・扣分 "+(o.bad||[]).length+" 項・獎勵 "+(o.rw||[]).length+" 項"}catch(e){}
+   return '<div class="undo-bar" style="margin-top:6px"><div><b>'+esc((l.d||"").slice(5))+' '+esc(l.u||"")+'</b><div class="sub">'+esc(info)+'</div></div><button class="undo-btn" data-rst="'+idx+'">♻️ 還原這版</button></div>';
+  }).join(""):'<div class="sub">雲端紀錄中目前沒有找到歷史設定備份</div>';
+  document.querySelectorAll("[data-rst]").forEach(b=>b.onclick=async()=>{
+   const l=snaps[+b.dataset.rst];if(!l||!l.snap)return;
+   try{
+    const o=JSON.parse(l.snap);
+    if(!confirm("確定要還原 "+l.d+" 的加扣分設定與到站獎勵嗎？"))return;
+    await setDoc(doc(db,"settings","main"),{good:o.good||DEF.good,bad:o.bad||DEF.bad,rw:o.rw||DEF.rw});
+    cfg();pop("✅","設定已還原！","已成功找回並載入先前的加扣分清單與到站獎勵！");
+   }catch(e){pop("⚠️","還原失敗","備份資料格式異常或網路連線中斷");}
+  });
+ }
+ if($("kmbak")){
+  const seenKm=new Set();
+  const kmSnaps=[];
+  for(const l of S.log){
+   if(typeof l.km==="number"&&l.km>0&&!seenKm.has(l.km)){
+    seenKm.add(l.km);
+    kmSnaps.push(l);
+    if(kmSnaps.length>=3)break;
+   }
+  }
+  $("kmbak").innerHTML=kmSnaps.length?kmSnaps.map((l,idx)=>{
+   return '<div class="undo-bar" style="margin-top:6px"><div><b>'+l.km+' 公里</b> <span class="sub">('+esc((l.d||"").slice(5))+' '+esc(l.u||"")+')</span><div class="sub">'+esc(l.t||"")+'</div></div><button class="undo-btn" data-kmrst="'+idx+'">♻️ 還原</button></div>';
+  }).join(""):'<div class="sub">目前沒有可還原的歷史哩程紀錄</div>';
+  document.querySelectorAll("[data-kmrst]").forEach(b=>b.onclick=async()=>{
+   const l=kmSnaps[+b.dataset.kmrst];if(!l||typeof l.km!=="number")return;
+   if(!confirm("確定要把總哩程還原為 "+l.km+" 公里嗎？（不影響今日表現、週報與聖誕卡車進度）"))return;
+   const r=await txn(q=>{q.km=l.km;return{res:l.km,log:[{t:"🔧還原歷史哩程為 "+l.km+" 公里",k:0,type:"adjust"}]}});
+   if(r!==null){cur=l.km;pop("✅","哩程已還原！","已將總哩程恢復為 "+l.km+" 公里，今日表現與聖誕卡車進度不受影響！");}
+  });
+ }
+}
 $("ca").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(n,$("cm").value||"加哩程")};
 $("cs").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(-n,$("cm").value||"扣哩程")};
 $("setkb").onclick=async()=>{const v=parseInt($("setk").value);if(isNaN(v)||v<0||v>TOT){pop("⚠️","數值錯誤","請輸入 0 到 "+TOT+" 之間的公里數");return}
