@@ -325,7 +325,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      </div>
      <div class="cp-head">
       <b id="cptitle">🧑‍✈️ 華航 A321neo 駕駛艙</b>
-      <button class="mute-btn" id="mbtn">🔊 語音開</button><button class="mute-btn" id="nbtn" style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40">🔔 開啟通知</button>
+      <button class="mute-btn" id="mbtn">🔊 語音開</button>
      </div>
      <div class="gauges">
       <div class="gauge"><span id="gspdlbl">速度 SPD</span><b id="gspd">0 km/h</b></div>
@@ -450,6 +450,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
     <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
    <div class="pn" id="p5">
+<div class="card"><b>🔔 手機通知</b><div class="sub" id="ntxt">開啟後,其他人加或扣宇樂的哩程時,這支手機會即時跳出通知</div><button class="btn g" id="nbtn">🔔 開啟通知</button></div>
     <div id="remban5"></div>
     <div id="undobar5"></div>
     <h2>➕ 好行為加哩程</h2><div class="grid" id="gd"></div>
@@ -629,7 +630,7 @@ async function enablePush(ask){
   const reg=await navigator.serviceWorker.ready;
   myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
   await setDoc(doc(db,"pushTokens",myToken),{u:uName(),ts:Date.now()});
-  $("nbtn").style.display="none";
+  $("nbtn").textContent="✅ 通知已開啟(再按可重新登記)";$("ntxt").textContent="這支手機會收到哩程加扣通知";
   if(ask)pop("🔔","通知開好了","其他人加扣哩程時,這支手機會跳通知");
  }catch(e){if(ask)pop("⚠️","通知開啟失敗",e.code||e.message)}
 }
