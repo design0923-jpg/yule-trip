@@ -11,7 +11,7 @@
 <title>宇樂的華航飛行哩程</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%AE%87%E6%A8%82%E7%9A%84%E8%8F%AF%E8%88%AA%E9%A3%9B%E8%A1%8C%E5%93%A9%E7%A8%8B%22%2C%22short_name%22%3A%22%E5%AE%87%E6%A8%82%E9%A3%9B%E8%A1%8C%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23eef6fc%22%2C%22theme_color%22%3A%22%231b3f9a%22%7D">
+<link rel="manifest" href="manifest.json">
 <style>
 :root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
@@ -101,7 +101,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 
 
 
-/* 5合一駕駛艙模式選單 & 水壓控制條 & 守護禮物 & 睡前復盤 */
+/* 5合一駕駛艙模式選單 & 水壓控制條 & 守護禮物 & 睡前回顧 */
 .mode-sw5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:rgba(0,0,0,.38);padding:4px;border-radius:14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.12)}
 .mode-sw5 button{border:0;background:transparent;color:#9fb2c6;border-radius:10px;padding:6px 2px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .18s;line-height:1.25}
 .mode-sw5 button b{display:block;font-size:17px;margin-bottom:1px}
@@ -308,7 +308,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      </div>
      <div class="msg" id="tsum"></div>
      <div id="tlog"></div>
-     <button class="btn g" id="recapbtn" style="margin-top:10px;font-size:14px;padding:10px">🌙 睡前 3 分鐘航行復盤（親子對話小卡）</button>
+     <button class="btn g" id="recapbtn" style="margin-top:10px;font-size:14px;padding:10px">🌙 睡前 3 分鐘航行回顧（親子對話小卡）</button>
     </div>
     <div class="sub">拖曳畫面可旋轉視角；點飛機、鐵達尼號或聖誕老人雪橇都有驚喜音效！被扣分禮物會掉進海裡喔～</div>
     <button class="pwa-btn" id="pwabtn">📲 加到手機主畫面，像 App 一樣點開使用</button>
@@ -325,7 +325,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      </div>
      <div class="cp-head">
       <b id="cptitle">🧑‍✈️ 華航 A321neo 駕駛艙</b>
-      <button class="mute-btn" id="mbtn">🔊 語音開</button>
+      <button class="mute-btn" id="mbtn">🔊 語音開</button><button class="mute-btn" id="nbtn" style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40">🔔 開啟通知</button>
      </div>
      <div class="gauges">
       <div class="gauge"><span id="gspdlbl">速度 SPD</span><b id="gspd">0 km/h</b></div>
@@ -499,13 +499,17 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 <div id="lgs" style="display:none"><h2>尚未設定雲端</h2><p class="sub">請把 Firebase 的 firebaseConfig 貼到 index.html 裡的 FIREBASE_CONFIG,再重新上傳。</p></div>
 </div></div>
 <div class="ov" id="pop"><div><div class="e" id="pe"></div><h2 id="pt"></h2><p id="pp"></p><button class="btn" id="pb">太棒了!</button></div></div>
-<div class="ov" id="recapov"><div><div class="e">🌙</div><h2 style="margin:4px 0">睡前 3 分鐘航行復盤</h2><div class="sub">和宇樂機長一起回顧今天的飛行冒險</div><div id="recapbody"></div><button class="btn" id="recapok">⭐ 蓋上今日機長晚安章</button><button class="btn g" id="recapcl">關閉</button></div></div>
+<div class="ov" id="recapov"><div><div class="e">🌙</div><h2 style="margin:4px 0">睡前 3 分鐘航行回顧</h2><div class="sub">和宇樂機長一起回顧今天的飛行冒險</div><div id="recapbody"></div><button class="btn" id="recapok">⭐ 蓋上今日機長晚安章</button><button class="btn g" id="recapcl">關閉</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,collection,onSnapshot,query,orderBy,limit,runTransaction,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getMessaging,getToken,isSupported} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
 const $=id=>document.getElementById(id);
+/* ===== 推播通知設定 ===== */
+const VAPID_KEY="BCVc1fbwEjaYZyR4zpBY0tBGAdmJQbGOKJTYCu2fAQtMrbpIq4YPmOwOzRUO_imJxmfPJLuDOqqPvfFEfXQWQVY";
+const PUSH_URL="https://script.google.com/macros/s/AKfycbzvBFYDX7eSj0TAcARLxSeRWvQ_5gT4QrIVS0wZV7w_EmdgMPAnFBT_lMA6qsgBzofk/exec";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MS=[{k:0,n:"小港機場",e:"🛫"},{k:400,n:"台灣東北外海",e:"🌊"},{k:850,n:"沖繩上空",e:"🏝️"},{k:1400,n:"九州外海",e:"☁️"},{k:1850,n:"四國外海",e:"🌤️"},{k:2200,n:"富士山",e:"🗻"},{k:2450,n:"成田機場",e:"🛬"}];
 const TOT=2450;
@@ -612,8 +616,31 @@ $("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pi
   if(pin==="0916"&&/user-not-found|invalid-credential|wrong-password|invalid-login/.test(c)){
    try{await createUserWithEmailAndPassword(auth,em,pw)}catch(e2){$("lge").textContent=e2.code==="auth/email-already-in-use"?"密碼錯誤":"登入失敗:"+(e2.code||e2.message)}
   }else $("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤":"登入失敗:"+(c||e.message)}};
-function who(){$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
+function who(){if(user>=0)setTimeout(()=>enablePush(false),0);$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
 $("who").onclick=()=>{if(auth)signOut(auth)};
+/* 推播通知 */
+let myToken="";
+async function enablePush(ask){
+ try{
+  if(!("Notification" in window)||!("serviceWorker" in navigator)||!(await isSupported())){if(ask)pop("📱","這裡還不能開通知","iPhone 請用 Safari「分享 → 加入主畫面」,再從主畫面圖示打開");return}
+  if(ask&&await Notification.requestPermission()!=="granted"){pop("🔕","通知沒有開啟","請到手機「設定 → 通知」允許");return}
+  if(Notification.permission!=="granted"||user<0)return;
+  await navigator.serviceWorker.register("./sw.js");
+  const reg=await navigator.serviceWorker.ready;
+  myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
+  await setDoc(doc(db,"pushTokens",myToken),{u:uName(),ts:Date.now()});
+  $("nbtn").style.display="none";
+  if(ask)pop("🔔","通知開好了","其他人加扣哩程時,這支手機會跳通知");
+ }catch(e){if(ask)pop("⚠️","通知開啟失敗",e.code||e.message)}
+}
+$("nbtn").onclick=()=>{if(user<0)pop("🔑","請先登入","登入後再開啟通知");else enablePush(true)};
+async function sendPush(l,total){
+ if(!PUSH_URL.startsWith("https"))return;
+ try{await fetch(PUSH_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
+  idToken:await auth.currentUser.getIdToken(),skip:myToken,
+  title:(l.k>0?"✈️ 宇樂 +":"⚠️ 宇樂 ")+l.k+" 公里",
+  body:uName()+":"+l.t+"(目前 "+total+" 公里)"})})}catch(e){}
+}
 /* 資料同步 */
 let unsubs=[],firstSnap=true;
 function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連線失敗:"+(e.code||e.message)};
@@ -2210,10 +2237,11 @@ requestAnimationFrame(frame);
 /* ---------- 核心邏輯（含撤銷上一筆 & 補救機制） ---------- */
 const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
 async function txn(fn){if(!db||user<0)return null;
- try{return await runTransaction(db,async t=>{const ref=doc(db,"state","main"),s=await t.get(ref);
+ try{let sent=[],total=0;const res=await runTransaction(db,async t=>{sent=[];const ref=doc(db,"state","main"),s=await t.get(ref);
   const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
-  const out=fn(q);if(!out)return null;t.set(ref,q);
-  (out.log||[]).forEach(l=>t.set(doc(collection(db,"logs")),Object.assign({ts:Date.now(),d:today(),u:uName(),km:q.km,type:"km"},l)));return out.res})}
+  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k);total=q.km;
+  (out.log||[]).forEach(l=>t.set(doc(collection(db,"logs")),Object.assign({ts:Date.now(),d:today(),u:uName(),km:q.km,type:"km"},l)));return out.res});
+  sent.forEach(l=>sendPush(l,total));return res}
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
 function fx(old,nk){beep(660,.15);setTimeout(()=>beep(880,.2),150);hop=1;setTimeout(()=>burst(V.position),500);
  const cr=MS.filter(m=>m.k>old&&m.k<=nk).pop();
@@ -2331,6 +2359,7 @@ function render(){
  $("tsum").textContent=td.length?"今天 "+(sum>=0?"+":"")+sum+" 公里 "+(sum>=0?"🎉":"💪"):"今天還沒有紀錄";
 
  /* 聖誕禮物進度：1.4米紅色電動聯結卡車（6節車廂，每120公里解鎖1節） */
+ $("xmascard").style.display=today()>"2026-12-25"?"none":"";
  const decLogs=S.log.filter(l=>l.type==="km"&&(l.d||"")>="2026-12-01"&&!l.undoOf&&!undoneSet.has(l.ts)&&!isAdj(l));
  const decKm=Math.max(0,decLogs.reduce((a,l)=>a+(l.k||0),0));
  const stepKm=120;
@@ -2380,7 +2409,7 @@ function render(){
   else{shipMode="normal";$("shipst").textContent="🚢 鐵達尼號深水航線護航中（目前鄰近「"+curPort.name+"」）";$("shipst").style.color="var(--sub)"}
  }
  
- /* 親子引導：今日守護禮物選擇器 & 睡前 3 分鐘航行復盤 */
+ /* 親子引導：今日守護禮物選擇器 & 睡前 3 分鐘航行回顧 */
  const GUARD_LIST=[
   {id:"red",e:"🔴",n:"紅禮盒"},
   {id:"grn",e:"🟢",n:"綠禮盒"},
@@ -2414,7 +2443,9 @@ function render(){
  $("alog").innerHTML=h||'<div class="sub">還沒有紀錄</div>';
  const yr=today().slice(0,4);
  $("tsum2").textContent="庫存 "+S.tickets.filter(t=>!t.u).length+" 張來回機票・"+yr+" 年已收藏 "+S.tickets.filter(t=>(t.d||"").slice(0,4)===yr).length+" 張(目標約 4 張)";
- $("tlist").innerHTML=S.tickets.length?S.tickets.map((t,i)=>'<div class="tk"><div><b>第 '+(i+1)+' 趟來回</b><div class="sub">小港 ⇄ 成田・收藏 '+esc((t.d||"").slice(5))+"</div></div>"+(t.u?'<span class="sub">已出發 '+esc(t.u.slice(5))+"</span>":'<button class="gb" data-t="'+i+'">出發使用</button>')+"</div>").join(""):'<div class="sub">還沒有庫存機票。單程滿 '+TOT+" 公里就送回程機票!</div>";
+ const vis=S.tickets.map((t,i)=>({t,i})).filter(o=>!o.t.v);
+ $("tlist").innerHTML=vis.length?vis.map(o=>{const t=o.t,i=o.i;return '<div class="tk"><div><b>第 '+(i+1)+' 趟來回</b><div class="sub">小港 ⇄ 成田・收藏 '+esc((t.d||"").slice(5))+"</div></div>"+(t.u?'<span class="sub">已出發 '+esc(t.u.slice(5))+'</span> <button class="gb" data-v="'+i+'">註銷</button>':'<button class="gb" data-t="'+i+'">出發使用</button>')+"</div>"}).join(""):'<div class="sub">還沒有庫存機票。單程滿 '+TOT+" 公里就送回程機票!</div>";
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(b.dataset.c){const i=+b.dataset.v;txn(q=>{if(!q.tickets[i]||!q.tickets[i].u||q.tickets[i].v)return null;q.tickets[i].v=today();return{res:1,log:[{t:"🗑️註銷已使用的第 "+(i+1)+" 趟機票",k:0,type:"ticket"}]}})}else{b.dataset.c=1;b.textContent="再按確認";setTimeout(()=>{delete b.dataset.c;b.textContent="註銷"},3000)}});
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(b.dataset.c){const i=+b.dataset.t;txn(q=>{if(!q.tickets[i]||q.tickets[i].u)return null;q.tickets[i].u=today();return{res:1,log:[{t:"✈️使用第 "+(i+1)+" 趟機票出發",k:0,type:"ticket"}]}})}else{b.dataset.c=1;b.textContent="再按確認";setTimeout(()=>{delete b.dataset.c;b.textContent="出發使用"},3000)}});
  $("gd").innerHTML=S.good.map((g,i)=>'<button class="gb" data-g="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>").join("");
  $("bd").innerHTML=S.bad.map((g,i)=>'<button class="gb r" data-b="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>").join("");
@@ -2497,7 +2528,7 @@ $("npb").onclick=async()=>{const v=$("np").value.trim();if(!/^\d{4}$/.test(v)){$
  catch(e){$("npm").textContent=e.code==="auth/requires-recent-login"?"請按左上角名字登出,重新登入後再改":"變更失敗:"+(e.code||e.message)}};
 
 
-/* 睡前 3 分鐘航行復盤彈窗 */
+/* 睡前 3 分鐘航行回顧彈窗 */
 $("recapbtn").onclick=()=>{
  const td=S.log.filter(l=>l.d===today());
  const undoneSet=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));
