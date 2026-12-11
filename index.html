@@ -72,6 +72,8 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 /* 聖誕禮物進度卡（1.4米紅色電動聯結卡車） & 今日任務條 */
 .dr-card{background:linear-gradient(135deg,#ecfeff,#f0fdf4);border:2px solid #14b8a6;border-radius:16px;padding:12px 14px;margin-bottom:10px}
 @media (prefers-color-scheme:dark){.dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}}
+@keyframes drpulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.7)}50%{box-shadow:0 0 0 10px rgba(45,212,191,0)}}
+.dr-grid button.pulse{animation:drpulse 1.1s infinite;border:2px solid #2dd4bf}
 .dr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
 .dr-grid button{font-size:13px;padding:10px 2px}
 #gmov{display:none;position:fixed;inset:0;z-index:90;background:rgba(5,10,20,.97);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
@@ -80,7 +82,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 .gm-opts button small{display:block;font-size:14px}
 .gm-opts button:disabled{opacity:.3}
 .gm-grid{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center}
-.gm-grid div{width:64px;height:64px;border-radius:12px;background:rgba(125,211,252,.15);display:flex;align-items:center;justify-content:center;font-size:36px}
+.gm-grid div{width:64px;height:64px;border-radius:12px;background:rgba(125,211,252,.15);display:flex;align-items:center;justify-content:center;font-size:36px;padding:4px;box-sizing:border-box}
 .dr-card .xp.on{background:rgba(20,184,166,.2);border-color:#14b8a6}
 #brov{display:none;position:fixed;inset:0;z-index:90;background:rgba(5,10,20,.97);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
 .bre{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9ff9b,#7ed321 60%,#3b7d0e);display:none;align-items:center;justify-content:center;transition:transform 4s ease-in-out;box-shadow:0 0 40px rgba(126,211,33,.5)}
@@ -276,12 +278,13 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
     <div class="card"><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div></div>
     <div id="tkban"></div>
     <div id="remban"></div>
-    <div class="dr-card" id="drcard">
+    <div class="card" id="rankcard" style="text-align:center"></div>
+     <div class="dr-card" id="drcard">
       <div class="xmas-head"><b>🐉 夜煞馴龍學院</b><span class="xmas-badge" id="drbadge" style="background:#0f766e">0 / 6 級</span></div>
       <div class="sub" id="drtxt"></div>
       <div class="xmas-parts" id="drparts"></div>
       <div class="sub" id="drfish" style="margin-top:6px"></div>
-      <button class="btn g" id="drfeed" style="margin-top:4px;font-size:14px;padding:10px">🍖 餵沒牙仔吃魚</button>
+      <button class="btn g" id="drfeed" style="margin-top:4px;font-size:14px;padding:10px">🐟 餵沒牙吃魚</button>
       <div class="dr-grid"><button class="btn g" id="drbreath">🫁 深呼吸</button><button class="btn g" id="drlang">🗣️ 龍的語言</button><button class="btn g" id="drcmd">🧭 飛行指令</button></div>
      </div>
      <div class="xmas-card" id="xmascard">
@@ -464,7 +467,9 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      </div>
     </div>
    </div>
-   <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div></div>
+   <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div>
+    <div class="card" id="passcard"></div>
+    <div class="card" id="disccard"></div></div>
    <div class="pn" id="p4">
     <div class="card"><b>🏅 最近 7 天飛行印章</b><div class="sub">每天有往前飛就蓋一顆機長章</div><div class="stamps" id="stamps"></div></div>
     <div class="card">
@@ -472,6 +477,8 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      <div class="sub">提供職能治療師、心理師與老師參考趨勢</div>
      <div id="wrep"></div>
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
+      <button class="btn g" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v2</div>
     </div>
     <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
@@ -641,10 +648,7 @@ $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
 $("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pin)){$("lge").textContent="請輸入 4 位數密碼";return}
  const em=UID[pick]+"@yule.app",pw="yule-"+pin;$("lge").textContent="登入中…";
  try{await signInWithEmailAndPassword(auth,em,pw)}
- catch(e){const c=e.code||"";
-  if(pin==="0916"&&/user-not-found|invalid-credential|wrong-password|invalid-login/.test(c)){
-   try{await createUserWithEmailAndPassword(auth,em,pw)}catch(e2){$("lge").textContent=e2.code==="auth/email-already-in-use"?"密碼錯誤":"登入失敗:"+(e2.code||e2.message)}
-  }else $("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤":"登入失敗:"+(c||e.message)}};
+ catch(e){const c=e.code||"";$("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤":"登入失敗:"+(c||e.message)}};
 function who(){if(user>=0)setTimeout(()=>enablePush(false),0);$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
 $("who").onclick=()=>{if(auth)signOut(auth)};
 /* 推播通知 */
@@ -1585,7 +1589,7 @@ const deerLead=makeReindeer(true);deerLead.position.set(0,.16,3.15);santaConvoy.
 
 santaConvoy.scale.setScalar(.82);
 scene.add(santaConvoy);
-/* ---------- 馴龍高手：夜煞(沒牙仔)載著小嗝嗝繞著飛機飛行（精緻版，隨馴龍等級解鎖裝備） ---------- */
+/* ---------- 馴龍高手：夜煞(沒牙)載著小嗝嗝繞著飛機飛行（精緻版，隨馴龍等級解鎖裝備） ---------- */
 const dragonDuo=new T.Group();
 const BK=0x151922,GR=0x2a303c,LT=0xcfd6e0,bkM=()=>PM(BK,55),eyeM=c=>new T.MeshBasicMaterial({color:c});
 const flatShape=(pts,mat)=>{const sh=new T.Shape();sh.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>sh.lineTo(p[0],p[1]));sh.closePath();const geo=new T.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);return new T.Mesh(geo,mat)};
@@ -1658,7 +1662,7 @@ function applyDragonGear(lv){
  halo.visible=lv>=6;
 }
 applyDragonGear(0);
-function dragonRoar(){beep(160,.35,"sawtooth");setTimeout(()=>beep(110,.45,"sawtooth"),180);burst(dragonDuo.position.clone(),30);const h=$("fl");if(h)h.textContent="🐉 夜煞沒牙仔載著小嗝嗝一起飛！咆～～"}
+function dragonRoar(){beep(160,.35,"sawtooth");setTimeout(()=>beep(110,.45,"sawtooth"),180);burst(dragonDuo.position.clone(),30);const h=$("fl");if(h)h.textContent="🐉 夜煞沒牙載著小嗝嗝一起飛！咆～～"}
 
 /* 掉落海裡的禮物物理陣列 & 落海濺水特效 */
 const fallingGifts=[],santaDusts=[];let santaTick=0,santaWaveBoost=0;
@@ -2391,6 +2395,15 @@ function fx(old,nk){beep(660,.15);setTimeout(()=>beep(880,.2),150);hop=1;setTime
  const cr=MS.filter(m=>m.k>old&&m.k<=nk).pop();
  if(cr){const i=MS.indexOf(cr);setTimeout(()=>{burst(V.position,60);chime();
   if(i===6){spawnTireSmoke();pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
+function captainBroadcast(r){
+ if(!r||!r.real)return;
+ let msg="";
+ if(r.real<0){msg="機長廣播：前方遇到一點亂流，請繫好安全帶。我們一起深呼吸，慢慢吸氣，慢慢吐氣。";const b=$("drbreath");if(b){b.classList.add("pulse");setTimeout(()=>b.classList.remove("pulse"),12000)}}
+ else if(r.old<35&&r.nk>=35)msg="機長廣播：各位旅客，本班機即將起飛，請坐好繫好安全帶。";
+ else if(r.old<TOT-45&&r.nk>=TOT-45&&r.nk<TOT)msg="機長廣播：各位旅客，我們即將降落成田機場，請繫好安全帶。";
+ else if(r.nk>=TOT)msg="機長廣播：歡迎來到日本！成田機場到了，謝謝宇樂機長。";
+ if(msg){const h=$("fl");if(h)h.textContent="🎙️ "+msg.replace("機長廣播：","");setTimeout(()=>speak(msg),400)}
+}
 async function change(d,why,extra){
  const r=await txn(q=>{const old=q.km;if(d>0&&old>=TOT)return{res:{full:true}};
   let nk=Math.max(0,Math.min(TOT,old+d)),hit=false;
@@ -2400,7 +2413,8 @@ async function change(d,why,extra){
  if(!r)return;
  if(r.full){beep(300,.15);setTab(1);return}
  if(r.real===0){$("fl").textContent=r.hit?"已經在地標了,不再扣囉(飛過的地標不會退回去)":"已經到終點";beep(300,.15);return}
- if(r.real>0){fx(r.old,r.nk);restoreGiftToSleigh()}else{wob=1.5;beep(180,.4,"sawtooth");dropGiftToSea();if(r.hit)$("fl").textContent="飛過的地標不會退回去,已扣到地標為止。"}}
+ if(r.real>0){fx(r.old,r.nk);restoreGiftToSleigh()}else{wob=1.5;beep(180,.4,"sawtooth");dropGiftToSea();if(r.hit)$("fl").textContent="飛過的地標不會退回去,已扣到地標為止。"}
+ captainBroadcast(r)}
 
 /* 1. 撤銷上一筆（新增一筆相反紀錄，保留完整歷史） */
 async function undoLog(l){
@@ -2435,7 +2449,7 @@ function renderWeeklyReport(){
  let plus=0,minus=0;
  const gMap={},bMap={};
  valid.forEach(l=>{
-  if(l.k>0){plus+=l.k;const key=(l.t||"").replace(/^🩹補救：/,"");gMap[key]=(gMap[key]||0)+1}
+  if(l.k>0){plus+=l.k;if(!/^🐉/.test(l.t||"")){const key=(l.t||"").replace(/^🩹補救：/,"");gMap[key]=(gMap[key]||0)+1}}
   else if(l.k<0){minus+=Math.abs(l.k);const key=l.t||"扣哩程";bMap[key]=(bMap[key]||0)+1}
  });
  const net=plus-minus;
@@ -2451,8 +2465,30 @@ function renderWeeklyReport(){
  html+=topG.length?topG.map(([n,c])=>'<div class="rank-row"><div class="rank-head"><span>'+esc(n)+'</span><b>'+c+' 次</b></div><div class="rank-bar"><i style="width:'+(c/maxG*100)+'%;background:var(--ok)"></i></div></div>').join(""):'<div class="sub">近 7 天尚無加分紀錄</div>';
  html+='<div class="sub" style="font-weight:700;margin-top:10px">⚠️ 最常需要提醒</div>';
  html+=topB.length?topB.map(([n,c])=>'<div class="rank-row"><div class="rank-head"><span>'+esc(n)+'</span><b>'+c+' 次</b></div><div class="rank-bar"><i style="width:'+(c/maxB*100)+'%;background:var(--bad)"></i></div></div>').join(""):'<div class="sub">近 7 天表現超棒，沒有扣分紀錄！</div>';
+ const pr=valid.filter(l=>/^🐉/.test(l.t||"")),feel={};let nb=0,nl=0,ml=0,nc=0,mc=0,tpS=0,tpT=0;
+ pr.forEach(l=>{const t=l.t||"";let m;
+  if((m=t.match(/深呼吸（(.+?)）/))){nb++;feel[m[1]]=(feel[m[1]]||0)+1}
+  else if(/龍的語言/.test(t)){nl++;if((m=t.match(/答錯 (\d+) 次/)))ml+=+m[1]}
+  else if(/飛行指令/.test(t)){nc++;if((m=t.match(/答錯 (\d+) 次/)))mc+=+m[1];if((m=t.match(/忍住 (\d+)\/(\d+)/))){tpS+=+m[1];tpT+=+m[2]}}});
+ const nf=S.log.filter(l=>l.type==="feed"&&(l.ts||0)>=cutoff&&!l.undoOf&&!undoneSet.has(l.ts)).length;
+ html+='<div class="sub" style="font-weight:700;margin-top:10px">🐉 馴龍學院練習（近 7 天）</div>';
+ if(!nb&&!nl&&!nc&&!nf)html+='<div class="sub">本週還沒有練習紀錄</div>';
+ else{
+  html+='<div class="sub">🫁 深呼吸 '+nb+' 次'+(nb?'（'+Object.entries(feel).map(([k,v])=>esc(k)+' '+v).join('、')+'）':'')+'</div>';
+  html+='<div class="sub">🗣️ 龍的語言 '+nl+' 次'+(nl?'，平均每次答錯 '+(ml/nl).toFixed(1)+' 題':'')+'</div>';
+  html+='<div class="sub">🧭 飛行指令 '+nc+' 次'+(nc?'，平均答錯 '+(mc/nc).toFixed(1)+' 題'+(tpT?'，「沒牙說」題一次就忍住 '+tpS+'/'+tpT:''):'')+'</div>';
+  html+='<div class="sub">🐟 餵魚 '+nf+' 次</div>';
+ }
  $("wrep").innerHTML=html;
 }
+$("bakbtn").onclick=()=>{
+ const data={app:"宇樂飛行",version:"v2",exportedAt:new Date().toISOString(),state:S};
+ const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="宇樂飛行備份_"+today()+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ pop("💾","備份完成","已下載 JSON 檔，請存到雲端硬碟保管");
+};
 $("csvbtn").onclick=()=>{
  const rows=[["日期","時間","操作者","類型","行為項目","哩程變動","操作後總哩程"]];
  S.log.forEach(l=>{
@@ -2506,7 +2542,7 @@ function render(){
 
  /* 聖誕禮物進度：1.4米紅色電動聯結卡車（6節車廂，每120公里解鎖1節） */
  $("xmascard").style.display=today()>"2026-12-25"?"none":"";
- dragonUpdate(undoneSet);
+ dragonUpdate(undoneSet);journeyUpdate();
  const decLogs=S.log.filter(l=>l.type==="km"&&(l.d||"")>="2026-12-01"&&!l.undoOf&&!undoneSet.has(l.ts)&&!isAdj(l));
  const decKm=xmasKm(decLogs);
  const stepKm=120;
@@ -3023,32 +3059,32 @@ function dragonUpdate(undoneSet){
  const km=xmasKm(logs),lv=Math.min(6,Math.floor(km/120));
  $("drbadge").textContent=lv+" / 6 級（"+km+" / 720 km）";
  $("drparts").innerHTML=GEAR.map((x,i)=>'<div class="xp'+(i<lv?" on":"")+'"><b>'+x.e+'</b>'+x.n+'</div>').join("");
- $("drtxt").innerHTML=lv>=6?'<b style="color:var(--ok)">🎉 沒牙仔和小嗝嗝成為最好的夥伴了！</b>':"好行為讓沒牙仔更信任宇樂；被扣分會退回一級。再 "+(120*(lv+1)-km)+" 公里解鎖「"+GEAR[lv].n+"」";
- const n=S.log.filter(l=>l.d===today()&&/沒牙仔深呼吸/.test(l.t||"")&&!l.undoOf&&!undoneSet.has(l.ts)).length;
+ $("drtxt").innerHTML=lv>=6?'<b style="color:var(--ok)">🎉 沒牙和小嗝嗝成為最好的夥伴了！</b>':"好行為讓沒牙更信任宇樂；被扣分會退回一級。再 "+(120*(lv+1)-km)+" 公里解鎖「"+GEAR[lv].n+"」";
+ const n=S.log.filter(l=>l.d===today()&&/沒牙深呼吸/.test(l.t||"")&&!l.undoOf&&!undoneSet.has(l.ts)).length;
  $("drbreath").textContent="🫁 深呼吸 "+Math.min(n,2)+"/2";
  $("drlang").textContent="🗣️ 龍的語言 "+Math.min(dayCnt("龍的語言"),2)+"/2";
  $("drcmd").textContent="🧭 飛行指令 "+Math.min(dayCnt("飛行指令"),2)+"/2";
  $("drbreath").dataset.n=n;
  applyDragonGear(lv);
- /* 魚桶：每個好行為抓 1 條魚，被扣分會被偷走 1 條，餵給沒牙仔會用掉 1 條 */
+ /* 魚桶：每個好行為抓 1 條魚，被扣分會被偷走 1 條，餵給沒牙會用掉 1 條 */
  let fish=0;
  S.log.filter(l=>!l.undoOf&&!undoneSet.has(l.ts)&&(l.d||"")>=DR_START&&((l.type==="km"&&!isAdj(l))||l.type==="feed")).slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(l=>{if(l.type==="feed")fish=Math.max(0,fish-1);else if(l.k>0)fish++;else if(l.k<0)fish=Math.max(0,fish-1)});
  dragonFish=fish;
  const lastKm=S.log.filter(l=>l.type==="km"&&l.d===today()&&!l.undoOf&&!undoneSet.has(l.ts)&&!isAdj(l)).sort((a,b)=>(b.ts||0)-(a.ts||0))[0];
- $("drfish").innerHTML="🐟 魚桶："+(fish?"🐟".repeat(Math.min(fish,12))+(fish>12?"…":"")+" × "+fish:"空的，做好行為就能幫沒牙仔抓魚")+(lastKm&&lastKm.k<0?'<br><span style="color:var(--bad);font-weight:700">⚠️ 剛剛被扣分，魚被偷走 1 條了！</span>':"");
- $("drfeed").textContent="🍖 餵沒牙仔吃魚（還有 "+fish+" 條）";
+ $("drfish").innerHTML="🐟 魚桶："+(fish?"🐟".repeat(Math.min(fish,12))+(fish>12?"…":"")+" × "+fish:"空的，做好行為就能幫沒牙抓魚")+(lastKm&&lastKm.k<0?'<br><span style="color:var(--bad);font-weight:700">⚠️ 剛剛被扣分，魚被偷走 1 條了！</span>':"");
+ $("drfeed").textContent="🐟 餵沒牙吃魚（還有 "+fish+" 條）";
 }
 let dragonFish=0;
-const BR_FEEL=[["😠","生氣","沒牙仔生氣了，瞳孔變得好細。"],["😢","難過","沒牙仔好難過，眼睛水汪汪的。"],["😨","害怕","沒牙仔有點害怕，躲到翅膀後面。"],["😖","煩躁","沒牙仔好煩躁，尾巴一直甩來甩去。"]];
+const BR_FEEL=[["😠","生氣","沒牙生氣了，瞳孔變得好細。"],["😢","難過","沒牙好難過，眼睛水汪汪的。"],["😨","害怕","沒牙有點害怕，躲到翅膀後面。"],["😖","煩躁","沒牙好煩躁，尾巴一直甩來甩去。"]];
 let brRun=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function closeBreath(){brRun++;$("brov").style.display="none";$("bre").style.display="none"}
 $("brx").onclick=closeBreath;
 $("drbreath").onclick=()=>{
- if(+$("drbreath").dataset.n>=2){pop("🐉","今天練習完成囉","明天再來幫沒牙仔冷靜，今天已經很棒了！");return}
+ if(+$("drbreath").dataset.n>=2){pop("🐉","今天練習完成囉","明天再來幫沒牙冷靜，今天已經很棒了！");return}
  if(user<0){pop("🔑","請先登入","登入後才能記錄公里");return}
  brRun++;$("brov").style.display="flex";$("bre").style.display="none";$("brc").textContent="";
- $("brt").textContent="沒牙仔現在的心情，跟宇樂一樣嗎？";speak("沒牙仔現在的心情，是哪一種呢？");
+ $("brt").textContent="沒牙現在的心情，跟宇樂一樣嗎？";speak("沒牙現在的心情，是哪一種呢？");
  $("brf").style.display="flex";
  $("brf").innerHTML=BR_FEEL.map((f,i)=>'<button data-f="'+i+'">'+f[0]+'<small>'+f[1]+'</small></button>').join("");
  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>runBreath(+b.dataset.f));
@@ -3064,11 +3100,29 @@ async function runBreath(i){
   $("brt").textContent="慢慢吐氣…";$("brc").textContent="吐～ 1 2 3 4";eye.style.transform="scale(1)";pu.style.width=(14+c*22)+"px";speak("吐氣");
   await sleep(4000);if(my!==brRun)return;
  }
- $("brt").textContent="沒牙仔的瞳孔變圓了，牠冷靜下來了！謝謝宇樂 🐉💚";$("brc").textContent="";speak("沒牙仔的瞳孔變圓了，牠冷靜下來了，謝謝宇樂");
- const r=await txn(q=>{if(q.km>=TOT)return{res:{full:true}};const old=q.km,nk=Math.min(TOT,old+5);q.km=nk;return{res:{old,nk},log:[{t:"🐉沒牙仔深呼吸（"+f[1]+"）",k:nk-old}]}});
+ $("brt").textContent="沒牙的瞳孔變圓了，牠冷靜下來了！謝謝宇樂 🐉💚";$("brc").textContent="";speak("沒牙的瞳孔變圓了，牠冷靜下來了，謝謝宇樂");
+ const r=await txn(q=>{if(q.km>=TOT)return{res:{full:true}};const old=q.km,nk=Math.min(TOT,old+5);q.km=nk;return{res:{old,nk},log:[{t:"🐉沒牙深呼吸（"+f[1]+"）",k:nk-old}]}});
  await sleep(2200);if(my!==brRun)return;
  closeBreath();
- if(r&&r.nk){fx(r.old,r.nk);pop("🐉","沒牙仔冷靜了！","宇樂 +5 公里，深呼吸讓壞心情變小了");}
+ if(r&&r.nk){fx(r.old,r.nk);pop("🐉","沒牙冷靜了！","宇樂 +5 公里，深呼吸讓壞心情變小了");}
+}
+
+/* ---------- 沒牙向量頭像（龍的語言、飛行指令使用；表情依參數變化） ---------- */
+function toothless(o){
+ o=o||{};const pw=o.pw==null?8:o.pw,ear=o.ear||0,lid=o.lid||0,dy=o.dy||0,K="#151922";
+ const eye=cx=>'<ellipse cx="'+cx+'" cy="86" rx="22" ry="26" fill="#8fe04a"/><ellipse cx="'+cx+'" cy="'+(86+dy)+'" rx="'+pw+'" ry="21" fill="#05070b"/><circle cx="'+(cx-7)+'" cy="'+(76+dy)+'" r="4.5" fill="#fff"/>'
+  +(lid?'<clipPath id="tc'+cx+'"><ellipse cx="'+cx+'" cy="86" rx="22" ry="26"/></clipPath><rect x="'+(cx-24)+'" y="58" width="48" height="'+(52*lid)+'" fill="'+K+'" clip-path="url(#tc'+cx+')"/>':"");
+ return '<svg viewBox="0 0 200 160" width="100%" xmlns="http://www.w3.org/2000/svg">'
+  +'<g transform="rotate('+(-ear)+' 62 60)"><polygon points="62,62 30,2 84,48" fill="'+K+'"/><polygon points="62,58 44,18 76,46" fill="#3b4252"/></g>'
+  +'<g transform="rotate('+ear+' 138 60)"><polygon points="138,62 170,2 116,48" fill="'+K+'"/><polygon points="138,58 156,18 124,46" fill="#3b4252"/></g>'
+  +'<polygon points="30,84 10,92 32,98" fill="'+K+'"/><polygon points="170,84 190,92 168,98" fill="'+K+'"/>'
+  +'<ellipse cx="100" cy="92" rx="72" ry="52" fill="'+K+'"/><ellipse cx="100" cy="122" rx="44" ry="26" fill="'+K+'"/>'
+  +eye(70)+eye(130)
+  +'<circle cx="88" cy="116" r="3" fill="#05070b"/><circle cx="112" cy="116" r="3" fill="#05070b"/>'
+  +'<path d="M70 132 Q100 148 130 132" stroke="#3a4150" stroke-width="3" fill="none"/>'
+  +(o.tongue?'<path d="M92 138 Q100 158 108 138Z" fill="#f472b6"/>':"")
+  +(o.z?'<text x="150" y="30" font-size="24" fill="#93c5fd" font-weight="700">z z</text>':"")
+  +'</svg>';
 }
 
 /* ---------- 馴龍學院三個新玩法：餵魚、龍的語言、飛行指令 ---------- */
@@ -3091,27 +3145,27 @@ async function dragonReward(label){
 /* 1. 餵魚：好行為抓魚、扣分被偷、因果與等待 */
 $("drfeed").onclick=async()=>{
  if(user<0){pop("🔑","請先登入","登入後才能記錄");return}
- if(dragonFish<1){pop("🐟","魚桶是空的","做一個好行為，就能幫沒牙仔抓一條魚！");return}
- const r=await txn(q=>({res:1,log:[{t:"🐟餵沒牙仔吃魚",k:0,type:"feed"}]}));
+ if(dragonFish<1){pop("🐟","魚桶是空的","做一個好行為，就能幫沒牙抓一條魚！");return}
+ const r=await txn(q=>({res:1,log:[{t:"🐟餵沒牙吃魚",k:0,type:"feed"}]}));
  if(r){burst(dragonDuo.position.clone(),36);beep(660,.2);setTimeout(()=>beep(880,.25),160);
-  speak("謝謝宇樂！沒牙仔吃得好開心，你的好行為都變成魚了");
-  const h=$("fl");if(h)h.textContent="🐟 沒牙仔吃到魚了，開心地拍拍翅膀！"}
+  speak("謝謝宇樂！沒牙吃得好開心，你的好行為都變成魚了");
+  const h=$("fl");if(h)h.textContent="🐟 沒牙吃到魚了，開心地拍拍翅膀！"}
 };
 /* 2. 龍的語言：觀察動作、說出需求 */
 const DL=[
- {cue:"沒牙仔一直打哈欠，眼睛快要閉起來了。",ans:"睡覺",hint:"打哈欠、閉眼睛，是累了的時候喔。"},
- {cue:"沒牙仔舔舔嘴巴，肚子咕嚕咕嚕叫。",ans:"吃魚",hint:"肚子咕嚕叫，是餓了喔。"},
- {cue:"沒牙仔耳朵垂下來，低著頭不說話。",ans:"抱抱",hint:"耳朵垂下、低頭，是難過了，需要安慰。"},
- {cue:"沒牙仔瞳孔變得好大，尾巴搖來搖去，跳來跳去。",ans:"玩耍",hint:"眼睛圓圓、搖尾巴，是開心想玩。"},
- {cue:"沒牙仔縮在角落發抖，翅膀包住自己。",ans:"保護",hint:"發抖、縮起來，是害怕了，需要安全。"},
- {cue:"沒牙仔一直看著天空，翅膀拍啊拍。",ans:"飛行",hint:"看著天空拍翅膀，是想出去飛。"}];
+ {cue:"沒牙一直打哈欠，眼睛快要閉起來了。",ans:"睡覺",look:{lid:.6,pw:14,z:1},hint:"打哈欠、閉眼睛，是累了的時候喔。"},
+ {cue:"沒牙舔舔嘴巴，肚子咕嚕咕嚕叫。",ans:"吃魚",look:{pw:12,tongue:1},hint:"肚子咕嚕叫，是餓了喔。"},
+ {cue:"沒牙耳朵垂下來，低著頭不說話。",ans:"抱抱",look:{ear:55,pw:16,lid:.2},hint:"耳朵垂下、低頭，是難過了，需要安慰。"},
+ {cue:"沒牙瞳孔變得好大，尾巴搖來搖去，跳來跳去。",ans:"玩耍",look:{pw:17},hint:"眼睛圓圓、搖尾巴，是開心想玩。"},
+ {cue:"沒牙縮在角落發抖，翅膀包住自己。",ans:"保護",look:{pw:3,ear:65,dy:2},hint:"發抖、縮起來，是害怕了，需要安全。"},
+ {cue:"沒牙一直看著天空，翅膀拍啊拍。",ans:"飛行",look:{pw:9,dy:-8},hint:"看著天空拍翅膀，是想出去飛。"}];
 const DOPT={睡覺:["🛏️","睡覺"],吃魚:["🐟","吃魚"],抱抱:["🤗","抱抱"],玩耍:["🎾","玩耍"],保護:["🛡️","保護我"],飛行:["✈️","去飛行"]};
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
 $("drlang").onclick=async()=>{
  if(!dragonGate("龍的語言"))return;
- gmOpen("🗣️ 龍的語言：看懂沒牙仔想說什麼");const my=gmRun;
+ gmOpen("🗣️ 龍的語言：看懂沒牙想說什麼");const my=gmRun;let miss=0;
  for(const q of shuf(DL).slice(0,3)){
-  $("gmb").innerHTML='<div style="font-size:60px">🐉</div><div style="font-size:22px;line-height:1.6;margin:10px 0">'+q.cue+'<br>牠想要什麼呢？</div><div class="gm-opts" id="gmo"></div>';
+  $("gmb").innerHTML='<div style="width:190px;margin:0 auto">'+toothless(q.look)+'</div><div style="font-size:22px;line-height:1.6;margin:10px 0">'+q.cue+'<br>牠想要什麼呢？</div><div class="gm-opts" id="gmo"></div>';
   speak(q.cue+"牠想要什麼呢？");
   const opts=shuf([q.ans].concat(shuf(Object.keys(DOPT).filter(k=>k!==q.ans)).slice(0,2)));
   $("gmo").innerHTML=opts.map(k=>'<button data-o="'+k+'">'+DOPT[k][0]+'<small>'+DOPT[k][1]+'</small></button>').join("");
@@ -3119,42 +3173,59 @@ $("drlang").onclick=async()=>{
   for(;;){
    const b=await waitPick();if(my!==gmRun||!b)return;
    if(b.dataset.o===q.ans){beep(784,.2);speak("答對了！"+q.hint);b.style.background="rgba(34,197,94,.5)";await sleep(2600);if(my!==gmRun)return;break}
-   b.disabled=true;beep(220,.2,"square");speak("再觀察一下。"+q.hint);
+   miss++;b.disabled=true;beep(220,.2,"square");speak("再觀察一下。"+q.hint);
   }
  }
- await dragonReward("龍的語言練習");
+ await dragonReward("龍的語言練習（答錯 "+miss+" 次）");
 };
 /* 3. 飛行指令：聽指令、分辨方向、聽清楚是誰說的（抑制衝動） */
 $("drcmd").onclick=async()=>{
  if(!dragonGate("飛行指令"))return;
- gmOpen("🧭 飛行指令：聽小嗝嗝的口令");const my=gmRun;
+ gmOpen("🧭 飛行指令：聽小嗝嗝的口令");const my=gmRun;let miss=0,tp=0;
  const DIR=[["左","⬅️",-1,0],["右","➡️",1,0],["上","⬆️",0,-1],["下","⬇️",0,1]];
  let px=1,py=1;
  const draw=(msg)=>{
-  let g="";for(let y=0;y<3;y++)for(let x=0;x<3;x++)g+="<div>"+(x===px&&y===py?"🐉":"")+"</div>";
+  let g="";for(let y=0;y<3;y++)for(let x=0;x<3;x++)g+="<div>"+(x===px&&y===py?toothless({pw:9}):"")+"</div>";
   $("gmb").innerHTML='<div class="gm-grid">'+g+'</div><div style="font-size:24px;font-weight:700;margin:14px 0;min-height:70px;line-height:1.5">'+msg+'</div><div class="gm-opts">'+DIR.map(d=>'<button data-d="'+d[0]+'">'+d[1]+'</button>').join("")+'<button data-d="停">🤚<small>不動</small></button></div>';
   document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(gmPick){const f=gmPick;gmPick=null;f(b.dataset.d)}});
  };
- speak("小嗝嗝說什麼，你就帶著沒牙仔飛過去。如果是沒牙仔自己說的，就不用動，按停止的手喔");
- draw("小嗝嗝說什麼，就往那邊飛！<br><small>如果是「沒牙仔說」，就按 🤚 不動</small>");await sleep(5200);if(my!==gmRun)return;
+ speak("小嗝嗝說什麼，你就帶著沒牙飛過去。如果是沒牙自己說的，就不用動，按停止的手喔");
+ draw("小嗝嗝說什麼，就往那邊飛！<br><small>如果是「沒牙說」，就按 🤚 不動</small>");await sleep(5200);if(my!==gmRun)return;
  const trickAt=shuf([0,1,2,3,4,5]).slice(0,2);
  for(let i=0;i<6;i++){
   const d=DIR[Math.floor(Math.random()*4)],trick=trickAt.includes(i);
-  const line=(trick?"沒牙仔說":"小嗝嗝說")+"：往"+d[0]+"飛！";
-  const want=trick?"停":d[0];
+  const line=(trick?"沒牙說":"小嗝嗝說")+"：往"+d[0]+"飛！";
+  const want=trick?"停":d[0];let first=true;
   for(;;){
-   draw((trick?"🐉 ":"👦 ")+line);speak(line);
+   draw((trick?'<span style="display:inline-block;width:46px;vertical-align:middle">'+toothless({pw:9})+"</span> ":"👦 ")+line);speak(line);
    const a=await waitPick();if(my!==gmRun||!a)return;
-   if(a===want){
+   if(a===want){if(trick&&first)tp++;
     if(!trick){px=Math.max(0,Math.min(2,px+d[2]));py=Math.max(0,Math.min(2,py+d[3]))}
-    beep(784,.2);draw(trick?"✅ 沒牙仔說的不用動，你聽得好仔細！":"✅ 飛過去囉！");speak(trick?"對，是沒牙仔說的，不用動":"好棒");
+    beep(784,.2);draw(trick?"✅ 沒牙說的不用動，你聽得好仔細！":"✅ 飛過去囉！");speak(trick?"對，是沒牙說的，不用動":"好棒");
     await sleep(trick?2200:1300);if(my!==gmRun)return;break;
    }
-   beep(220,.2,"square");draw("再聽一次喔："+(trick?"這是沒牙仔說的，要按 🤚":"小嗝嗝說往"+d[0]));speak(trick?"這是沒牙仔說的，不用動":"再聽一次，往"+d[0]);await sleep(2500);if(my!==gmRun)return;
+   miss++;first=false;beep(220,.2,"square");draw("再聽一次喔："+(trick?"這是沒牙說的，要按 🤚":"小嗝嗝說往"+d[0]));speak(trick?"這是沒牙說的，不用動":"再聽一次，往"+d[0]);await sleep(2500);if(my!==gmRun)return;
   }
  }
- await dragonReward("飛行指令練習");
+ await dragonReward("飛行指令練習（答錯 "+miss+" 次，沒牙說題忍住 "+tp+"/2）");
 };
+
+/* ---------- 機長升級、護照入境章、日本探索卡 ---------- */
+const RANKS=[[0,"見習飛行員","🧒"],[500,"副機長","🧑‍✈️"],[1200,"資深副機長","🎖️"],[2450,"機長","👨‍✈️"],[4900,"資深機長","⭐"],[9800,"王牌機長","🏆"]];
+const DISC=[["🗻","富士山","日本最高的山，有 3776 公尺高，冬天山頂會戴白帽子。"],["🚄","新幹線","像子彈一樣快的火車，鼻子尖尖的。"],["🍣","壽司","小小的飯糰上面放著魚，日本人用手拿著吃。"],["🍜","拉麵","熱熱的麵湯，吃的時候可以呼嚕呼嚕出聲音。"],["🦌","奈良小鹿","奈良公園的小鹿會對你點頭鞠躬，等著吃鹿餅乾。"],["🐕","柴犬","捲捲尾巴的小狗，是日本很有名的狗狗。"],["🌸","櫻花","春天到了，粉紅色的花瓣像下雨一樣飄下來。"],["⛩️","鳥居","紅色的大門，是神社的入口。"],["🍡","糰子","三顆圓圓的麻糬串在一起，甜甜的。"],["🐙","章魚燒","圓圓的小球，裡面藏著一塊章魚，熱熱的。"],["🥷","忍者","穿黑衣服，輕輕走路不發出聲音的英雄。"],["🏯","城堡","日本的城堡有彎彎的屋頂，姬路城像白鷺鷥。"],["🐒","泡湯的猴子","冬天雪猴會泡在溫泉裡取暖，好舒服。"],["🍙","飯糰","三角形的飯糰，裡面可以包梅子或鮭魚。"],["🎏","鯉魚旗","五月的時候，鯉魚旗在天空裡游泳。"],["🚃","山手線電車","繞著東京轉一圈的綠色電車。"],["🗼","東京鐵塔","紅白相間的高塔，晚上會亮燈。"],["🦀","螃蟹","北海道的大螃蟹，有很長很長的腳。"],["🍵","抹茶","綠綠的茶粉，做成冰淇淋也很好吃。"],["🎐","風鈴","風一吹，叮叮噹噹，夏天的聲音。"],["🐼","熊貓","上野動物園有可愛的熊貓在吃竹子。"],["✈️","成田機場","飛機降落的地方，歡迎來到日本！"],["🎰","扭蛋","投一個硬幣，轉出一個驚喜小玩具。"],["🍧","刨冰","夏天的冰山，淋上甜甜的糖漿。"],["🦊","稻荷狐狸","神社裡的白狐狸，嘴巴咬著小鑰匙。"],["❄️","雪祭","北海道的雪雕又大又漂亮。"],["🐟","鯛魚燒","魚形狀的小蛋糕，裡面包著紅豆。"],["🎆","煙火大會","夏天夜晚，天空開出大大的花。"],["🎎","日本娃娃","小朋友節日會擺出漂亮的娃娃。"],["🏔️","日本阿爾卑斯","高高的雪山，空氣好乾淨。"]];
+function journeyUpdate(){
+ const L=S.tickets.length*TOT+S.km;
+ let ri=0;RANKS.forEach((r,i)=>{if(L>=r[0])ri=i});
+ const R=RANKS[ri],N=RANKS[ri+1];
+ $("rankcard").innerHTML='<div style="font-size:46px;line-height:1">'+R[2]+'</div><b style="font-size:20px">宇樂 '+R[1]+'</b><div class="sub">累計飛行 '+L+' 公里</div>'
+  +(N?'<div style="height:8px;border-radius:6px;background:rgba(127,127,127,.25);margin:8px 0 4px;overflow:hidden"><div style="height:100%;width:'+Math.round((L-R[0])/(N[0]-R[0])*100)+'%;background:#22c55e"></div></div><div class="sub">再 '+(N[0]-L)+' 公里升級「'+N[1]+'」</div>':'<div class="sub" style="color:var(--ok);font-weight:700">已經是最高等級！</div>');
+ const st=S.tickets.map((t,i)=>'<div style="display:inline-block;border:2px solid #dc2626;color:#dc2626;border-radius:10px;padding:4px 10px;margin:4px;transform:rotate('+(i%2?4:-4)+'deg);font-weight:700;font-size:13px;line-height:1.4">🇯🇵 成田 入境<br>第 '+(i+1)+' 趟・'+esc((t.d||"").slice(5))+'</div>').join("");
+ $("passcard").innerHTML='<b>🛂 宇樂的護照</b><div class="sub">每飛到成田一次，就蓋一個入境章</div><div style="margin-top:6px">'+(st||'<div class="sub">還沒有入境章，快飛到成田吧！</div>')+'</div>'+(S.km<TOT?'<div class="sub" style="margin-top:6px">第 '+(S.tickets.length+1)+' 趟：再 '+(TOT-S.km)+' 公里就能蓋章</div>':'');
+ const u=Math.min(DISC.length,Math.floor(L/100));
+ $("disccard").innerHTML='<b>🎴 日本探索卡（'+u+' / '+DISC.length+'）</b><div class="sub">每飛 100 公里解鎖一張，點卡片看小知識</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px">'
+  +DISC.map((d,i)=>i<u?'<button data-dc="'+i+'" style="font-size:26px;padding:6px 0;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:rgba(250,204,21,.15)">'+d[0]+'</button>':'<div style="font-size:22px;padding:8px 0;border-radius:10px;border:1px dashed rgba(127,127,127,.4);opacity:.45;text-align:center">❓</div>').join("")+'</div>';
+ document.querySelectorAll("[data-dc]").forEach(b=>b.onclick=()=>{const d=DISC[+b.dataset.dc];pop(d[0],d[1],d[2]);speak(d[1]+"。"+d[2])});
+}
 
 cfg();render();setTimeout(resize,120);
 </script>
