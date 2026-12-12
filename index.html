@@ -282,6 +282,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      <div class="card" id="wxcard" style="text-align:center;display:none"></div>
      <div class="card" id="boxcard" style="text-align:center"></div>
      <div class="card" id="famcard" style="text-align:center"></div>
+     <div class="card" id="petcard" style="text-align:center"></div>
      <div class="dr-card" id="drcard">
       <div class="xmas-head"><b>🐉 夜煞馴龍學院</b><span class="xmas-badge" id="drbadge" style="background:#0f766e">0 / 6 級</span></div>
       <div class="sub" id="drtxt"></div>
@@ -481,7 +482,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      <div id="wrep"></div>
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v6</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v7</div>
     </div>
     <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
@@ -2553,7 +2554,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v6",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v7",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -2613,7 +2614,7 @@ function render(){
 
  /* 聖誕禮物進度：1.4米紅色電動聯結卡車（6節車廂，每120公里解鎖1節） */
  $("xmascard").style.display=today()>"2026-12-25"?"none":"";
- dragonUpdate(undoneSet);journeyUpdate();boxUpdate(undoneSet);
+ dragonUpdate(undoneSet);journeyUpdate();boxUpdate(undoneSet);petUpdate(undoneSet);
  const decLogs=S.log.filter(l=>l.type==="km"&&(l.d||"")>="2026-12-01"&&!l.undoOf&&!undoneSet.has(l.ts)&&!isAdj(l));
  const decKm=xmasKm(decLogs);
  const stepKm=120;
@@ -3403,6 +3404,25 @@ $("drcount").onclick=async()=>{
  }
  await dragonReward("數魚練習（答錯 "+miss+" 次，範圍 1-"+mx+"）");
 };
+
+/* ---------- v7：小夥伴孵蛋（每累積 3 個「有好行為的日子」孵出 1 位原創小夥伴） ---------- */
+const PETS=[["糰糰","☁️","愛睡覺的雲朵小狗，最喜歡窩在飛機旁邊睡午覺。"],["亮亮","⭐","身上會發光的星星小貓，晚上幫大家照路。"],["波波","🌊","愛玩水的海浪小鯨，尾巴一甩就變出彩虹。"],["團團","🍡","軟綿綿的糰子小熊，抱起來暖暖的。"],["咕嚕","🍃","會唱歌的葉子小鳥，最愛在風裡唱歌。"],["月月","🌙","守夜的月亮小兔，會陪小朋友睡覺。"],["彩彩","🌈","住在彩虹上的小狐狸，跑過的地方會留下顏色。"],["圓圓","🫧","泡泡做的小水母，輕輕飄在空中。"]];
+function petUpdate(undoneSet){
+ const live=S.log.filter(l=>!l.undoOf&&!undoneSet.has(l.ts));
+ const days=new Set(live.filter(l=>l.type==="km"&&l.k>0&&!isAdj(l)&&!GOODX.test(l.t||"")&&(l.d||"")>=DR_START).map(l=>l.d));
+ const n=days.size,f=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ let st=0,cur=new Date();if(!days.has(f(cur)))cur=new Date(Date.now()-864e5);
+ while(days.has(f(cur))){st++;cur=new Date(cur.getTime()-864e5)}
+ const got=Math.min(PETS.length,Math.floor(n/3)),left=3-(n%3);
+ $("petcard").innerHTML='<b>🥚 小夥伴孵蛋（已孵出 '+got+' / '+PETS.length+'）</b>'
+  +'<div class="sub" style="margin:4px 0">'+(got>=PETS.length?'🎉 所有小夥伴都孵出來了！':'每累積 3 個「有好行為的日子」，就會孵出一位新夥伴。再 '+left+' 天！')+'</div>'
+  +'<div class="sub">目前累積 '+n+' 天'+(st>=2?'・🔥 連續 '+st+' 天':'')+'</div>'
+  +'<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px">'+PETS.map((p,i)=>i<got?'<button data-pet="'+i+'" style="font-size:24px;padding:4px 0;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:rgba(250,204,21,.15)">'+p[1]+'</button>':'<div style="font-size:22px;padding:6px 0;opacity:.45">🥚</div>').join("")+'</div>';
+ $("petcard").querySelectorAll("[data-pet]").forEach(b=>b.onclick=()=>{const p=PETS[+b.dataset.pet];pop(p[1],p[0],p[2]);speak(p[0]+"。"+p[2],true)});
+ let seen=null;try{seen=localStorage.getItem("yule_pets")}catch(e){}
+ if(seen!==null&&got>+seen){const p=PETS[got-1];setTimeout(()=>{pop(p[1],"新夥伴孵出來了！",p[0]+"："+p[2]);speak("哇！蛋孵出來了！是"+p[0]+"。"+p[2],true)},800)}
+ try{localStorage.setItem("yule_pets",String(got))}catch(e){}
+}
 
 cfg();render();setTimeout(resize,120);
 </script>
