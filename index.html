@@ -80,6 +80,12 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 .chk.on{background:rgba(34,197,94,.2);border-color:#22c55e}
 @keyframes carfly{0%{transform:translate(-110px,0) rotate(0)}50%{transform:translate(0,-50px) rotate(180deg)}100%{transform:translate(110px,0) rotate(360deg)}}
 @keyframes carwob{from{transform:rotate(calc(var(--a,10deg)*-1))}to{transform:rotate(var(--a,10deg))}}
+body.role-t .adminonly{display:none!important}
+@keyframes rainmove{from{background-position:0 0}to{background-position:-30px 120px}}
+@keyframes snowmove{from{background-position:0 0}to{background-position:20px 80px}}
+#wxov{position:fixed;inset:0;pointer-events:none;z-index:5;display:none}
+#wxov.rain{display:block;opacity:.35;background-image:repeating-linear-gradient(100deg,rgba(190,210,240,.9) 0 1px,transparent 1px 16px);background-size:60px 120px;animation:rainmove .35s linear infinite}
+#wxov.snow{display:block;opacity:.6;background-image:radial-gradient(circle,#fff 1.5px,transparent 2.5px);background-size:44px 44px;animation:snowmove 5s linear infinite}
 .dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .dr-grid button{font-size:13px;padding:10px 2px}
 #gmov{display:none;position:fixed;inset:0;z-index:90;background:rgba(5,10,20,.97);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
@@ -289,6 +295,9 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      <div class="card" id="boxcard" style="text-align:center"></div>
      <div class="card" id="famcard" style="text-align:center"></div>
      <div class="card" id="petcard" style="text-align:center"></div>
+     <div class="card" id="goalcard" style="text-align:center"></div>
+     <div class="card" id="treecard"></div>
+     <div class="card" id="selfcard" style="text-align:center"></div>
      <div class="dr-card" id="drcard">
       <div class="xmas-head"><b>🐉 夜煞馴龍學院</b><span class="xmas-badge" id="drbadge" style="background:#0f766e">0 / 6 級</span></div>
       <div class="sub" id="drtxt"></div>
@@ -297,6 +306,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
       <button class="btn g" id="drfeed" style="margin-top:4px;font-size:14px;padding:10px">🐟 餵沒牙吃魚</button>
       <div class="dr-grid"><button class="btn g" id="drbreath">🫁 深呼吸</button><button class="btn g" id="drlang">🗣️ 龍的語言</button><button class="btn g" id="drcmd">🧭 飛行指令</button><button class="btn g" id="drcount">🔢 數魚</button></div>
      </div>
+     <div class="card" id="abccard" style="text-align:center"><b>🔤 夜煞字母學院（A～Z，對照宇樂的圖書）</b><div class="sub" id="abctxt" style="margin:4px 0"></div><button class="btn g" id="abcgo">🔤 開始字母學院 +5 公里</button></div>
      <div class="tesla-card" id="carcard">
       <div class="xmas-head"><b>🚗 宇樂號飛天跑車學院</b><span class="xmas-badge" id="carbadge" style="background:#475569">電量 50%</span></div>
       <div style="height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin:6px 0"><div id="carbar" style="height:100%;width:50%;background:#22c55e"></div></div>
@@ -304,7 +314,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
       <div class="sub" style="font-weight:700;margin-top:8px">🔑 出發前檢查（全部打勾才能點火）</div>
       <div id="chklist"></div>
       <div id="cargo"></div>
-      <button class="btn g" id="chkedit" style="margin-top:6px;font-size:13px;padding:8px">✏️ 修改檢查項目（只存在這支手機）</button>
+      <button class="btn g adminonly" id="chkedit" style="margin-top:6px;font-size:13px;padding:8px">✏️ 修改檢查項目（五位使用者同步）</button>
       <div class="dr-grid" id="cargrid"><button class="btn g" id="carlight">🚦 停看翻</button><button class="btn g" id="carcalm">🫁 冷靜緩降</button><button class="btn g" id="cartake">🤝 輪流駕駛</button><button class="btn g" id="carsafe">🚸 交通安全</button></div>
       <div class="sub" style="margin-top:8px">🏁 新聞裡的飛天特技，是專業人員在專門場地用遙控表演的，馬路上不可以亂跳亂衝喔！</div>
      </div>
@@ -490,7 +500,8 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
    </div>
    <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div>
     <div class="card" id="passcard"></div>
-    <div class="card" id="disccard"></div></div>
+    <div class="card" id="disccard"></div>
+    <div class="card" id="tripcard"></div></div>
    <div class="pn" id="p4">
     <div class="card"><b>🏅 最近 7 天飛行印章</b><div class="sub">每天有往前飛就蓋一顆機長章</div><div class="stamps" id="stamps"></div></div>
     <div class="card">
@@ -498,31 +509,36 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
      <div class="sub">提供職能治療師、心理師與老師參考趨勢</div>
      <div id="wrep"></div>
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
-      <button class="btn g" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v11</div>
+      <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
+      <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v16</div>
     </div>
-    <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
+    <div class="card" id="trendcard"></div>
+     <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
    <div class="pn" id="p5">
 <div class="card"><b>🔔 手機通知</b><div class="sub" id="ntxt">開啟後,其他人加或扣宇樂的哩程時,這支手機會即時跳出通知</div><button class="btn g" id="nbtn">🔔 開啟通知</button></div>
+    <div class="card" id="syscard"><b>🧰 系統狀態</b><div class="sub" id="sysver"></div><button class="btn g" id="lowbtn" style="margin-top:6px">🔋 省電模式</button><button class="btn g adminonly" id="restbtn" style="margin-top:6px">♻️ 從備份檔還原（需輸入「還原」確認）</button><input type="file" id="restf" accept=".json,application/json" style="display:none">
+      <div class="sub" style="margin-top:8px">🔑 提醒：請五位使用者都換掉舊的預設密碼（本頁下方「變更我的密碼」）。</div>
+      <div class="sub" style="margin-top:8px;font-weight:700">最近的錯誤紀錄</div><div class="sub" id="syserr"></div></div>
     <div id="remban5"></div>
     <div id="undobar5"></div>
     <h2>➕ 好行為加哩程</h2><div class="grid" id="gd"></div>
     <h2>➖ 要提醒扣哩程</h2><div class="sub" id="fl">飛過的地標不會退回去。</div><div class="grid" id="bd"></div>
     <h2>✏️ 自訂</h2><div class="row"><input id="cn" type="number" value="10" inputmode="numeric"><input id="cm" placeholder="原因(選填)"></div>
     <div class="row" style="margin-top:6px"><button class="gb" id="ca"><b>＋</b>加</button><button class="gb r" id="cs"><b>－</b>扣</button></div>
-    <h2>🔧 直接校準總哩程</h2><div class="sub">直接設定目前飛行進度（不影響今日表現、週報與聖誕卡車節數）</div>
+    <div class="adminonly"><h2>🔧 直接校準總哩程</h2><div class="sub">直接設定目前飛行進度（不影響今日表現、週報與聖誕卡車節數）</div>
     <div class="row"><input id="setk" type="number" placeholder="例如 1565" inputmode="numeric"><button class="gb" id="setkb">套用校準</button></div>
     <div class="sub" style="margin-top:8px">♻️ 快速還原歷史哩程（最新 3 筆不同進度）</div><div id="kmbak" style="margin:4px 0 8px"></div>
     <h2>📥 匯入行為清單</h2><div class="sub">每行一項:<br>＋ 🧦 襪子帶回家 20<br>－ 💥 碰撞同學 30<br>(＋/－ 可省略,負數視為扣;也可貼 Excel 或 CSV)</div>
     <textarea id="imp" rows="5" placeholder="貼上清單"></textarea><input type="file" id="impf" accept=".txt,.csv,text/plain,text/csv">
     <select id="impm"><option value="add">加入現有清單</option><option value="rep">取代現有清單</option></select>
     <div class="row"><button class="btn" id="impb">匯入</button><button class="btn g" id="expb">匯出現有</button></div><div class="msg" id="impr" style="font-size:14px"></div>
-    <h2>🔑 變更我的密碼</h2><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數"><button class="gb" id="npb">變更</button></div><div class="msg" id="npm" style="font-size:14px"></div>
-    <h2>♻️ 還原歷史設定</h2><div class="sub">每次修改設定都會自動備份在雲端紀錄裡，點一下就能找回先前的加扣分與到站獎勵</div><div id="setbak" style="margin:6px 0"></div>
+    </div><h2>🔑 變更我的密碼</h2><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數"><button class="gb" id="npb">變更</button></div><div class="msg" id="npm" style="font-size:14px"></div>
+    <div class="adminonly"><h2>♻️ 還原歷史設定</h2><div class="sub">每次修改設定都會自動備份在雲端紀錄裡，點一下就能找回先前的加扣分與到站獎勵</div><div id="setbak" style="margin:6px 0"></div>
     <h2>⚙️ 設定</h2><div class="sub">加分/扣分:每行 圖示 名稱 公里數</div><textarea id="eg" rows="5"></textarea><textarea id="eb" rows="4"></textarea>
     <div class="sub">到站獎勵(依序 6 行)</div><textarea id="er" rows="6"></textarea>
-    <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></div>
+    <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></div></div>
   </div>
   <div id="tabs">
    <button class="on" data-p="1">
@@ -556,6 +572,7 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 <div class="ov" id="pop"><div><div class="e" id="pe"></div><h2 id="pt"></h2><p id="pp"></p><button class="btn" id="pb">太棒了!</button></div></div>
 <div class="ov" id="recapov"><div><div class="e">🌙</div><h2 style="margin:4px 0">睡前 3 分鐘航行回顧</h2><div class="sub">和宇樂機長一起回顧今天的飛行冒險</div><div id="recapbody"></div><button class="btn" id="recapok">⭐ 蓋上今日機長晚安章</button><button class="btn g" id="recapcl">關閉</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<div id="wxov"></div>
 <div id="gmov"><div id="gmt" style="font-size:20px;font-weight:700;line-height:1.5"></div><div id="gmb"></div><button class="btn g" id="gmx" style="max-width:200px">先不要</button></div>
 <div id="brov"><div id="brt" style="font-size:20px;font-weight:700;line-height:1.5"></div><div class="brf" id="brf"></div><div class="bre" id="bre"><div class="brp" id="brp"></div></div><div id="brc" style="font-size:26px;font-weight:700;min-height:36px"></div><button class="btn g" id="brx" style="max-width:200px">先不要</button></div>
 <script type="module">
@@ -679,7 +696,7 @@ $("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pi
  const em=UID[pick]+"@yule.app",pw="yule-"+pin;$("lge").textContent="登入中…";
  try{await signInWithEmailAndPassword(auth,em,pw)}
  catch(e){const c=e.code||"";$("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤":"登入失敗:"+(c||e.message)}};
-function who(){if(user>=0)setTimeout(()=>enablePush(false),0);$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
+function who(){document.body.classList.toggle("role-t",user>=2);if(user>=0)setTimeout(()=>enablePush(false),0);$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
 $("who").onclick=()=>{if(auth)signOut(auth)};
 /* 推播通知 */
 let myToken="";
@@ -716,6 +733,8 @@ function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連�
   if(!s.exists()){if(!s.metadata.fromCache)await setDoc(doc(db,"settings","main"),{good:DEF.good,bad:DEF.bad,rw:DEF.rw});return}
   const d=s.data();S.good=d.good||S.good;S.bad=d.bad||S.bad;S.rw=d.rw||S.rw;
   if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")cfg();render()},er));
+ unsubs.push(onSnapshot(doc(db,"settings","trip"),s=>{S.trip=s.exists()?s.data():null;render()},er));
+ unsubs.push(onSnapshot(doc(db,"settings","checklist"),s=>{const d=s.exists()?s.data():null;S.chk=(d&&Array.isArray(d.items)&&d.items.length)?d.items:null;render()},er));
  unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.log=s.docs.map(x=>x.data());render()},er))}
 function stop(){unsubs.forEach(f=>f());unsubs=[];firstSnap=true}
 if(cfgOK){$("login").style.display="flex";
@@ -1623,7 +1642,7 @@ const deerLead=makeReindeer(true);deerLead.position.set(0,.16,3.15);santaConvoy.
 santaConvoy.scale.setScalar(.82);
 scene.add(santaConvoy);
 /* ---------- 馴龍高手：夜煞(沒牙)載著小嗝嗝繞著飛機飛行（精緻版，隨馴龍等級解鎖裝備） ---------- */
-const dragonDuo=new T.Group();const dragonPupils=[],dragonEars=[];let dragonLv=0;
+const dragonDuo=new T.Group();const dragonPupils=[],dragonEars=[];let dragonLv=0;let lowPower=false;try{lowPower=localStorage.getItem("yule_low")==="1"}catch(e){}
 const BK=0x151922,GR=0x2a303c,LT=0xcfd6e0,bkM=()=>PM(BK,55),eyeM=c=>new T.MeshBasicMaterial({color:c});
 const flatShape=(pts,mat)=>{const sh=new T.Shape();sh.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>sh.lineTo(p[0],p[1]));sh.closePath();const geo=new T.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);return new T.Mesh(geo,mat)};
 const dkFlat=c=>new T.MeshPhongMaterial({color:c,shininess:40,side:T.DoubleSide});
@@ -2357,7 +2376,7 @@ function frame(now){requestAnimationFrame(frame);try{const dt=Math.min(Math.max(
 
 
  /* 夜煞與小嗝嗝繞飛 */
-stepSky();stepCar(clock);
+stepSky();stepCar(clock);powerStep();
 {const ang=-clock*.018+2.2,R=9.2,h=2.6+Math.sin(clock*.05+1)*1.1;
  const px=V.position.x+Math.cos(ang)*R,pz=V.position.z+Math.sin(ang)*R;
  const px2=V.position.x+Math.cos(ang-.05)*R,pz2=V.position.z+Math.sin(ang-.05)*R;
@@ -2593,7 +2612,7 @@ function renderWeeklyReport(){
  let plus=0,minus=0;
  const gMap={},bMap={};
  valid.forEach(l=>{
-  if(l.k>0){plus+=l.k;if(!/^(🐉|🚗)/.test(l.t||"")){const key=(l.t||"").replace(/^🩹補救：/,"");gMap[key]=(gMap[key]||0)+1}}
+  if(l.k>0){plus+=l.k;if(!/^(🐉|🚗|🎯)/.test(l.t||"")){const key=(l.t||"").replace(/^🩹補救：/,"");gMap[key]=(gMap[key]||0)+1}}
   else if(l.k<0){minus+=Math.abs(l.k);const key=l.t||"扣哩程";bMap[key]=(bMap[key]||0)+1}
  });
  const net=plus-minus;
@@ -2609,10 +2628,11 @@ function renderWeeklyReport(){
  html+=topG.length?topG.map(([n,c])=>'<div class="rank-row"><div class="rank-head"><span>'+esc(n)+'</span><b>'+c+' 次</b></div><div class="rank-bar"><i style="width:'+(c/maxG*100)+'%;background:var(--ok)"></i></div></div>').join(""):'<div class="sub">近 7 天尚無加分紀錄</div>';
  html+='<div class="sub" style="font-weight:700;margin-top:10px">⚠️ 最常需要提醒</div>';
  html+=topB.length?topB.map(([n,c])=>'<div class="rank-row"><div class="rank-head"><span>'+esc(n)+'</span><b>'+c+' 次</b></div><div class="rank-bar"><i style="width:'+(c/maxB*100)+'%;background:var(--bad)"></i></div></div>').join(""):'<div class="sub">近 7 天表現超棒，沒有扣分紀錄！</div>';
- const pr=valid.filter(l=>/^(🐉|🚗)/.test(l.t||"")),feel={};let nb=0,nl=0,ml=0,nc=0,mc=0,tpS=0,tpT=0,nn=0,mn=0,ns=0,isum=0,msum=0,nk2=0,feel2={},nt=0,ct=0,nq2=0,mq=0;
+ const pr=valid.filter(l=>/^(🐉|🚗)/.test(l.t||"")),feel={};let nb=0,nl=0,ml=0,nc=0,mc=0,tpS=0,tpT=0,nn=0,mn=0,ns=0,isum=0,msum=0,nk2=0,feel2={},nt=0,ct=0,nq2=0,mq=0,nab=0,mab=0;
  pr.forEach(l=>{const t=l.t||"";let m;
   if((m=t.match(/深呼吸（(.+?)）/))){nb++;feel[m[1]]=(feel[m[1]]||0)+1}
   else if(/龍的語言/.test(t)){nl++;if((m=t.match(/答錯 (\d+) 次/)))ml+=+m[1]}
+  else if(/字母學院/.test(t)){nab++;if((m=t.match(/答錯 (\d+) 次/)))mab+=+m[1]}
   else if(/輪流駕駛/.test(t)){nt++;if((m=t.match(/加油 (\d+) 次/)))ct+=+m[1]}
   else if(/交通安全/.test(t)){nq2++;if((m=t.match(/答錯 (\d+) 次/)))mq+=+m[1]}
   else if(/停看翻/.test(t)){ns++;if((m=t.match(/衝動 (\d+) 次/)))isum+=+m[1];if((m=t.match(/漏掉 (\d+) 次/)))msum+=+m[1]}
@@ -2621,11 +2641,12 @@ function renderWeeklyReport(){
   else if(/飛行指令/.test(t)){nc++;if((m=t.match(/答錯 (\d+) 次/)))mc+=+m[1];if((m=t.match(/忍住 (\d+)\/(\d+)/))){tpS+=+m[1];tpT+=+m[2]}}});
  const nf=S.log.filter(l=>l.type==="feed"&&(l.ts||0)>=cutoff&&!l.undoOf&&!undoneSet.has(l.ts)).length;
  html+='<div class="sub" style="font-weight:700;margin-top:10px">🐉 馴龍學院練習（近 7 天）</div>';
- if(!nb&&!nl&&!nc&&!nn&&!nf&&!ns&&!nk2&&!nt&&!nq2)html+='<div class="sub">本週還沒有練習紀錄</div>';
+ if(!nb&&!nl&&!nc&&!nn&&!nf&&!ns&&!nk2&&!nt&&!nq2&&!nab)html+='<div class="sub">本週還沒有練習紀錄</div>';
  else{
   html+='<div class="sub">🫁 深呼吸 '+nb+' 次'+(nb?'（'+Object.entries(feel).map(([k,v])=>esc(k)+' '+v).join('、')+'）':'')+'</div>';
   html+='<div class="sub">🗣️ 龍的語言 '+nl+' 次'+(nl?'，平均每次答錯 '+(ml/nl).toFixed(1)+' 題':'')+'</div>';
   html+='<div class="sub">🧭 飛行指令 '+nc+' 次'+(nc?'，平均答錯 '+(mc/nc).toFixed(1)+' 題'+(tpT?'，「沒牙說」題一次就忍住 '+tpS+'/'+tpT:''):'')+'</div>';
+  html+='<div class="sub">🔤 字母學院 '+nab+' 次'+(nab?'，平均答錯 '+(mab/nab).toFixed(1)+' 題':'')+'</div>';
   html+='<div class="sub">🤝 輪流駕駛 '+nt+' 次'+(nt?'，共幫大人加油 '+ct+' 次':'')+'</div>';
   html+='<div class="sub">🚸 交通安全 '+nq2+' 次'+(nq2?'，平均答錯 '+(mq/nq2).toFixed(1)+' 題':'')+'</div>';
   html+='<div class="sub">🚦 停看翻 '+ns+' 次'+(ns?'，平均衝動按鈕 '+(isum/ns).toFixed(1)+' 次、漏掉 '+(msum/ns).toFixed(1)+' 次':'')+'</div>';
@@ -2636,7 +2657,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v11",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v16",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -2675,7 +2696,7 @@ function render(){
  $("remban").innerHTML=remHtml;$("remban5").innerHTML=remHtml;
  document.querySelectorAll("[data-rem]").forEach(b=>b.onclick=()=>repairLog(lastBadToday));
 
- const undoHtml=lastKm?('<div class="undo-bar"><span>上一筆：'+esc(lastKm.t)+' ('+(lastKm.k>0?"+":"")+lastKm.k+')</span><button class="undo-btn" data-undo="1">↩️ 撤銷這筆</button></div>'):"";
+ const undoHtml=(lastKm&&!(user>=2&&lastKm.u!==uName()))?('<div class="undo-bar"><span>上一筆：'+esc(lastKm.t)+' ('+(lastKm.k>0?"+":"")+lastKm.k+')</span><button class="undo-btn" data-undo="1">↩️ 撤銷這筆</button></div>'):"";
  $("undobar").innerHTML=undoHtml;$("undobar5").innerHTML=undoHtml;
  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>{
   if(b.dataset.c){undoLog(lastKm)}
@@ -2696,7 +2717,7 @@ function render(){
 
  /* 聖誕禮物進度：1.4米紅色電動聯結卡車（6節車廂，每120公里解鎖1節） */
  $("xmascard").style.display=today()>"2026-12-25"?"none":"";
- dragonUpdate(undoneSet);journeyUpdate();boxUpdate(undoneSet);petUpdate(undoneSet);carUpdate(undoneSet);
+ dragonUpdate(undoneSet);journeyUpdate();boxUpdate(undoneSet);petUpdate(undoneSet);carUpdate(undoneSet);sysUpdate();coachUpdate(undoneSet);abcUpdate(undoneSet);tripUpdate();applyWx();
  const decLogs=S.log.filter(l=>l.type==="km"&&(l.d||"")>="2026-12-01"&&!l.undoOf&&!undoneSet.has(l.ts)&&!isAdj(l));
  const decKm=xmasKm(decLogs);
  const stepKm=120;
@@ -2776,7 +2797,7 @@ function render(){
  $("stamps").innerHTML=stH;
  renderWeeklyReport();
  const old3=new Date(Date.now()-2*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
- const days=[];S.log.slice(0,300).forEach(l=>{let g=days[days.length-1];if(!g||g.d!==l.d){g={d:l.d,rows:[]};days.push(g)}g.rows.push(l)});
+ const days=[];S.log.filter(l=>l.type!=="error").slice(0,300).forEach(l=>{let g=days[days.length-1];if(!g||g.d!==l.d){g={d:l.d,rows:[]};days.push(g)}g.rows.push(l)});
  let h="";
  days.forEach(g=>{const v=sums[g.d]||0,head=esc((g.d||"").slice(5))+" 當日合計 "+(v>=0?"+":"")+v;
   if((g.d||"")>=old3)h+='<div class="sub" style="margin-top:8px;font-weight:700">'+head+'</div>'+g.rows.map(logRow).join("");
@@ -3422,7 +3443,7 @@ function journeyUpdate(){
 /* ---------- v4：每日驚喜箱、全家任務、真實天氣、自動調難度 ---------- */
 const lastPractice=(tag,n)=>{const u=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));return S.log.filter(l=>l.type==="km"&&(l.t||"").includes(tag)&&!l.undoOf&&!u.has(l.ts)).slice(0,n)};
 const BOX=[["🍡","三色糰子"],["🐡","河豚燈籠"],["🍙","飯糰"],["🧸","小熊玩偶"],["🚂","蒸汽小火車"],["🐙","章魚"],["🐳","小鯨魚"],["🎈","氣球"],["🍓","草莓"],["🌈","彩虹"],["⭐","星星貼紙"],["🍪","餅乾"],["🪁","風箏"],["🐞","七星瓢蟲"],["🦋","蝴蝶"],["🍉","西瓜"],["🎺","小喇叭"],["🧩","拼圖"],["🏀","籃球"],["🚒","消防車"],["🚁","直升機"],["🛸","飛碟"],["🦖","小恐龍"],["🐢","小烏龜"],["🍩","甜甜圈"],["🎁","禮物"],["🔭","望遠鏡"],["🪐","土星"],["🌋","火山"],["🐧","企鵝"]];
-const GOODX=/^(🐉|🚀|🏠|🚗)/;
+const GOODX=/^(🐉|🚀|🏠|🚗|🎯)/;
 function boxUpdate(undoneSet){
  const td=today(),live=S.log.filter(l=>!l.undoOf&&!undoneSet.has(l.ts));
  const bl=live.filter(l=>l.type==="box"),got=new Set(bl.map(l=>(l.t||"").replace(/^🎁驚喜箱：/,"")));
@@ -3453,13 +3474,21 @@ function boxUpdate(undoneSet){
 }
 /* 真實天氣（Open-Meteo，免金鑰） */
 const WMO=c=>c===0?["☀️","晴天"]:c<=3?["⛅","多雲"]:c<=48?["🌫️","有霧"]:c<=57?["🌦️","毛毛雨"]:c<=67?["🌧️","下雨"]:c<=77?["❄️","下雪"]:c<=82?["🌧️","陣雨"]:c<=86?["❄️","陣雪"]:["⛈️","雷雨"];
+let wxData=null;
+function applyWx(){
+ const el=$("wxov");if(!el)return;
+ if(!wxData){el.className="";return}
+ const d=S.km<TOT/2?wxData[0]:wxData[1],c=d.code;
+ el.className=((c>=51&&c<=67)||(c>=80&&c<=82)||c>=95)?"rain":((c>=71&&c<=77)||c===85||c===86)?"snow":"";
+}
 async function loadWeather(){
  try{
   const P=[["小港",22.57,120.35],["成田",35.77,140.39]];
   const R=await Promise.all(P.map(p=>fetch("https://api.open-meteo.com/v1/forecast?latitude="+p[1]+"&longitude="+p[2]+"&current_weather=true").then(r=>r.json())));
   const t=R.map((r,i)=>{const w=r.current_weather,m=WMO(w.weathercode);return{n:P[i][0],e:m[0],w:m[1],c:Math.round(w.temperature)}});
+  wxData=t.map((x,i)=>({n:x.n,code:R[i].current_weather.weathercode,w:x.w}));
   $("wxcard").style.display="block";
-  $("wxcard").innerHTML='<b>🌦️ 真實天氣</b><div style="display:flex;justify-content:space-around;margin-top:6px">'+t.map(x=>'<div><div style="font-size:30px">'+x.e+'</div><div>'+x.n+' '+x.c+'°C</div><div class="sub">'+x.w+'</div></div>').join("")+'</div><div class="sub" style="margin-top:6px">'+(t[1].c<=12?"成田比較冷，到那裡要穿外套喔！":"成田的天氣還不錯，期待出發！")+'</div>';
+  $("wxcard").innerHTML='<b>🌦️ 真實天氣</b><div style="display:flex;justify-content:space-around;margin-top:6px">'+t.map(x=>'<div><div style="font-size:30px">'+x.e+'</div><div>'+x.n+' '+x.c+'°C</div><div class="sub">'+x.w+'</div></div>').join("")+'</div><div class="sub" style="margin-top:6px">宇樂現在飛在'+(S.km<TOT/2?"小港":"成田")+'附近，天空會跟著那裡的天氣（下雨、下雪）變化。</div><div class="sub" style="margin-top:4px">'+(t[1].c<=12?"成田比較冷，到那裡要穿外套喔！":"成田的天氣還不錯，期待出發！")+'</div>';
  }catch(e){$("wxcard").style.display="none"}
 }
 loadWeather();setInterval(loadWeather,30*60*1000);
@@ -3489,7 +3518,7 @@ $("drcount").onclick=async()=>{
 
 /* 電量：好行為 +8，被扣分 -15（0~100）；出發前檢查清單 */
 const CHK_DEF=["穿好鞋子","收好玩具","刷牙洗臉","繫好安全帶"];
-const getChk=()=>{try{const v=JSON.parse(localStorage.getItem("yule_chk")||"null");if(Array.isArray(v)&&v.length)return v}catch(e){}return CHK_DEF};
+const getChk=()=>(Array.isArray(S.chk)&&S.chk.length)?S.chk:CHK_DEF;
 function carUpdate(undoneSet){
  const td=today(),live=S.log.filter(l=>!l.undoOf&&!undoneSet.has(l.ts));
  let b=50;
@@ -3519,12 +3548,17 @@ function carUpdate(undoneSet){
   if(r&&r.nk){fx(r.old,r.nk);carStuntNow();pop("🚗","點火出發！","檢查全部完成，宇樂 +5 公里");speak("檢查全部完成，宇樂號點火出發",true)}
  };
 }
-$("chkedit").onclick=()=>{
- const cur=getChk().join("，"),v=prompt("出發前檢查項目（用逗號分隔，例如：穿好鞋子，收好玩具，刷牙洗臉）",cur);
+$("chkedit").onclick=async()=>{
+ if(user<0){pop("🔑","請先登入","登入後才能修改檢查項目");return}
+ const cur=getChk().join("，"),v=prompt("出發前檢查項目（用逗號分隔，例如：穿好鞋子，收好玩具，刷牙洗臉）\n修改後，五位使用者的手機都會同步。",cur);
  if(v===null)return;
  const a=v.split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean).slice(0,8);
- if(a.length){try{localStorage.setItem("yule_chk",JSON.stringify(a))}catch(e){}}
- render();
+ if(!a.length)return;
+ try{
+  await setDoc(doc(db,"settings","checklist"),{items:a,by:uName(),ts:Date.now()});
+  await setDoc(doc(collection(db,"logs")),{ts:Date.now(),d:today(),u:uName(),km:S.km,k:0,type:"settings",t:"更新出發前檢查項目："+a.join("、")});
+  pop("🔑","檢查項目已更新","大家的手機都會同步看到");
+ }catch(e){pop("⚠️","更新失敗",e.code||e.message)}
 };
 
 /* ---------- v9：停看翻（衝動控制）＋冷靜緩降（情緒調節） ---------- */
@@ -3663,6 +3697,197 @@ function petUpdate(undoneSet){
  if(seen!==null&&got>+seen){const p=PETS[got-1];setTimeout(()=>{pop(p[1],"新夥伴孵出來了！",p[0]+"："+p[2]);speak("哇！蛋孵出來了！是"+p[0]+"。"+p[2],true)},800)}
  try{localStorage.setItem("yule_pets",String(got))}catch(e){}
 }
+
+/* ---------- v13：穩定化（錯誤自動回報、省電模式、系統狀態） ---------- */
+let errN=0;
+function reportErr(msg){
+ try{if(errN>=5||!db||user<0)return;errN++;
+  setDoc(doc(collection(db,"logs")),{ts:Date.now(),d:today(),u:uName(),km:S.km,k:0,type:"error",t:"⚠️ "+String(msg).slice(0,160)}).catch(()=>{})}catch(e){}
+}
+window.addEventListener("error",e=>reportErr((e.message||"")+" @"+(e.lineno||"")));
+window.addEventListener("unhandledrejection",e=>reportErr("promise: "+((e.reason&&e.reason.message)||e.reason)));
+function powerStep(){
+ dragonDuo.visible=!lowPower;carGrp.visible=!lowPower;skyClouds.forEach(c=>{c.g.visible=!lowPower});
+ santaConvoy.scale.setScalar(lowPower?.001:.82);
+}
+function sysUpdate(){
+ $("sysver").textContent="宇樂飛行 v16・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
+ $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
+ const er=S.log.filter(l=>l.type==="error").slice(0,5);
+ $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
+}
+$("lowbtn").onclick=()=>{lowPower=!lowPower;try{localStorage.setItem("yule_low",lowPower?"1":"0")}catch(e){}sysUpdate()};
+
+/* ---------- v14：行為輔導（今日小目標、好習慣小樹、睡前自評、14 天趨勢、週報文字） ---------- */
+const TEACHERS=["頌恩老師","nemo老師","園方老師"];
+const placeOf=l=>TEACHERS.includes(l.u)?"school":"home";
+const dstr=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const isBeh=l=>l.type==="km"&&!isAdj(l)&&!GOODX.test(l.t||"");
+const SELF=[["😄","很棒",3],["🙂","還不錯",2],["😐","普通",1],["🙁","不太好",0]];
+function coachUpdate(undoneSet){
+ const td=today(),live=S.log.filter(l=>!l.undoOf&&!undoneSet.has(l.ts)&&l.type!=="error");
+ const beh=live.filter(isBeh),pos=beh.filter(l=>l.k>0&&!/^↩️/.test(l.t||""));
+ const gl=live.find(l=>l.type==="goal"&&l.d===td),gn=gl?(gl.t||"").replace(/^🎯今日小目標：/,""):null;
+ const ach=!!gn&&pos.some(l=>l.d===td&&(l.t||"").includes(gn)),cl=live.some(l=>l.type==="km"&&l.d===td&&/^🎯今日小目標達成/.test(l.t||""));
+ $("goalcard").innerHTML='<b>🎯 宇樂的今日小目標</b>'+(gn?'<div style="font-size:20px;margin:8px 0">今天我要：<b>'+esc(gn)+'</b></div>'+(cl?'<div class="sub" style="color:var(--ok);font-weight:700">✅ 小目標達成，+5 公里已經拿到了！</div>':(ach?'<button class="btn g" id="goalclaim">🎯 達成了！領取 +5 公里</button>':'<div class="sub">做到這件事，就能多拿 5 公里</div>')):'<div class="sub" style="margin:4px 0">今天想挑戰哪一個好行為呢？自己選一個！</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px">'+S.good.map((g,i)=>'<button class="chk" style="width:auto" data-goal="'+i+'">'+esc(g.e+" "+g.n)+'</button>').join("")+'</div>');
+ $("goalcard").querySelectorAll("[data-goal]").forEach(b=>b.onclick=async()=>{
+  if(user<0){pop("🔑","請先登入","登入後才能選小目標");return}
+  const g=S.good[+b.dataset.goal];
+  const r=await txn(q=>({res:1,log:[{t:"🎯今日小目標："+g.n,k:0,type:"goal"}]}));
+  if(r){beep(660,.15);speak("今天的小目標是："+g.n+"，加油！",true)}
+ });
+ if(gn&&!cl&&ach)$("goalclaim").onclick=async()=>{
+  const r=await txn(q=>{if(q.km>=TOT)return{res:{full:true}};const old=q.km,nk=Math.min(TOT,old+5);q.km=nk;return{res:{old,nk},log:[{t:"🎯今日小目標達成："+gn,k:nk-old}]}});
+  if(r&&r.nk){fx(r.old,r.nk);pop("🎯","小目標達成！","宇樂 +5 公里，自己選的目標自己做到了");speak("小目標達成了，你真棒",true)}
+ };
+ const trees=S.good.map(g=>{
+  const days=new Set(pos.filter(l=>(l.t||"").includes(g.n)).map(l=>l.d));
+  let st=0,c=new Date();if(!days.has(dstr(c)))c=new Date(Date.now()-864e5);
+  while(days.has(dstr(c))){st++;c=new Date(c.getTime()-864e5)}
+  let best=0,run=0,prev=null;[...days].sort().forEach(d=>{const dt=new Date(d+"T00:00:00");run=(prev&&Math.round((dt-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=dt});
+  return{g,st,best};
+ });
+ $("treecard").innerHTML='<b>🌳 好習慣小樹</b><div class="sub" style="margin:4px 0">同一個好行為連續做到 21 天就「畢業」🎓，變成養成的好習慣</div>'
+  +trees.map(x=>{const stg=x.best>=21?"🌳":x.st>=14?"🪴":x.st>=7?"🌿":"🌱";return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="font-size:26px">'+stg+'</span><div style="flex:1"><div style="font-size:14px">'+esc(x.g.e+" "+x.g.n)+(x.best>=21?' 🎓 已畢業':'')+'</div><div style="height:6px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:3px"><div style="height:100%;width:'+Math.min(100,Math.round(x.st/21*100))+'%;background:#22c55e"></div></div></div><span class="sub">連續 '+x.st+' 天</span></div>'}).join("");
+ const sf=live.find(l=>l.type==="self"&&l.d===td),net=beh.filter(l=>l.d===td&&!/^↩️/.test(l.t||"")).reduce((a,l)=>a+(l.k||0),0);
+ let cmp="";if(sf){const v=sf.v==null?1:sf.v;cmp=(v>=2&&net<0)?"宇樂覺得今天還不錯，不過今天有被提醒的事，大人可以陪他聊聊。":((v<=1&&net>0)?"宇樂覺得今天不太好，可是今天有做到好行為喔，可以一起找找原因。":"宇樂的感覺和今天的紀錄差不多 👍")}
+ $("selfcard").innerHTML='<b>🌙 睡前小檢查</b>'+(sf?'<div style="font-size:34px;margin:6px 0">'+esc((SELF.find(x=>x[2]===sf.v)||SELF[2])[0])+'</div><div class="sub">'+cmp+'</div>':'<div class="sub" style="margin:4px 0">宇樂，你覺得今天自己表現得怎麼樣？</div><div class="gm-opts" style="margin-top:6px">'+SELF.map(x=>'<button data-self="'+x[2]+'" style="font-size:30px;padding:6px 10px;border-radius:14px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.12);color:inherit;font-family:inherit;min-width:70px">'+x[0]+'<small style="display:block;font-size:12px">'+x[1]+'</small></button>').join("")+'</div>');
+ $("selfcard").querySelectorAll("[data-self]").forEach(b=>b.onclick=async()=>{
+  if(user<0){pop("🔑","請先登入","登入後才能記錄");return}
+  const v=+b.dataset.self,lab=SELF.find(x=>x[2]===v)[1];
+  const r=await txn(q=>({res:1,log:[{t:"🌙睡前自評："+lab,k:0,type:"self",v:v}]}));
+  if(r){speak("謝謝宇樂跟我們分享今天的心情",true)}
+ });
+ const days=[];for(let i=13;i>=0;i--)days.push(dstr(new Date(Date.now()-i*864e5)));
+ const sch={},hom={},neg={};days.forEach(d=>{sch[d]=0;hom[d]=0;neg[d]=0});
+ const negL=[];
+ beh.filter(l=>!/^↩️/.test(l.t||"")&&days.includes(l.d)).forEach(l=>{if(l.k>0)(placeOf(l)==="school"?sch:hom)[l.d]+=l.k;else if(l.k<0){neg[l.d]+=-l.k;negL.push(l)}});
+ const mx=Math.max(30,...days.map(d=>sch[d]+hom[d]),...days.map(d=>neg[d]));
+ const bar=days.map(d=>'<div style="flex:1;display:flex;flex-direction:column;align-items:center;font-size:10px"><div style="height:60px;display:flex;flex-direction:column;justify-content:flex-end;width:100%"><div style="background:#38bdf8;height:'+Math.round(sch[d]/mx*60)+'px"></div><div style="background:#22c55e;height:'+Math.round(hom[d]/mx*60)+'px"></div></div><div style="height:30px;width:100%;border-top:1px solid rgba(127,127,127,.5)"><div style="background:#ef4444;height:'+Math.round(neg[d]/mx*30)+'px"></div></div><div class="sub" style="font-size:10px">'+d.slice(8)+'</div></div>').join("");
+ const cnt={};negL.forEach(l=>{const k=(l.t||"").replace(/^🩹補救：/,"");cnt[k]=(cnt[k]||0)+1});
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ const hr={};negL.forEach(l=>{const h=new Date(l.ts||0).getHours();hr[h]=(hr[h]||0)+1});
+ const th=Object.entries(hr).sort((a,b)=>b[1]-a[1])[0];
+ const sum=o=>days.reduce((a,d)=>a+o[d],0);
+ $("trendcard").innerHTML='<b>📈 近 14 天趨勢</b><div class="sub">🟦 在校加分　🟩 在家加分　🟥 被扣分（往下）</div><div style="display:flex;gap:2px;margin-top:8px">'+bar+'</div>'
+  +'<div class="sub" style="margin-top:8px">在校 +'+sum(sch)+'・在家 +'+sum(hom)+'・扣分 −'+sum(neg)+'</div>'
+  +(top?'<div class="sub">最常被提醒：'+esc(top[0])+'（'+top[1]+' 次）</div>':'')
+  +(th&&th[1]>=2?'<div class="sub">容易出狀況的時段：'+th[0]+' 點到 '+(+th[0]+1)+' 點（'+th[1]+' 次）</div>':'');
+}
+$("wkcopy").onclick=async()=>{
+ const u=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf)),wk=Date.now()-7*864e5;
+ const live=S.log.filter(l=>!l.undoOf&&!u.has(l.ts)&&l.type!=="error"&&(l.ts||0)>=wk);
+ const beh=live.filter(l=>isBeh(l)&&!/^↩️/.test(l.t||"")),cnt=(arr,re)=>arr.filter(l=>re.test(l.t||"")).length;
+ const P=f=>beh.filter(l=>l.k>0&&f(l)).reduce((a,l)=>a+l.k,0),N=f=>beh.filter(l=>l.k<0&&f(l)).reduce((a,l)=>a-l.k,0);
+ const top=arr=>{const c={};arr.forEach(l=>{const k=(l.t||"").replace(/^🩹補救：/,"");c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]+"("+x[1]+"次)").join("、")||"無"};
+ const pr=live.filter(l=>/^(🐉|🚗)/.test(l.t||"")&&l.type==="km");
+ const selfs=live.filter(l=>l.type==="self").map(l=>(l.d||"").slice(5)+" "+(l.t||"").replace("🌙睡前自評：","")).join("、")||"無";
+ const txt=["【宇樂本週行為摘要】"+dstr(new Date(wk)).slice(5)+" ~ "+today().slice(5),
+  "加分 +"+P(()=>true)+"（在校 +"+P(l=>placeOf(l)==="school")+"、在家 +"+P(l=>placeOf(l)==="home")+"）",
+  "扣分 −"+N(()=>true)+"（在校 −"+N(l=>placeOf(l)==="school")+"、在家 −"+N(l=>placeOf(l)==="home")+"）",
+  "常做到的好行為："+top(beh.filter(l=>l.k>0)),"常被提醒的行為："+top(beh.filter(l=>l.k<0)),
+  "馴龍學院／飛天跑車練習：深呼吸 "+cnt(pr,/深呼吸/)+"、龍的語言 "+cnt(pr,/龍的語言/)+"、飛行指令 "+cnt(pr,/飛行指令/)+"、數魚 "+cnt(pr,/數魚/)+"、停看翻 "+cnt(pr,/停看翻/)+"、冷靜緩降 "+cnt(pr,/冷靜緩降/)+"、輪流駕駛 "+cnt(pr,/輪流駕駛/)+"、交通安全 "+cnt(pr,/交通安全/)+" 次",
+  "睡前自評："+selfs].join("\n");
+ try{await navigator.clipboard.writeText(txt);pop("📋","已複製","可以直接貼到 LINE 給治療師或老師")}catch(e){prompt("請全選複製以下文字",txt)}
+};
+
+/* ---------- v15：字母學院（A～Z 單字對照宇樂的圖書）、日本行前準備 ---------- */
+const ABC=[["A","ant","🐜"],["B","bee","🐝"],["C","crocodile","🐊"],["D","dragonfly",""],["E","elephant","🐘"],["F","frog","🐸"],["G","giraffe","🦒"],["H","hen","🐔"],["I","indian",""],["J","jellyfish","🪼"],["K","koala bear","🐨"],["L","ladybug","🐞"],["M","mantes",""],["N","newt",""],["O","owl","🦉"],["P","penguin","🐧"],["Q","queen","👸"],["R","rabbit","🐰"],["S","squirrel","🐿️"],["T","turtle","🐢"],["U","unicorn","🦄"],["V","vole",""],["W","woodpecker",""],["X","xmas","🎄"],["Y","yellow duckling","🐥"],["Z","zebra","🦓"]];
+const TTSW={mantes:"mantis",xmas:"Christmas"};
+const wordTxt=w=>TTSW[w]||w;
+function speakEn(txt,rate){
+ if(!voiceOn||!window.speechSynthesis)return Promise.resolve();
+ return new Promise(res=>{try{
+  if(spN>=3){speechSynthesis.cancel();spN=0}
+  const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=rate||.8;u.pitch=1.1;
+  let done=false;const fin=()=>{if(done)return;done=true;spN=Math.max(0,spN-1);res()};
+  u.onend=fin;u.onerror=fin;setTimeout(fin,Math.max(2500,txt.length*500));
+  spN++;speechSynthesis.speak(u)}catch(e){res()}})
+}
+const sayEn=async(t,min)=>{const p=speakEn(t);await Promise.all([p,sleep(voiceOn?300:(min||1200))])};
+const weakLetters=()=>{const c={};lastPractice("字母學院",5).forEach(x=>{const m=(x.t||"").match(/答錯字母：([A-Z、]+)/);if(m)m[1].split("、").forEach(l=>{if(l)c[l]=(c[l]||0)+1})});return Object.keys(c)};
+function abcUpdate(undoneSet){
+ const n=Math.min(dayCnt("字母學院"),2),w=weakLetters();
+ $("abctxt").textContent=(w.length?"最需要複習的字母："+w.join("、")+"（遊戲會多出這些）":"還沒有需要加強的字母，繼續保持！")+"　今天 "+n+"/2";
+ $("abcgo").textContent="🔤 開始字母學院 +5 公里（"+n+"/2）";
+}
+$("abcgo").onclick=async()=>{
+ if(!dragonGate("字母學院"))return;
+ gmOpen("🔤 夜煞字母學院");const my=gmRun;let miss=0;const wrong=new Set();
+ const weak=weakLetters(),pool=ABC.flatMap(a=>weak.includes(a[0])?[a,a,a]:[a]),pickA=()=>pool[Math.floor(Math.random()*pool.length)];
+ const face=a=>a[2]?'<div style="font-size:70px;line-height:1.1">'+a[2]+'</div>':'<div style="font-size:48px">📖</div><div class="sub">（看書上的圖）</div>';
+ const click=sel=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{if(gmPick){const f=gmPick;gmPick=null;f(b)}});
+ for(const m of shuf(["hear","hear","word","word","order","order"])){
+  if(my!==gmRun)return;
+  if(m==="hear"){
+   const a=pickA(),opts=shuf([a[0]].concat(shuf(ABC.filter(x=>x[0]!==a[0])).slice(0,2).map(x=>x[0])));
+   $("gmb").innerHTML=face(a)+'<div style="font-size:26px;font-weight:700;margin:6px 0">'+a[1]+'</div><div style="font-size:20px;margin-bottom:8px">這個單字是哪一個字母開頭的？</div><div class="gm-opts" id="gmo">'+opts.map(l=>'<button data-o="'+l+'">'+l+'</button>').join("")+'</div><button class="gb" id="again" style="margin-top:10px">🔊 再聽一次</button>';
+   click("[data-o]");$("again").onclick=()=>speakEn(wordTxt(a[1]));
+   await sayEn(wordTxt(a[1]),1200);if(my!==gmRun)return;speak("這個單字，是哪一個字母開頭的呢？");
+   for(;;){const b=await waitPick();if(my!==gmRun||!b)return;
+    if(b.dataset.o===a[0]){beep(784,.2);b.style.background="rgba(34,197,94,.5)";await sayEn(a[0]+" is for "+wordTxt(a[1]),2600);if(my!==gmRun)return;break}
+    miss++;wrong.add(a[0]);b.disabled=true;beep(220,.2,"square");await sayEn(wordTxt(a[1]),1500);if(my!==gmRun)return}
+  }else if(m==="word"){
+   const a=pickA(),ws=shuf([a].concat(shuf(ABC.filter(x=>x[0]!==a[0])).slice(0,2)));
+   $("gmb").innerHTML='<div style="font-size:90px;font-weight:700;line-height:1.1">'+a[0]+'</div><div style="font-size:20px;margin:6px 0 10px">哪一個單字是 '+a[0]+' 開頭的？</div><div class="gm-opts" id="gmo">'+ws.map(x=>'<button data-o="'+x[0]+'">'+(x[2]||"📖")+'<small>'+x[1]+'</small></button>').join("")+'</div>';
+   click("[data-o]");
+   await sayEn(a[0],900);if(my!==gmRun)return;speak("哪一個單字，是這個字母開頭的呢？");
+   for(;;){const b=await waitPick();if(my!==gmRun||!b)return;
+    if(b.dataset.o===a[0]){beep(784,.2);b.style.background="rgba(34,197,94,.5)";await sayEn(a[0]+" is for "+wordTxt(a[1]),2600);if(my!==gmRun)return;break}
+    miss++;wrong.add(a[0]);b.disabled=true;beep(220,.2,"square");await say("再看一看",1200);if(my!==gmRun)return}
+  }else{
+   const st=Math.floor(Math.random()*23),seq=ABC.slice(st,st+4).map(x=>x[0]);
+   $("gmb").innerHTML='<div style="font-size:22px;margin-bottom:10px">按照字母順序，一個一個點！</div><div class="gm-opts" id="gmo">'+shuf(seq).map(l=>'<button data-o="'+l+'">'+l+'</button>').join("")+'</div>';
+   click("[data-o]");speak("按照字母順序，一個一個點");
+   for(let i=0;i<4;i++){
+    for(;;){const b=await waitPick();if(my!==gmRun||!b)return;
+     if(b.dataset.o===seq[i]){beep(660+i*100,.15);b.style.background="rgba(34,197,94,.5)";b.disabled=true;click("[data-o]:not(:disabled)");speakEn(seq[i],.8);break}
+     miss++;wrong.add(seq[i]);beep(220,.2,"square")}
+   }
+   await sayEn(seq.join(", "),1800);if(my!==gmRun)return;
+  }
+ }
+ await dragonReward("字母學院練習（答錯 "+miss+" 次"+(wrong.size?"；答錯字母："+[...wrong].join("、"):"")+"）");
+};
+/* 🧳 日本行前準備（爸媽用；所有人同步） */
+const TRIP_DEF=["辦好宇樂的護照","學會 5 句日語（你好、謝謝、請、對不起、好吃）","一起整理宇樂的小行李箱","查看成田機場那天的天氣","一起選一個想去的地方"];
+function tripUpdate(){
+ const items=(S.trip&&Array.isArray(S.trip.items)&&S.trip.items.length)?S.trip.items:TRIP_DEF,done=(S.trip&&S.trip.done)||{};
+ const n=items.filter(x=>done[x]).length;
+ $("tripcard").innerHTML='<b>🧳 日本行前準備（'+n+' / '+items.length+'）</b><div class="sub">爸媽和宇樂一起完成，打勾後大家的手機都會同步</div>'
+  +items.map(x=>'<button class="chk'+(done[x]?" on":"")+'" data-trip="'+esc(x)+'">'+(done[x]?"✅ ":"⬜ ")+esc(x)+'</button>').join("")
+  +'<button class="btn g adminonly" id="tripedit" style="margin-top:8px;font-size:13px;padding:8px">✏️ 修改準備項目（五位使用者同步）</button>';
+ $("tripcard").querySelectorAll("[data-trip]").forEach(b=>b.onclick=async()=>{
+  if(user<0){pop("🔑","請先登入","登入後才能打勾");return}
+  if(user>=2){pop("🧳","這是爸爸媽媽的任務","行前準備由爸爸媽媽和宇樂一起完成喔");return}
+  const k=b.dataset.trip,nd=Object.assign({},done);nd[k]=!nd[k];
+  try{await setDoc(doc(db,"settings","trip"),{items,done:nd,by:uName(),ts:Date.now()});
+   if(items.every(x=>nd[x])){pop("🧳","全部準備好了！","可以出發去日本囉！");speak("全部準備好了，可以出發去日本囉",true)}}catch(e){pop("⚠️","更新失敗",e.code||e.message)}
+ });
+ $("tripedit").onclick=async()=>{
+  const v=prompt("行前準備項目（用逗號分隔）",items.join("，"));if(v===null)return;
+  const a=v.split(/[,，\n]/).map(x=>x.trim()).filter(Boolean).slice(0,10);if(!a.length)return;
+  try{await setDoc(doc(db,"settings","trip"),{items:a,done:Object.fromEntries(a.filter(x=>done[x]).map(x=>[x,true])),by:uName(),ts:Date.now()});pop("🧳","已更新","大家的手機都會同步")}catch(e){pop("⚠️","更新失敗",e.code||e.message)}
+ };
+}
+
+/* ---------- v16：從備份檔還原（只還原公里、機票、加扣分條件與檢查項目；紀錄不會被改動） ---------- */
+$("restbtn").onclick=()=>{if(user<0){pop("🔑","請先登入","登入後才能還原");return}$("restf").click()};
+$("restf").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());
+  if(d.app!=="宇樂飛行"||!d.state)throw new Error("這不是宇樂飛行的備份檔");
+  const st=d.state,km=Math.max(0,Math.min(TOT,+st.km||0));
+  const msg="備份時間："+(d.exportedAt||"").slice(0,16).replace("T"," ")+"\n備份的公里："+km+"（目前 "+S.km+"）\n備份的機票："+(st.tickets||[]).length+" 張（目前 "+S.tickets.length+" 張）\n\n還原會取代目前的公里、機票與加扣分條件，無法復原。\n要還原請輸入「還原」兩個字：";
+  if(prompt(msg)!=="還原")return;
+  await setDoc(doc(db,"state","main"),{km,tickets:st.tickets||[],gd:st.gd||{d:"",n:0}});
+  await setDoc(doc(db,"settings","main"),{good:st.good||S.good,bad:st.bad||S.bad,rw:st.rw||S.rw});
+  if(Array.isArray(st.chk)&&st.chk.length)await setDoc(doc(db,"settings","checklist"),{items:st.chk,by:uName(),ts:Date.now()});
+  await setDoc(doc(collection(db,"logs")),{ts:Date.now(),d:today(),u:uName(),km,k:0,type:"adjust",t:"♻️從備份檔還原（公里 "+km+"）"});
+  pop("♻️","還原完成","公里、機票與設定已從備份檔還原");
+ }catch(err){pop("⚠️","還原失敗",err.message||String(err))}
+};
 
 cfg();render();setTimeout(resize,120);
 </script>
