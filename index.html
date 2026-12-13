@@ -81,6 +81,21 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 @keyframes carfly{0%{transform:translate(-110px,0) rotate(0)}50%{transform:translate(0,-50px) rotate(180deg)}100%{transform:translate(110px,0) rotate(360deg)}}
 @keyframes carwob{from{transform:rotate(calc(var(--a,10deg)*-1))}to{transform:rotate(var(--a,10deg))}}
 body.role-t .adminonly{display:none!important}
+#subnav{position:sticky;top:-12px;z-index:4;display:flex;gap:6px;margin:-12px -14px 8px;padding:10px 14px 8px;background:var(--bg);overflow-x:auto;border-bottom:1px solid var(--line)}
+#subnav button{flex:1 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:20px;padding:9px 13px;font-size:14px;font-weight:700;font-family:inherit;min-height:40px}
+#subnav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grp{display:none}.grp.on{display:block}
+.todo-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;font-size:15px;color:inherit;font-family:inherit;min-height:46px}
+.todo-row .dot{font-size:20px;width:26px;text-align:center}
+.todo-row.done{opacity:.55}
+.todo-row small{display:block;color:var(--sub);font-size:12px}
+.todo-row .go{margin-left:auto;color:var(--sub);font-size:18px}
+details.fold{background:var(--card);border-radius:16px;padding:2px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+details.fold>summary{font-weight:700;padding:13px 0;cursor:pointer;list-style:none;font-size:15px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▾";float:right;color:var(--sub)}
+details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.btn,.gb,.chk{min-height:44px}
 @keyframes rainmove{from{background-position:0 0}to{background-position:-30px 120px}}
 @keyframes snowmove{from{background-position:0 0}to{background-position:20px 80px}}
 #wxov{position:fixed;inset:0;pointer-events:none;z-index:5;display:none}
@@ -511,34 +526,35 @@ body.role-t .adminonly{display:none!important}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v16</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v17</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
    <div class="pn" id="p5">
-<div class="card"><b>🔔 手機通知</b><div class="sub" id="ntxt">開啟後,其他人加或扣宇樂的哩程時,這支手機會即時跳出通知</div><button class="btn g" id="nbtn">🔔 開啟通知</button></div>
+<details class="fold"><summary>🔔 通知・🧰 系統狀態（省電模式、備份還原）</summary><div class="card"><b>🔔 手機通知</b><div class="sub" id="ntxt">開啟後,其他人加或扣宇樂的哩程時,這支手機會即時跳出通知</div><button class="btn g" id="nbtn">🔔 開啟通知</button></div>
     <div class="card" id="syscard"><b>🧰 系統狀態</b><div class="sub" id="sysver"></div><button class="btn g" id="lowbtn" style="margin-top:6px">🔋 省電模式</button><button class="btn g adminonly" id="restbtn" style="margin-top:6px">♻️ 從備份檔還原（需輸入「還原」確認）</button><input type="file" id="restf" accept=".json,application/json" style="display:none">
       <div class="sub" style="margin-top:8px">🔑 提醒：請五位使用者都換掉舊的預設密碼（本頁下方「變更我的密碼」）。</div>
       <div class="sub" style="margin-top:8px;font-weight:700">最近的錯誤紀錄</div><div class="sub" id="syserr"></div></div>
+    </details>
     <div id="remban5"></div>
     <div id="undobar5"></div>
     <h2>➕ 好行為加哩程</h2><div class="grid" id="gd"></div>
     <h2>➖ 要提醒扣哩程</h2><div class="sub" id="fl">飛過的地標不會退回去。</div><div class="grid" id="bd"></div>
     <h2>✏️ 自訂</h2><div class="row"><input id="cn" type="number" value="10" inputmode="numeric"><input id="cm" placeholder="原因(選填)"></div>
     <div class="row" style="margin-top:6px"><button class="gb" id="ca"><b>＋</b>加</button><button class="gb r" id="cs"><b>－</b>扣</button></div>
-    <div class="adminonly"><h2>🔧 直接校準總哩程</h2><div class="sub">直接設定目前飛行進度（不影響今日表現、週報與聖誕卡車節數）</div>
+    <details class="fold adminonly"><summary>🔧 校準總哩程・匯入行為清單</summary><h2>🔧 直接校準總哩程</h2><div class="sub">直接設定目前飛行進度（不影響今日表現、週報與聖誕卡車節數）</div>
     <div class="row"><input id="setk" type="number" placeholder="例如 1565" inputmode="numeric"><button class="gb" id="setkb">套用校準</button></div>
     <div class="sub" style="margin-top:8px">♻️ 快速還原歷史哩程（最新 3 筆不同進度）</div><div id="kmbak" style="margin:4px 0 8px"></div>
     <h2>📥 匯入行為清單</h2><div class="sub">每行一項:<br>＋ 🧦 襪子帶回家 20<br>－ 💥 碰撞同學 30<br>(＋/－ 可省略,負數視為扣;也可貼 Excel 或 CSV)</div>
     <textarea id="imp" rows="5" placeholder="貼上清單"></textarea><input type="file" id="impf" accept=".txt,.csv,text/plain,text/csv">
     <select id="impm"><option value="add">加入現有清單</option><option value="rep">取代現有清單</option></select>
     <div class="row"><button class="btn" id="impb">匯入</button><button class="btn g" id="expb">匯出現有</button></div><div class="msg" id="impr" style="font-size:14px"></div>
-    </div><h2>🔑 變更我的密碼</h2><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數"><button class="gb" id="npb">變更</button></div><div class="msg" id="npm" style="font-size:14px"></div>
-    <div class="adminonly"><h2>♻️ 還原歷史設定</h2><div class="sub">每次修改設定都會自動備份在雲端紀錄裡，點一下就能找回先前的加扣分與到站獎勵</div><div id="setbak" style="margin:6px 0"></div>
+    </details><details class="fold"><summary>🔑 變更我的密碼</summary><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位數"><button class="gb" id="npb">變更</button></div><div class="msg" id="npm" style="font-size:14px"></div></details>
+    <details class="fold adminonly"><summary>⚙️ 加扣分設定・還原歷史設定</summary><h2>♻️ 還原歷史設定</h2><div class="sub">每次修改設定都會自動備份在雲端紀錄裡，點一下就能找回先前的加扣分與到站獎勵</div><div id="setbak" style="margin:6px 0"></div>
     <h2>⚙️ 設定</h2><div class="sub">加分/扣分:每行 圖示 名稱 公里數</div><textarea id="eg" rows="5"></textarea><textarea id="eb" rows="4"></textarea>
     <div class="sub">到站獎勵(依序 6 行)</div><textarea id="er" rows="6"></textarea>
-    <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></div></div>
+    <button class="btn g" id="sv">儲存設定</button><button class="btn g" id="rs">重新開始旅程</button><div class="msg" id="rm"></div></details></div>
   </div>
   <div id="tabs">
    <button class="on" data-p="1">
@@ -2657,7 +2673,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v16",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v17",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -2717,7 +2733,7 @@ function render(){
 
  /* 聖誕禮物進度：1.4米紅色電動聯結卡車（6節車廂，每120公里解鎖1節） */
  $("xmascard").style.display=today()>"2026-12-25"?"none":"";
- dragonUpdate(undoneSet);journeyUpdate();boxUpdate(undoneSet);petUpdate(undoneSet);carUpdate(undoneSet);sysUpdate();coachUpdate(undoneSet);abcUpdate(undoneSet);tripUpdate();applyWx();
+ dragonUpdate(undoneSet);journeyUpdate();boxUpdate(undoneSet);petUpdate(undoneSet);carUpdate(undoneSet);sysUpdate();coachUpdate(undoneSet);abcUpdate(undoneSet);tripUpdate();applyWx();todoUpdate(undoneSet);
  const decLogs=S.log.filter(l=>l.type==="km"&&(l.d||"")>="2026-12-01"&&!l.undoOf&&!undoneSet.has(l.ts)&&!isAdj(l));
  const decKm=xmasKm(decLogs);
  const stepKm=120;
@@ -3711,7 +3727,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(lowPower?.001:.82);
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v16・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v17・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -3888,6 +3904,56 @@ $("restf").onchange=async e=>{
   pop("♻️","還原完成","公里、機票與設定已從備份檔還原");
  }catch(err){pop("⚠️","還原失敗",err.message||String(err))}
 };
+
+/* ---------- v17：飛行頁分類整理（今日／夜煞／字母／跑車／成長），今天的任務總覽 ---------- */
+let subTab="today";try{subTab=localStorage.getItem("yule_sub")||"today"}catch(e){}
+(function layout(){
+ const p1=$("p1"),mk=g=>{const d=document.createElement("div");d.className="grp";d.dataset.g=g;return d};
+ const G={today:mk("today"),dragon:mk("dragon"),abc:mk("abc"),car:mk("car"),grow:mk("grow")};
+ const todo=document.createElement("div");todo.className="card";todo.id="todocard";
+ const hint=Array.from(p1.children).find(e=>e.classList.contains("sub")&&e.textContent.includes("拖曳畫面"));
+ const put=(g,el)=>{if(el)G[g].appendChild(el)};
+ put("today",todo);put("today",$("qact").closest(".card"));put("today",$("tlog").closest(".card"));
+ ["goalcard","boxcard","famcard","selfcard","xmascard","wxcard"].forEach(i=>put("today",$(i)));
+ put("today",hint);put("today",$("pwabtn"));put("today",$("net"));
+ put("dragon",$("drcard"));put("abc",$("abccard"));put("car",$("carcard"));
+ ["rankcard","treecard","petcard"].forEach(i=>put("grow",$(i)));
+ const nav=document.createElement("div");nav.id="subnav";
+ nav.innerHTML=[["today","🏠 今日"],["dragon","🐉 夜煞"],["abc","🔤 字母"],["car","🚗 跑車"],["grow","🌱 成長"]].map(x=>'<button data-sub="'+x[0]+'">'+x[1]+'</button>').join("");
+ p1.appendChild(nav);Object.values(G).forEach(g=>p1.appendChild(g));
+ nav.querySelectorAll("button").forEach(b=>b.onclick=()=>setSub(b.dataset.sub));
+})();
+function setSub(g,scrollId){
+ if(!document.querySelector('.grp[data-g="'+g+'"]'))g="today";
+ subTab=g;try{localStorage.setItem("yule_sub",g)}catch(e){}
+ document.querySelectorAll(".grp").forEach(x=>x.classList.toggle("on",x.dataset.g===g));
+ document.querySelectorAll("#subnav button").forEach(b=>b.classList.toggle("on",b.dataset.sub===g));
+ if(scrollId)setTimeout(()=>{const el=$(scrollId);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+}
+setSub(subTab);
+function todoUpdate(undoneSet){
+ const td=today(),live=S.log.filter(l=>!l.undoOf&&!undoneSet.has(l.ts)&&l.type!=="error"&&l.d===td);
+ const pos=live.filter(l=>isBeh(l)&&l.k>0&&!/^↩️/.test(l.t||""));
+ const gl=live.find(l=>l.type==="goal"),goalClaimed=live.some(l=>l.type==="km"&&/^🎯今日小目標達成/.test(l.t||""));
+ const items=getChk(),done=new Set(live.filter(l=>l.type==="check").map(l=>(l.t||"").replace(/^✅出發檢查：/,"")));
+ const chkAll=items.every(x=>done.has(x));
+ const abcN=dayCnt("字母學院"),play=live.filter(l=>l.type==="km"&&/^(🐉|🚗)/.test(l.t||"")&&!/字母學院|出發前檢查/.test(l.t||"")).length;
+ const self=live.some(l=>l.type==="self"),opened=live.some(l=>l.type==="box");
+ const R=[
+  [pos.length>0,"🌟","做一個好行為",pos.length?"今天已經有 "+pos.length+" 個好行為":"到「今日」的快速紀錄加分","today","qact"],
+  [goalClaimed,"🎯",gl?"完成小目標："+esc((gl.t||"").replace(/^🎯今日小目標：/,"")):"選一個今日小目標",gl?(goalClaimed?"已領取獎勵":"做到就能領 +5 公里"):"宇樂自己選","today","goalcard"],
+  [opened,"🎁","打開驚喜箱",pos.length?"可以打開囉":"先做一個好行為","today","boxcard"],
+  [chkAll,"🔑","出發前檢查",done.size+" / "+items.length+" 項已打勾","car","chklist"],
+  [abcN>=1,"🔤","玩一次字母學院","今天 "+Math.min(abcN,2)+"/2","abc","abccard"],
+  [play>=1,"🐉","玩一個學院小遊戲","夜煞或跑車的練習，今天 "+play+" 次","dragon","drcard"],
+  [self,"🌙","睡前小檢查","睡前說說今天的心情","today","selfcard"]
+ ];
+ const n=R.filter(r=>r[0]).length,pct=Math.round(n/R.length*100);
+ $("todocard").innerHTML='<div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 36 36" width="62" height="62"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(127,127,127,.25)" stroke-width="3.2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="'+pct+' 100" transform="rotate(-90 18 18)"/><text x="18" y="21.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">'+n+'/'+R.length+'</text></svg><div><b style="font-size:17px">📋 今天的任務</b><div class="sub">'+(n===R.length?"🎉 今天的任務全部完成了！":"點一下，直接跳到要做的地方")+'</div></div></div>'
+  +R.map((r,i)=>'<button class="todo-row'+(r[0]?" done":"")+'" data-todo="'+i+'"><span class="dot">'+(r[0]?"✅":"⬜")+'</span><span>'+r[1]+' '+r[2]+'<small>'+r[3]+'</small></span><span class="go">›</span></button>').join("");
+ $("todocard").querySelectorAll("[data-todo]").forEach(b=>b.onclick=()=>{const r=R[+b.dataset.todo];setSub(r[4],r[5])});
+ const sb=document.querySelector('#subnav [data-sub="today"]');if(sb)sb.textContent="🏠 今日"+(n<R.length?"・"+(R.length-n):" ✓");
+}
 
 cfg();render();setTimeout(resize,120);
 </script>
