@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b3f9a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1b3f9a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +13,7 @@
 <link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--mut:#5b6b7c;--btn:#e6f0f8;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;--ci:#1b3f9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+:root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
 :root[data-theme="dark"]{--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
@@ -22,14 +21,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sa
 #app{height:100%;display:flex;flex-direction:column}
 #stage{position:relative;flex:0 0 40%;min-height:235px;background:#9fd8ff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#topbtns{position:absolute;left:8px;top:max(8px,env(safe-area-inset-top,0px));display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;max-width:56%;z-index:3;padding-bottom:2px}
-#topbtns::-webkit-scrollbar{display:none}
-#topbtns button{flex:0 0 auto;white-space:nowrap;border:0;background:rgba(255,255,255,.92);color:#1d2b3a;border-radius:16px;padding:6px 10px;min-height:34px;font-weight:700;font-size:13px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #topbtns button{background:rgba(18,28,47,.88);color:#f0f6fc}}
-:root[data-theme="dark"] #topbtns button{background:rgba(18,28,47,.88);color:#f0f6fc}
+#topbtns{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:54%;z-index:3}
+#topbtns button{border:0;background:rgba(255,255,255,.92);color:#1d2b3a;border-radius:16px;padding:6px 10px;font-weight:700;font-size:13px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+@media (prefers-color-scheme:dark){#topbtns button{background:rgba(27,42,58,.9);color:#f0f6fc}}
 #topbtns button svg{width:15px;height:15px;flex:0 0 auto}
 /* 小地圖：游標靠近(hover)或點擊自動放大 */
-#mapbox{position:absolute;right:8px;top:max(8px,env(safe-area-inset-top,0px));width:min(40%,196px);background:rgba(255,255,255,.92);border-radius:12px;padding:4px;z-index:5;cursor:pointer;transform-origin:top right;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+#mapbox{position:absolute;right:8px;top:8px;width:min(42%,196px);background:rgba(255,255,255,.92);border-radius:12px;padding:4px;z-index:5;cursor:pointer;transform-origin:top right;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.22)}
 #mapbox svg{width:100%;display:block}
 #mapbox.big{transform:scale(1.85);box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:15}
 @media(hover:hover){#mapbox:hover{transform:scale(1.85);box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:15}}
@@ -74,13 +71,11 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 
 /* 聖誕禮物進度卡（1.4米紅色電動聯結卡車） & 今日任務條 */
 .dr-card{background:linear-gradient(135deg,#ecfeff,#f0fdf4);border:2px solid #14b8a6;border-radius:16px;padding:12px 14px;margin-bottom:10px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}}
-:root[data-theme="dark"] .dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}
+@media (prefers-color-scheme:dark){.dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}}
 @keyframes drpulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.7)}50%{box-shadow:0 0 0 10px rgba(45,212,191,0)}}
 .dr-grid button.pulse{animation:drpulse 1.1s infinite;border:2px solid #2dd4bf}
 .tesla-card{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);border:2px solid #94a3b8;border-radius:16px;padding:12px 14px;margin-bottom:10px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tesla-card{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#64748b}}
-:root[data-theme="dark"] .tesla-card{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#64748b}
+@media (prefers-color-scheme:dark){.tesla-card{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#64748b}}
 .chk{display:block;width:100%;text-align:left;font-size:15px;padding:9px 12px;margin-top:5px;border-radius:12px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.12);color:inherit;font-family:inherit}
 .chk.on{background:rgba(34,197,94,.2);border-color:#22c55e}
 @keyframes carfly{0%{transform:translate(-110px,0) rotate(0)}50%{transform:translate(0,-50px) rotate(180deg)}100%{transform:translate(110px,0) rotate(360deg)}}
@@ -123,13 +118,11 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
 .brf button{font-size:34px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px;color:#fff;font-family:inherit}
 .brf button small{display:block;font-size:13px}
 .xmas-card{background:linear-gradient(135deg,#fff5f5 0%,#fef2f2 55%,#fffbeb 100%);border:2px solid #ef4444;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(239,68,68,.14)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}}
-:root[data-theme="dark"] .xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}
+@media (prefers-color-scheme:dark){.xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}}
 .xmas-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .xmas-badge{background:#dc2626;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .truck-svg{width:100%;height:auto;display:block;margin:8px 0 4px;border-radius:10px;background:rgba(255,255,255,.65);padding:4px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .truck-svg{background:rgba(15,23,42,.55)}}
-:root[data-theme="dark"] .truck-svg{background:rgba(15,23,42,.55)}
+@media (prefers-color-scheme:dark){.truck-svg{background:rgba(15,23,42,.55)}}
 .xmas-parts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;text-align:center}
 .xp{background:rgba(0,0,0,.05);border:1px solid var(--line);border-radius:8px;padding:4px 2px;font-size:11px;opacity:.55}
 .xp.on{background:rgba(220,38,38,.14);border-color:#ef4444;opacity:1;font-weight:700}
@@ -259,141 +252,111 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
 .st b{display:block;font-size:20px;margin:2px 0}
 .st.ok{border-color:var(--ok);background:rgba(43,182,115,.12)}
 
-/* ===== v18.1 版面與體驗優化補丁 ===== */
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0b1220;
-  --card: #121c2f;
-  --ink: #e8eef7;
-  --mut: #9fb0c7;
-  --line: #23334d;
-  --btn: #1c2940;
-}
-:root[data-theme="dark"] .card {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-}
-#topbtns {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  max-width: 62%;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-#topbtns::-webkit-scrollbar { display: none; }
-#topbtns button {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: transform .12s ease, background .15s ease;
-}
-#topbtns button:active { transform: scale(.93); }
-@media (max-width: 899px) {
-  #stage { flex: 0 0 36%; min-height: 215px; }
-}
-#subnav {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  scrollbar-width: none;
-}
-#subnav::-webkit-scrollbar { display: none; }
-#subnav button {
-  transition: transform .12s ease, background .18s ease, color .18s ease;
-}
-#subnav button:active { transform: scale(.95); }
-.gb, .btn, .chk, .todo-row {
-  transition: transform .12s ease, opacity .15s ease, filter .15s ease;
-}
-.gb:active, .btn:active, .chk:active { transform: scale(.97); }
-.gb:disabled, .btn:disabled { opacity: .55; cursor: not-allowed; }
-.card { border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
-.cp-quota {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 12px;
-  color: #cbd5e1;
-  background: rgba(255,255,255,.12);
-  padding: 2px 10px;
-  border-radius: 10px;
-}
-.log-filter-bar {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-  align-items: center;
-}
-.log-filter-bar input {
-  flex: 1 1 140px;
-  min-width: 120px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 13px;
-}
-.log-filter-bar .lf-btn {
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--btn);
-  color: var(--ink);
-  font-size: 12px;
-  cursor: pointer;
-}
-.log-filter-bar .lf-btn.on {
-  background: var(--ci, #1b3f9a);
-  color: #fff;
-  border-color: transparent;
-}
+/* ===== v20 手機版面大整理 ===== */
+html,body{overflow-x:hidden}
+@media(max-width:899px){#stage{flex:0 0 34%;min-height:208px}}
+#p1.on{display:flex;flex-direction:column}
+#routecard{order:1}#tkban{order:2}#remban{order:3}#calmcard{order:4}#dailycard{order:5}#subnav{order:6}#p1 .grp{order:7}
+#calmbtn{width:100%;border:0;border-radius:16px;padding:16px;min-height:60px;font-size:19px;font-weight:800;font-family:inherit;color:#fff;background:linear-gradient(90deg,#0ea5e9,#14b8a6);box-shadow:0 4px 12px rgba(14,165,233,.35);cursor:pointer}
+#fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:34px;font-weight:700;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:40;cursor:pointer;font-family:inherit}
+.sheetov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheetov.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:82dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.sheet h3{margin:2px 0 10px;font-size:18px}
+.sheet .gb{min-height:56px;width:100%}
+.sheetgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:380px){.sheetgrid{grid-template-columns:1fr}}
+.sheetx{float:right;border:0;background:var(--bg);color:var(--ink);width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;font-family:inherit}
+.gb.arm{background:var(--bad)!important;color:#fff;border-color:var(--bad)}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:60;background:#1d2b3a;color:#fff;border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:15px;max-width:536px;margin:0 auto}
+#toast.on{display:flex}
+#toast span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast button{border:0;background:#ff7a1a;color:#fff;border-radius:10px;padding:10px 14px;min-height:48px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{flex:1 1 30%;min-height:56px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;padding:8px 4px}
+#morebtn{width:100%;min-height:52px}
+/* ===== v21 冷靜模式 ===== */
+#calmov{position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,#082f49,#0c4a6e);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-sizing:border-box}
+#calmov.on{display:flex}
+#calmov h2{font-size:24px;margin:6px 0}
+.calmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;width:100%;max-width:520px;margin-top:14px}
+.calmgrid button{min-height:84px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:18px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;padding:10px 4px}
+.calmgrid button b{display:block;font-size:40px;font-weight:400}
+#breath{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#bae6fd,#38bdf8 65%,#0284c7);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#082f49;transition:transform 4s ease-in-out;margin:22px 0;box-shadow:0 0 50px rgba(56,189,248,.55)}
+.calmx{margin-top:18px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:14px;padding:12px 22px;min-height:52px;font-size:16px;font-family:inherit;cursor:pointer}
+/* ===== v22 轉機儀式 ===== */
+#transov{position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,#7dd3fc,#e0f2fe 70%,#fef3c7);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box;color:#0f172a;cursor:pointer}
+#transov.on{display:flex}
+#transplane{font-size:84px;animation:transfly 3.5s ease-in-out forwards}
+@keyframes transfly{0%{transform:translate(-38vw,-16vh) rotate(18deg)}38%{transform:translate(0,4vh) rotate(0)}55%{transform:translate(0,4vh) scale(1.15)}100%{transform:translate(38vw,-18vh) rotate(-16deg)}}
+#transov h2{font-size:26px;margin:10px 0 4px}
+.stamp{display:inline-block;margin:4px;padding:5px 12px;font-weight:700;font-size:13px;line-height:1.4;vertical-align:top}
+.stamp0{border:2px solid #dc2626;color:#dc2626;border-radius:10px;transform:rotate(-3deg)}
+.stamp1{border:3px dotted #0d9488;color:#0d9488;border-radius:50%;padding:12px 14px;transform:rotate(3deg)}
+.stamp2{border:2px double #7c3aed;color:#7c3aed;border-radius:4px;transform:rotate(-2deg)}
 
+/* ===== v23 版面美化 ===== */
+.card{border-radius:18px;box-shadow:0 3px 14px rgba(29,43,58,.10);padding:14px 16px}
+h2{font-size:18px;letter-spacing:.2px}
+.sub{line-height:1.55}
+.btn,.gb,#fab,#calmbtn{transition:transform .12s ease,box-shadow .12s ease}
+.btn:active,.gb:active,#calmbtn:active{transform:scale(.97)}
+#fab{box-shadow:0 8px 22px rgba(255,122,26,.45),0 4px 10px rgba(0,0,0,.25)}
+#fab:active{transform:scale(.92)}
+#tabs{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:2px}
+#tabs button{border-radius:999px;margin:2px 1px}
+#tabs button.on{background:rgba(255,122,26,.15);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+/* 登機證航線卡 */
+#routecard{position:relative;overflow:visible;border:1px solid var(--line);
+ background:linear-gradient(135deg,var(--card) 55%,rgba(56,189,248,.14));padding:16px 18px 14px}
+#routecard::before,#routecard::after{content:"";position:absolute;top:calc(100% - 58px);width:22px;height:22px;border-radius:50%;
+ background:var(--bg);border:1px solid var(--line);z-index:1}
+#routecard::before{left:-12px;border-left-color:transparent}
+#routecard::after{right:-12px;border-right-color:transparent}
+.bp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+#bp-flight{color:var(--acc);letter-spacing:1px;white-space:nowrap}
+#bp-route{font-size:clamp(30px,9vw,42px);font-weight:900;letter-spacing:1px;line-height:1.15;margin:6px 0 8px;white-space:nowrap;color:var(--ink)}
+#bp-sky{height:10px;border-radius:6px;background:var(--skygrad,linear-gradient(90deg,#fda4af,#38bdf8));margin-bottom:10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+#trip{font-size:17px}
+.bp-tear{border-top:2px dashed var(--line);margin:12px -6px 10px}
+.bp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;font-weight:700;color:var(--sub)}
+.bp-barcode{width:112px;height:34px;flex:0 0 auto;opacity:.85;border-radius:3px;
+ background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 16px)}
+/* 進度天空色與小飛機 */
+#hud{border-radius:16px;padding:9px 14px 11px}
+#track{height:14px;margin-top:8px;overflow:visible}
+.track i{background:var(--skygrad,linear-gradient(90deg,#2bb673,#34d399))}
+#barplane{position:absolute;top:50%;left:0;transform:translate(-50%,-58%);font-size:19px;line-height:1;pointer-events:none;
+ filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));z-index:2}
+/* 加分彩帶 */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.confetti-wrap i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;
+ animation:confall 1.2s ease-in forwards}
+@keyframes confall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx,0),72vh) rotate(var(--rot,540deg))}}
+@media(prefers-reduced-motion:reduce){.confetti-wrap{display:none}#barplane{transition:none}}
 
-/* ===== v18.2 深色模式統一、觸控回饋與介面細節優化 ===== */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #mapbox {
-    background: rgba(18, 28, 47, 0.9);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  }
-}
-:root[data-theme="dark"] #mapbox {
-  background: rgba(18, 28, 47, 0.9);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-}
-#hud {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
-}
-#tabs {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-}
-#tabs button:focus-visible,
-#topbtns button:focus-visible,
-#subnav button:focus-visible,
-.btn:focus-visible,
-.gb:focus-visible,
-.chk:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-.log-filter-bar .lf-btn {
-  transition: transform .12s ease, background .15s ease, color .15s ease;
-}
-.log-filter-bar .lf-btn:active { transform: scale(.95); }
-.log-filter-bar input:focus {
-  outline: none;
-  border-color: var(--acc);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 22%, transparent);
-}
-
+/* ===== v24 駕駛艙遊戲升級 ===== */
+#cpbox{position:relative;overflow:hidden}
+.cockpit.playing{box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 0 0 2px rgba(250,204,21,.55),inset 0 0 34px rgba(56,189,248,.35)}
+#gcount{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(5,10,20,.55);font-size:110px;font-weight:900;color:#fde047;text-shadow:0 6px 24px rgba(0,0,0,.6);cursor:pointer}
+#gcount.on{display:flex}
+#gcount span{animation:gpop .55s ease-out}
+@keyframes gpop{0%{transform:scale(1.8);opacity:0}60%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.95}}
+.gfx{position:absolute;z-index:7;font-size:34px;pointer-events:none;animation:gfly 1.6s ease-out forwards}
+@keyframes gfly{0%{transform:translate(-50px,0);opacity:0}15%{opacity:1}100%{transform:translate(320px,-46px);opacity:0}}
+#gpop{position:absolute;left:50%;top:42%;z-index:8;font-size:64px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.4)}
+#gpop.on{animation:gpopbig 2.2s ease-out forwards}
+@keyframes gpopbig{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}25%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}45%{transform:translate(-50%,-55%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-75%) scale(1)}}
+.gbest{display:block;font-size:10px;color:#fde047;min-height:12px;letter-spacing:1px}
+.cockpit.truck-mode.playing #d-cargo{transform-box:fill-box;transform-origin:50% 0;animation:cargosway 1.6s ease-in-out infinite alternate}
+@keyframes cargosway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.cockpit.ship-mode.playing #d-wave{animation:wavego 2.2s linear infinite alternate}
+@keyframes wavego{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+#d-helm{transition:transform .25s ease}
+#d-rflame{transform-box:fill-box;transform-origin:50% 0;transition:transform .4s ease}
+.rshake{animation:rshake .5s ease}
+@keyframes rshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.gfx,#gpop.on,#gcount span,.cockpit.truck-mode.playing #d-cargo,.cockpit.ship-mode.playing #d-wave,.rshake{animation:none!important}}
 </style>
 </head>
 <body>
@@ -418,18 +381,18 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
      <line x1="0" y1="35" x2="300" y2="35"/><line x1="0" y1="70" x2="300" y2="70"/>
      <line x1="75" y1="0" x2="75" y2="104"/><line x1="150" y1="0" x2="150" y2="104"/><line x1="225" y1="0" x2="225" y2="104"/>
     </g>
-    <g fill="#6cc067" stroke="#4da348" stroke-width=".8">
+    <g id="mland" fill="#6cc067" stroke="#4da348" stroke-width=".8">
      <ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/>
      <ellipse cx="121" cy="73" rx="6" ry="2.5"/>
      <ellipse cx="162" cy="40" rx="9" ry="10"/>
      <ellipse cx="194" cy="33" rx="10" ry="4.5"/>
      <ellipse cx="244" cy="21" rx="38" ry="8.5" transform="rotate(-25 244 21)"/>
     </g>
-    <path d="M259 24l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/>
+    <g id="mfuji"><path d="M259 24l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/></g><g id="mtransfer"></g>
     <path id="mrt" d="M29 92Q150 8 280 22" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
     <path id="mfl" d="M29 92Q150 8 280 22" fill="none" stroke="#ff7a1a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 999"/>
     <text x="45" y="99" font-size="10" font-weight="700" fill="#0f172a">小港 KHH</text>
-    <text x="288" y="40" font-size="10" font-weight="700" text-anchor="end" fill="#0f172a">成田 NRT</text>
+    <text id="mdest" x="288" y="40" font-size="10" font-weight="700" text-anchor="end" fill="#0f172a">成田 NRT</text>
     <circle id="mpulse" class="rpulse" cx="29" cy="92" r="6" fill="none" stroke="#ff7a1a" stroke-width="2"/>
     <g id="mship" transform="translate(33,98)">
      <path d="M-6 0 L6 0 L4 3 L-4 3 Z" fill="#111827" stroke="#fbbf24" stroke-width=".8"/>
@@ -440,12 +403,12 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
     </g>
    </svg>
   </div>
-  <div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i></div></div>
+  <div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i><span id="barplane">✈️</span></div></div>
  </div>
  <div id="side">
   <div id="content">
    <div class="pn on" id="p1">
-    <div class="card"><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div></div>
+    <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div id="bp-route">KHH → NRT</div><div id="bp-sky"></div><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div><div class="bp-tear"></div><div class="bp-foot"><span>座位 1A・機長席</span><div class="bp-barcode" aria-hidden="true"></div></div></div>
     <div id="tkban"></div>
     <div id="remban"></div>
     <div class="card" id="rankcard" style="text-align:center"></div>
@@ -513,12 +476,12 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
       <div class="guard-picks" id="guardpicks"></div>
      </div>
     </div>
-    <div class="card">
+    <div class="card" id="quickcard">
      <b>⚡ 常用快速紀錄</b><div class="sub" style="margin-bottom:8px">點一下直接幫飛機加油或提醒</div>
      <div class="grid" id="qact"></div>
      <div id="undobar"></div>
     </div>
-    <div class="card">
+    <div class="card" id="todaycard">
      <b>📒 今天表現</b>
      <div class="daily-bar">
       <div class="daily-head"><span id="dlbl">🎯 今日機長任務</span><span id="dval">0 / 60 公里</span></div>
@@ -533,7 +496,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
     <div class="sub" id="net" style="color:var(--bad)"></div>
    </div>
    <div class="pn" id="p2">
-    <div class="cockpit" id="cpbox">
+    <div class="cockpit" id="cpbox"><div id="gcount"><span>3</span></div><div id="gpop"></div>
      <div class="mode-sw5" id="modesw">
       <button class="on" data-gm="plane"><b>✈️</b>開飛機</button>
       <button data-gm="ship"><b>🚢</b>鐵達尼</button>
@@ -659,6 +622,8 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
    <div class="pn" id="p3"><div class="card"><b>🎫 庫存機票</b><div class="sub" id="tsum2"></div></div><div id="tlist"></div>
     <div class="card" id="passcard"></div>
     <div class="card" id="disccard"></div>
+    <div class="card" id="okacard"></div>
+    <div class="card" id="sdjcard"></div>
     <div class="card" id="tripcard"></div></div>
    <div class="pn" id="p4">
     <div class="card"><b>🏅 最近 7 天飛行印章</b><div class="sub">每天有往前飛就蓋一顆機長章</div><div class="stamps" id="stamps"></div></div>
@@ -669,7 +634,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v18</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v24</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -730,6 +695,13 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
 </div></div>
 <div class="ov" id="pop"><div><div class="e" id="pe"></div><h2 id="pt"></h2><p id="pp"></p><button class="btn" id="pb">太棒了!</button></div></div>
 <div class="ov" id="recapov"><div><div class="e">🌙</div><h2 style="margin:4px 0">睡前 3 分鐘航行回顧</h2><div class="sub">和宇樂機長一起回顧今天的飛行冒險</div><div id="recapbody"></div><button class="btn" id="recapok">⭐ 蓋上今日機長晚安章</button><button class="btn g" id="recapcl">關閉</button></div></div>
+
+<button id="fab" aria-label="快速記錄">＋</button>
+<div class="sheetov" id="fabsheet"><div class="sheet"><button class="sheetx" id="fabx">✕</button><h3>⚡ 快速記錄</h3><div class="sub" style="font-weight:700;margin-bottom:6px">🌟 好行為加哩程</div><div class="sheetgrid" id="fabgood"></div><div class="sub" style="font-weight:700;margin:14px 0 6px">➖ 要提醒扣哩程（按兩次確認）</div><div class="sheetgrid" id="fabbad"></div></div></div>
+<div class="sheetov" id="ctxsheet"><div class="sheet"><button class="sheetx" id="ctxx">✕</button><h3>🕐 這是什麼時候發生的？</h3><div class="chips" id="ctxchips"></div><button class="btn g" id="ctxskip" style="min-height:52px">跳過，不記錄情境</button></div></div>
+<div id="toast"><span id="toasttxt"></span><button id="toastundo">↩️ 撤銷</button></div>
+<div id="calmov"><div id="calmbody" style="width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center"></div><button class="calmx" id="calmx">先不要，離開冷靜模式</button></div>
+<div id="transov"><div id="transplane">✈️</div><h2>降落那霸機場，轉機囉！🔁</h2><div style="font-size:17px">宇樂機長換一架飛機，繼續飛往仙台！</div><div class="sub" style="margin-top:14px">點一下跳過</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <div id="wxov"></div>
 <div id="gmov"><div id="gmt" style="font-size:20px;font-weight:700;line-height:1.5"></div><div id="gmb"></div><button class="btn g" id="gmx" style="max-width:200px">先不要</button></div>
@@ -744,8 +716,32 @@ const $=id=>document.getElementById(id);
 const VAPID_KEY="BCVc1fbwEjaYZyR4zpBY0tBGAdmJQbGOKJTYCu2fAQtMrbpIq4YPmOwOzRUO_imJxmfPJLuDOqqPvfFEfXQWQVY";
 const PUSH_URL="https://script.google.com/macros/s/AKfycbzvBFYDX7eSj0TAcARLxSeRWvQ_5gT4QrIVS0wZV7w_EmdgMPAnFBT_lMA6qsgBzofk/exec";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const MS=[{k:0,n:"小港機場",e:"🛫"},{k:400,n:"台灣東北外海",e:"🌊"},{k:850,n:"沖繩上空",e:"🏝️"},{k:1400,n:"九州外海",e:"☁️"},{k:1850,n:"四國外海",e:"🌤️"},{k:2200,n:"富士山",e:"🗻"},{k:2450,n:"成田機場",e:"🛬"}];
-const TOT=2450;
+/* ===== 三趟航線（第4趟以後重複第3趟仙台航線） =====
+   依 S.tickets.length 決定目前航線：0=成田、1=那霸、2+=那霸轉機仙台 */
+const ROUTES=[
+ {tot:2450,dest:"成田",destFull:"成田機場",code:"NRT",title:"小港 ✈ 成田",ticket:"小港 ⇄ 成田",
+  out:"小港 ➜ 成田",back:"成田 ➜ 小港",wx:["成田",35.77,140.39],
+  ms:[{k:0,n:"小港機場",e:"🛫"},{k:400,n:"台灣東北外海",e:"🌊"},{k:850,n:"沖繩上空",e:"🏝️"},{k:1400,n:"九州外海",e:"☁️"},{k:1850,n:"四國外海",e:"🌤️"},{k:2200,n:"富士山",e:"🗻"},{k:2450,n:"成田機場",e:"🛬"}],
+  map:{path:"M29 92Q150 8 280 22",destXY:[288,40],destAnchor:"end",
+   land:'<ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/><ellipse cx="121" cy="73" rx="6" ry="2.5"/><ellipse cx="162" cy="40" rx="9" ry="10"/><ellipse cx="194" cy="33" rx="10" ry="4.5"/><ellipse cx="244" cy="21" rx="38" ry="8.5" transform="rotate(-25 244 21)"/>',
+   fuji:'<path d="M259 24l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/>'}},
+ {tot:850,dest:"那霸",destFull:"那霸機場",code:"OKA",title:"小港 ✈ 那霸",ticket:"小港 ⇄ 那霸",
+  out:"小港 ➜ 那霸",back:"那霸 ➜ 小港",wx:["那霸",26.21,127.68],
+  ms:[{k:0,n:"小港機場",e:"🛫"},{k:150,n:"台灣東部外海",e:"🌊"},{k:300,n:"先島群島",e:"🏝️"},{k:450,n:"宮古島",e:"🐢"},{k:600,n:"沖繩本島南端",e:"🌺"},{k:750,n:"那霸市上空",e:"🏙️"},{k:850,n:"那霸機場",e:"🛬"}],
+  map:{path:"M29 92C75 72 135 58 192 44",destXY:[196,64],destAnchor:"start",
+   land:'<ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/><ellipse cx="88" cy="70" rx="7" ry="3" transform="rotate(-18 88 70)"/><ellipse cx="112" cy="63" rx="6" ry="2.6" transform="rotate(-18 112 63)"/><ellipse cx="138" cy="55" rx="6.5" ry="3" transform="rotate(-18 138 55)"/><ellipse cx="163" cy="49" rx="5" ry="2.4" transform="rotate(-18 163 49)"/><ellipse cx="216" cy="36" rx="30" ry="7.5" transform="rotate(-22 216 36)"/>',
+   fuji:""}},
+ {tot:2670,dest:"仙台",destFull:"仙台機場",code:"SDJ",title:"小港 ✈ 那霸 🔁 仙台",ticket:"小港 ⇄ 那霸 ⇄ 仙台",
+  out:"小港 ➜ 那霸 ➜ 仙台",back:"仙台 ➜ 那霸 ➜ 小港",wx:["仙台",38.14,140.92],transferK:850,
+  ms:[{k:0,n:"小港機場",e:"🛫"},{k:425,n:"往沖繩的海上",e:"🌊"},{k:850,n:"那霸機場轉機",e:"🔁"},{k:1350,n:"九州外海",e:"☁️"},{k:1800,n:"四國外海",e:"🌤️"},{k:2250,n:"富士山",e:"🗻"},{k:2670,n:"仙台機場",e:"🛬"}],
+  map:{path:"M29 92C68 80 94 69 118 60C162 46 214 30 272 14",destXY:[290,32],destAnchor:"end",
+   land:'<ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/><ellipse cx="80" cy="72" rx="5.5" ry="2.4" transform="rotate(-18 80 72)"/><ellipse cx="100" cy="65" rx="5" ry="2.2" transform="rotate(-18 100 65)"/><ellipse cx="128" cy="56" rx="17" ry="5" transform="rotate(-22 128 56)"/><ellipse cx="188" cy="40" rx="9" ry="10"/><ellipse cx="216" cy="32" rx="10" ry="4.5"/><ellipse cx="252" cy="19" rx="34" ry="8" transform="rotate(-24 252 19)"/>',
+   fuji:'<path d="M240 22l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/>'}}
+];
+let CUR_ROUTE=ROUTES[0],CUR_RI=0,MS=CUR_ROUTE.ms,TOT=CUR_ROUTE.tot;
+const routeIdxOf=n=>Math.min(Math.max(n,0),ROUTES.length-1);
+const ticketRoute=(t,i)=>ROUTES[(t&&typeof t.route==="number")?routeIdxOf(t.route):routeIdxOf(i)];
+const cumKm=(tickets,km)=>tickets.reduce((a,t,i)=>a+ticketRoute(t,i).tot,0)+km;
 const USERS=[["👨","爸爸"],["👩","媽媽"],["🌻","頌恩老師"],["🐠","nemo老師"],["🏫","園方老師"]];
 const FIREBASE_CONFIG={
   apiKey: "AIzaSyC8O7GDEHm50tNp8zi0hFyAH7KzCoTNI5s",
@@ -904,7 +900,7 @@ else{$("login").style.display="flex";step(3)}
 addEventListener("offline",()=>$("net").textContent="目前沒有網路,無法記錄");addEventListener("online",()=>$("net").textContent="");
 /* 分頁 */
 function setTab(p){
- if(p!==2&&g.on)stopGame();
+ if(p!==2&&(g.on||g.counting))stopGame();
  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",+x.dataset.p===p));
  document.querySelectorAll(".pn").forEach(x=>x.classList.toggle("on",x.id==="p"+p));
  $("content").scrollTop=0
@@ -2206,9 +2202,32 @@ cv.addEventListener("pointerup",e=>{
  }
 });
 function honk(){hop=1;beep(440,.15);setTimeout(()=>beep(554,.25),160)}
-const tk=$("track");MS.forEach(m=>tk.insertAdjacentHTML("beforeend",'<u style="left:calc('+m.k/TOT*100+'% - 2px)"></u>'));
-const MP=$("mrt"),ML=MP.getTotalLength();
-MS.forEach(m=>{const q=MP.getPointAtLength(m.k/TOT*ML);$("mm").insertAdjacentHTML("beforeend",'<circle cx="'+q.x+'" cy="'+q.y+'" r="2.5" fill="#fff" stroke="#1d2b3a"/>')});
+const MP=$("mrt");let ML=MP.getTotalLength();
+/* 依目前趟次切換航線：里程碑、總里程、小地圖、進度刻度一起換 */
+function applyRoute(){
+ const ri=routeIdxOf((S.tickets||[]).length),changed=ri!==CUR_RI||!applyRoute.done;
+ CUR_RI=ri;CUR_ROUTE=ROUTES[ri];MS=CUR_ROUTE.ms;TOT=CUR_ROUTE.tot;
+ if(!changed)return;applyRoute.done=true;
+ const mp=CUR_ROUTE.map;
+ $("mland").innerHTML=mp.land;$("mfuji").innerHTML=mp.fuji||"";
+ MP.setAttribute("d",mp.path);$("mfl").setAttribute("d",mp.path);
+ ML=MP.getTotalLength();
+ const dt=$("mdest");dt.textContent=CUR_ROUTE.dest+" "+CUR_ROUTE.code;
+ dt.setAttribute("x",mp.destXY[0]);dt.setAttribute("y",mp.destXY[1]);dt.setAttribute("text-anchor",mp.destAnchor);
+ document.querySelectorAll("#mm .mdot").forEach(e=>e.remove());
+ MS.forEach(m=>{const q=MP.getPointAtLength(m.k/TOT*ML);
+  $("mpl").insertAdjacentHTML("beforebegin",'<circle class="mdot" cx="'+q.x+'" cy="'+q.y+'" r="2.5" fill="#fff" stroke="#1d2b3a"/>')});
+ const tr=$("mtransfer");
+ if(CUR_ROUTE.transferK){const q=MP.getPointAtLength(CUR_ROUTE.transferK/TOT*ML);
+  tr.innerHTML='<circle cx="'+q.x+'" cy="'+q.y+'" r="6" fill="none" stroke="#dc2626" stroke-width="2"/>'
+   +'<text x="'+(q.x-4)+'" y="'+(q.y+18)+'" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b91c1c">那霸轉機 🔁</text>';
+ }else tr.innerHTML="";
+ const tk=$("track");tk.querySelectorAll("u").forEach(e=>e.remove());
+ MS.forEach(m=>tk.insertAdjacentHTML("beforeend",'<u style="left:calc('+m.k/TOT*100+'% - 2px)"></u>'));
+ mapUpd(Math.min(S.km||0,TOT));
+ if(globalThis.__wxReady&&typeof loadWeather==="function")loadWeather();
+}
+applyRoute();
 function mapUpd(k){
  const f=k/TOT*ML,q=MP.getPointAtLength(f),q2=MP.getPointAtLength(Math.min(ML,f+2));
  const deg=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+90;
@@ -2697,7 +2716,7 @@ stepSky();stepCar(clock);powerStep();
   if(rocketFlame.visible)rocketFlame.scale.setScalar(.8+Math.sin(clock*.5)*.25);
  }
 
- const km=Math.round(cur);$("fly").textContent="已飛 "+km+" / "+TOT+" 公里(還有 "+(TOT-km)+")";$("bar").style.width=cur/TOT*100+"%";mapUpd(cur);
+ const km=Math.round(cur);$("fly").textContent="已飛 "+km+" / "+TOT+" 公里(還有 "+(TOT-km)+")";$("bar").style.width=Math.min(100,cur/TOT*100)+"%";updateSky(cur/TOT);mapUpd(cur);
  if(R)R.render(scene,cam);
  }catch(err){if(!$("net").textContent)$("net").textContent="3D畫面異常："+err.message;}
 }
@@ -2709,21 +2728,23 @@ async function txn(fn){if(!db||user<0)return null;
  try{let sent=[],total=0;const res=await runTransaction(db,async t=>{sent=[];const ref=doc(db,"state","main"),s=await t.get(ref);
   const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
   const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k);total=q.km;
-  (out.log||[]).forEach(l=>t.set(doc(collection(db,"logs")),Object.assign({ts:Date.now(),d:today(),u:uName(),km:q.km,type:"km"},l)));return out.res});
+  (out.log||[]).forEach(l=>{const _ts=Date.now();if(out.res&&typeof out.res==="object")out.res._ts=_ts;t.set(doc(collection(db,"logs")),Object.assign({ts:_ts,d:today(),u:uName(),km:q.km,type:"km"},l))});return out.res});
   sent.forEach(l=>sendPush(l,total));return res}
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
 function fx(old,nk){beep(660,.15);setTimeout(()=>beep(880,.2),150);hop=1;setTimeout(()=>burst(V.position),500);
  const cr=MS.filter(m=>m.k>old&&m.k<=nk).pop();
- if(cr){const i=MS.indexOf(cr);setTimeout(()=>{burst(V.position,60);chime();
-  if(i===6){spawnTireSmoke();pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
+ if(cr){const i=MS.indexOf(cr);confetti(60);setTimeout(()=>{burst(V.position,60);chime();
+  if(i===6){spawnTireSmoke();pop("🎫","單程機票完成!","送你回程機票!到「飛行」頁收藏來回機票,再開始下一趟。");setTab(1)}
+  else if(CUR_ROUTE.transferK&&cr.k===CUR_ROUTE.transferK){showTransfer(()=>{pop("🔁","到達那霸機場，轉機囉！","宇樂機長在那霸換一架飛機，繼續飛往仙台！獎勵:"+S.rw[i-1]);speak("到達那霸機場，轉機囉！換一架飛機，繼續飛往仙台",true)})}
+  else pop(cr.e,"到達:"+cr.n,"獎勵:"+S.rw[i-1])},2200)}}
 function captainBroadcast(r){
  if(!r||!r.real)return;
  let msg="";
  if(r.real<0){msg="機長廣播：前方遇到一點亂流，請繫好安全帶。我們一起深呼吸，慢慢吸氣，慢慢吐氣。";const b=$("drbreath");if(b){b.classList.add("pulse");setTimeout(()=>b.classList.remove("pulse"),12000)}}
  else if(r.old<35&&r.nk>=35)msg="機長廣播：各位旅客，本班機即將起飛，請坐好繫好安全帶。";
- else if(r.old<TOT-45&&r.nk>=TOT-45&&r.nk<TOT)msg="機長廣播：各位旅客，我們即將降落成田機場，請繫好安全帶。";
- else if(r.nk>=TOT)msg="機長廣播：歡迎來到日本！成田機場到了，謝謝宇樂機長。";
- else{const p=[.25,.5,.75].find(x=>r.old<TOT*x&&r.nk>=TOT*x);if(p)msg="機長廣播：我們已經飛了 "+Math.round(p*100)+"% 的航程，還有 "+(TOT-r.nk)+" 公里就到成田了。"}
+ else if(r.old<TOT-45&&r.nk>=TOT-45&&r.nk<TOT)msg="機長廣播：各位旅客，我們即將降落"+CUR_ROUTE.destFull+"，請繫好安全帶。";
+ else if(r.nk>=TOT)msg="機長廣播：歡迎來到日本！"+CUR_ROUTE.destFull+"到了，謝謝宇樂機長。";
+ else{const p=[.25,.5,.75].find(x=>r.old<TOT*x&&r.nk>=TOT*x);if(p)msg="機長廣播：我們已經飛了 "+Math.round(p*100)+"% 的航程，還有 "+(TOT-r.nk)+" 公里就到"+CUR_ROUTE.dest+"了。"}
  if(msg){const h=$("fl");if(h)h.textContent="🎙️ "+msg.replace("機長廣播：","");setTimeout(()=>speak(msg),400)}
 }
 async function change(d,why,extra){
@@ -2736,7 +2757,7 @@ async function change(d,why,extra){
  if(r.full){beep(300,.15);setTab(1);return}
  if(r.real===0){$("fl").textContent=r.hit?"已經在地標了,不再扣囉(飛過的地標不會退回去)":"已經到終點";beep(300,.15);return}
  if(r.real>0){fx(r.old,r.nk);restoreGiftToSleigh()}else{wob=1.5;beep(180,.4,"sawtooth");dropGiftToSea();if(r.hit)$("fl").textContent="飛過的地標不會退回去,已扣到地標為止。"}
- captainBroadcast(r)}
+ captainBroadcast(r);if(extra&&extra.src==="beh"&&r.real>0)confetti(24);if(extra&&extra.src==="beh"&&r.real)showToast(why,r)}
 
 /* 1. 撤銷上一筆（新增一筆相反紀錄，保留完整歷史） */
 async function undoLog(l){
@@ -2753,14 +2774,14 @@ async function repairLog(l){
  pop("🚒","海難救援隊出動修復！","宇樂勇敢補救最棒了！消防船與海上吊車已將鐵達尼號吊起修復，並救回禮物，加回 +"+half+" 公里 ✈️");
 }
 
-async function collect(){const r=await txn(q=>{if(q.km<TOT)return null;q.tickets.push({d:today(),u:null});q.km=0;
+async function collect(){const r=await txn(q=>{if(q.km<TOT)return null;const ri=routeIdxOf(q.tickets.length);q.tickets.push({d:today(),u:null,route:ri,routeName:ROUTES[ri].ticket});q.km=0;
  return{res:q.tickets.filter(t=>!t.u).length,log:[{t:"🎫收藏第 "+q.tickets.length+" 趟來回機票",k:0,type:"ticket"}]}});
  if(r){cur=0;burst(V.position,80);chime();pop("🎫","收藏成功!","庫存 "+r+" 張來回機票。新的一趟開始囉!")}}
 const isAdj=l=>l.type==="adjust"||/補回|校準/.test(l.t||"");
 /* 聖誕卡車進度:依時間順序累計,上限 720 公里(6節);滿了之後被扣分會立刻退回解鎖節數 */
 function xmasKm(logs){let run=0;logs.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(l=>{run=Math.min(720,Math.max(0,run+(l.k||0)))});return run}
-const kt=l=>l.type==="settings"?"📝":(l.type==="adjust"?"🔧":(l.k===0?"🎫":(l.k>0?"+":"")+l.k));
-const logRow=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc((USERS.find(u=>u[1]===l.u)||[""])[0])+" "+esc(l.t||"")+'</span><b style="color:var(--'+((l.k||0)>=0?"ok":"bad")+')">'+kt(l)+"</b></div>";
+const kt=l=>l.type==="settings"?"📝":(l.type==="adjust"?"🔧":(l.type==="calm"?"🫁":(l.k===0?"🎫":(l.k>0?"+":"")+l.k)));
+const logRow=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc((USERS.find(u=>u[1]===l.u)||[""])[0])+" "+esc(l.t||"")+(l.ctx?' <span class="sub">（'+esc(l.ctx)+'）</span>':"")+'</span><b style="color:var(--'+((l.k||0)>=0?"ok":"bad")+')">'+kt(l)+"</b></div>";
 
 /* 3. 週報統計與 CSV 匯出 */
 function renderWeeklyReport(){
@@ -2813,10 +2834,17 @@ function renderWeeklyReport(){
   html+='<div class="sub">🔢 數魚 '+nn+' 次'+(nn?'，平均答錯 '+(mn/nn).toFixed(1)+' 題':'')+'</div>';
   html+='<div class="sub">🐟 餵魚 '+nf+' 次</div>';
  }
+ const calmWk=S.log.filter(l=>l.type==="calm"&&(l.ts||0)>=cutoff);
+ const emoMap={},ctxMap={};calmWk.forEach(l=>{if(l.emo)emoMap[l.emo]=(emoMap[l.emo]||0)+1});
+ valid.filter(l=>l.k<0&&l.ctx).forEach(l=>{ctxMap[l.ctx]=(ctxMap[l.ctx]||0)+1});
+ html+='<div class="sub" style="font-weight:700;margin-top:10px">🫁 冷靜模式（近 7 天）</div>';
+ html+='<div class="sub">使用 '+calmWk.length+' 次'+(calmWk.length?'（'+Object.entries(emoMap).map(([k,v])=>esc(k)+' '+v).join('、')+'）':'，生氣時可以先按首頁的冷靜模式')+'</div>';
+ html+='<div class="sub" style="font-weight:700;margin-top:10px">🕐 扣分情境分布（近 7 天）</div>';
+ html+=Object.keys(ctxMap).length?'<div class="sub">'+Object.entries(ctxMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v+' 次').join('、')+'</div>':'<div class="sub">還沒有情境標籤紀錄</div>';
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v18",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v24",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -2839,10 +2867,11 @@ $("csvbtn").onclick=()=>{
 };
 
 function render(){
+ applyRoute();
  const k=S.km,pend=k>=TOT,ni=MS.findIndex(m=>m.k>k),n=ni<0?null:MS[ni];
- $("trip").textContent="第 "+(S.tickets.length+1)+" 趟・小港 ✈ 成田";
- $("nxt").textContent=n?"下一站:"+n.e+n.n+"(再 "+(n.k-k)+" 公里)・獎勵:"+S.rw[ni-1]:"🎉 已抵達成田!";
- $("tkban").innerHTML=pend?'<div class="card tkc"><b>🎫 單程機票完成!</b><div class="sub">小港 ➜ 成田 ✅<br>成田 ➜ 小港 🎁 回程機票送給宇樂</div><button class="btn" id="coll">收藏來回機票,開始下一趟</button></div>':"";
+ $("trip").textContent="第 "+(S.tickets.length+1)+" 趟・"+CUR_ROUTE.title;const bpR=$("bp-route"),bpF=$("bp-flight");if(bpR)bpR.textContent=CUR_RI===2?"KHH → OKA → SDJ":"KHH → "+CUR_ROUTE.code;if(bpF)bpF.textContent="YL-"+String(S.tickets.length+1).padStart(3,"0");updateSky(TOT?k/TOT:0);
+ $("nxt").textContent=n?"下一站:"+n.e+n.n+"(再 "+(n.k-k)+" 公里)・獎勵:"+S.rw[ni-1]:"🎉 已抵達"+CUR_ROUTE.dest+"!";
+ $("tkban").innerHTML=pend?'<div class="card tkc"><b>🎫 單程機票完成!</b><div class="sub">'+CUR_ROUTE.out+' ✅<br>'+CUR_ROUTE.back+' 🎁 回程機票送給宇樂</div><button class="btn" id="coll">收藏來回機票,開始下一趟</button></div>':"";
  if(pend)$("coll").onclick=collect;
 
  /* 找出最近一筆可撤銷紀錄 & 今天尚未補救的扣分紀錄 */
@@ -2865,8 +2894,9 @@ function render(){
  const qg=S.good.slice(0,3).map((g,i)=>'<button class="gb" data-qg="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>");
  const qb=S.bad.slice(0,1).map((g,i)=>'<button class="gb r" data-qb="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>");
  $("qact").innerHTML=qg.concat(qb).join("");
- document.querySelectorAll("[data-qg]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.qg];change(g.k,g.e+g.n)});
- document.querySelectorAll("[data-qb]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.qb];change(-g.k,g.e+g.n)});
+ document.querySelectorAll("[data-qg]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.qg];change(g.k,g.e+g.n,{src:"beh"})});
+ document.querySelectorAll("[data-qb]").forEach(b=>b.onclick=()=>deduct(S.bad[+b.dataset.qb],b));
+ dailyMissionUpdate();
  const td=S.log.filter(l=>l.d===today()),sum=td.reduce((a,l)=>a+(l.type==="km"&&!isAdj(l)?l.k:0),0);
  const dGoal=60,dPct=Math.max(0,Math.min(100,Math.round(sum/dGoal*100)));
  $("dbar").style.width=dPct+"%";
@@ -2966,13 +2996,13 @@ function render(){
  const yr=today().slice(0,4);
  $("tsum2").textContent="庫存 "+S.tickets.filter(t=>!t.u).length+" 張來回機票・"+yr+" 年已收藏 "+S.tickets.filter(t=>(t.d||"").slice(0,4)===yr).length+" 張(目標約 4 張)";
  const vis=S.tickets.map((t,i)=>({t,i})).filter(o=>!o.t.v);
- $("tlist").innerHTML=vis.length?vis.map(o=>{const t=o.t,i=o.i;return '<div class="tk"><div><b>第 '+(i+1)+' 趟來回</b><div class="sub">小港 ⇄ 成田・收藏 '+esc((t.d||"").slice(5))+"</div></div>"+(t.u?'<span class="sub">已出發 '+esc(t.u.slice(5))+'</span> <button class="gb" data-v="'+i+'">註銷</button>':'<button class="gb" data-t="'+i+'">出發使用</button>')+"</div>"}).join(""):'<div class="sub">還沒有庫存機票。單程滿 '+TOT+" 公里就送回程機票!</div>";
+ $("tlist").innerHTML=vis.length?vis.map(o=>{const t=o.t,i=o.i;return '<div class="tk"><div><b>第 '+(i+1)+' 趟來回</b><div class="sub">'+esc(t.routeName||ticketRoute(t,i).ticket)+'・收藏 '+esc((t.d||"").slice(5))+"</div></div>"+(t.u?'<span class="sub">已出發 '+esc(t.u.slice(5))+'</span> <button class="gb" data-v="'+i+'">註銷</button>':'<button class="gb" data-t="'+i+'">出發使用</button>')+"</div>"}).join(""):'<div class="sub">還沒有庫存機票。單程滿 '+TOT+" 公里就送回程機票!</div>";
  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(b.dataset.c){const i=+b.dataset.v;txn(q=>{if(!q.tickets[i]||!q.tickets[i].u||q.tickets[i].v)return null;q.tickets[i].v=today();return{res:1,log:[{t:"🗑️註銷已使用的第 "+(i+1)+" 趟機票",k:0,type:"ticket"}]}})}else{b.dataset.c=1;b.textContent="再按確認";setTimeout(()=>{delete b.dataset.c;b.textContent="註銷"},3000)}});
  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(b.dataset.c){const i=+b.dataset.t;txn(q=>{if(!q.tickets[i]||q.tickets[i].u)return null;q.tickets[i].u=today();return{res:1,log:[{t:"✈️使用第 "+(i+1)+" 趟機票出發",k:0,type:"ticket"}]}})}else{b.dataset.c=1;b.textContent="再按確認";setTimeout(()=>{delete b.dataset.c;b.textContent="出發使用"},3000)}});
  $("gd").innerHTML=S.good.map((g,i)=>'<button class="gb" data-g="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" +"+g.k+"</button>").join("");
  $("bd").innerHTML=S.bad.map((g,i)=>'<button class="gb r" data-b="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>").join("");
- document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.g];change(g.k,g.e+g.n)});
- document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const g=S.bad[+b.dataset.b];change(-g.k,g.e+g.n)});
+ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.g];change(g.k,g.e+g.n,{src:"beh"})});
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>deduct(S.bad[+b.dataset.b],b));
  const snaps=S.log.filter(l=>l.type==="settings"&&l.snap).slice(0,3);
  if($("setbak")){
   $("setbak").innerHTML=snaps.length?snaps.map((l,idx)=>{
@@ -3010,8 +3040,8 @@ function render(){
   });
  }
 }
-$("ca").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(n,$("cm").value||"加哩程")};
-$("cs").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(-n,$("cm").value||"扣哩程")};
+$("ca").onclick=()=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)change(n,$("cm").value||"加哩程",{src:"beh"})};
+$("cs").onclick=e=>{const n=Math.abs(parseInt($("cn").value)||0);if(n)deduct({e:"",n:$("cm").value||"扣哩程",k:n},e.currentTarget)};
 $("setkb").onclick=async()=>{const v=parseInt($("setk").value);if(isNaN(v)||v<0||v>TOT){pop("⚠️","數值錯誤","請輸入 0 到 "+TOT+" 之間的公里數");return}
  const r=await txn(q=>{q.km=v;return{res:v,log:[{t:"🔧校準總哩程為 "+v+" 公里",k:0,type:"adjust"}]}});
  if(r!==null){cur=v;$("setk").value="";pop("✅","總哩程已校準","已直接設定為 "+v+" 公里，今日表現與聖誕卡車進度不受影響！")}};
@@ -3081,6 +3111,48 @@ $("recapok").onclick=()=>{
 };
 
 /* ---------- 5合1擬真駕駛艙遊戲（開飛機／鐵達尼／消防水砲／吊車卡車／聽力火箭） ---------- */
+
+/* ===== v24 駕駛艙共同升級：倒數/星級/震動/難度/專屬回饋 ===== */
+let gTimers=[];
+function gLater(fn,ms){const t=setTimeout(fn,ms);gTimers.push(t);return t}
+function gClearTimers(){gTimers.forEach(clearTimeout);gTimers=[]}
+function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function starsFor(mistakes){return mistakes<=0?3:(mistakes<=2?2:1)}
+function diffFactor(mode){try{const d=JSON.parse(localStorage.getItem("yule_game_diff_"+mode)||"{}");
+ if((d.streak3||0)>=2)return .85;if(d.lastStars===1)return 1.15;return 1}catch(e){return 1}}
+function recordStars(mode,stars){try{
+ const bk="yule_game_best_"+mode,best=Math.max(stars,+(localStorage.getItem(bk)||0));
+ localStorage.setItem(bk,best);
+ const dk="yule_game_diff_"+mode,d=JSON.parse(localStorage.getItem(dk)||"{}");
+ d.streak3=stars===3?(d.streak3||0)+1:0;d.lastStars=stars;
+ localStorage.setItem(dk,JSON.stringify(d));}catch(e){}
+ bestStarsUI()}
+function bestStarsUI(){document.querySelectorAll("#modesw button").forEach(b=>{
+ let el=b.querySelector(".gbest");if(!el){el=document.createElement("span");el.className="gbest";b.appendChild(el)}
+ let best=0;try{best=+(localStorage.getItem("yule_game_best_"+b.dataset.gm)||0)}catch(e){}
+ el.textContent=best?"⭐".repeat(best):""})}
+function gfx(emoji,top){try{const el=document.createElement("span");el.className="gfx";el.textContent=emoji;
+ el.style.left="6%";el.style.top=(top||18)+"%";$("cpbox").appendChild(el);gLater(()=>el.remove(),1700)}catch(e){}}
+function gPopShow(emoji){const el=$("gpop");if(!el)return;el.textContent=emoji;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");gLater(()=>el.classList.remove("on"),2300)}
+function gameMistake(){g.mistakes=(g.mistakes||0)+1;vib(40);
+ const box=g.mode==="rocket"?$("horbox"):$("cpbox");
+ box.classList.remove(g.mode==="rocket"?"rshake":"shake");void box.offsetWidth;
+ box.classList.add(g.mode==="rocket"?"rshake":"shake");
+ gLater(()=>box.classList.remove("shake","rshake"),550)}
+function stageFx(m){vib([30,40,30]);confetti(14);
+ if(m==="plane")gfx(g.n%2?"🐦":"☁️",14);
+ else if(m==="ship")gfx("🕊️",12);
+ else if(m==="fire")gfx("💨",16);
+ else if(m==="truck"){gfx("📦",20);if(g.n>=3){beep(880,.08);gLater(()=>beep(880,.08),220);gLater(()=>beep(1174,.12),440)}}
+ else if(m==="rocket"){gfx("✨",10);const f=$("d-rflame");if(f)f.style.transform="scale("+(1+g.n*.28)+")"}}
+function gameCountdown(cb){const ov=$("gcount");if(!ov){cb();return}
+ g.counting=true;ov.classList.add("on");let n=3,done=false;
+ const fin=()=>{if(done)return;done=true;g.counting=false;ov.classList.remove("on");ov.onclick=null;cb()};
+ ov.onclick=fin;
+ const step=()=>{if(done)return;if(n<=0){fin();return}
+  ov.innerHTML="<span>"+n+"</span>";beep(n===1?880:520,.12);vib(25);n--;gLater(step,600)};
+ step()}
+
 const GAME_DEFS={
  plane:{
   cls:"",horCls:"",title:"🧑‍✈️ 華航 A321neo 駕駛艙",spdLbl:"速度 SPD",altLbl:"高度 ALT",
@@ -3149,7 +3221,7 @@ const GAME_DEFS={
  }
 };
 
-const randRed=()=>3500+Math.floor(Math.random()*5000);
+const randRed=()=>Math.round((3500+Math.random()*5000)*diffFactor(g.mode));
 const randGreen=()=>6000+Math.floor(Math.random()*4000);
 
 // Game state variables initialized at top of script
@@ -3157,7 +3229,7 @@ const randGreen=()=>6000+Math.floor(Math.random()*4000);
 function curDef(){return GAME_DEFS[g.mode]||GAME_DEFS.plane}
 
 function switchGameMode(mode){
- if(g.on)stopGame();
+ if(g.on||g.counting)stopGame();
  g.mode=mode;
  const d=curDef();
  document.querySelectorAll("#modesw button").forEach(b=>{
@@ -3181,6 +3253,7 @@ function switchGameMode(mode){
  camP.set(0,0,0);
 }
 document.querySelectorAll("#modesw button").forEach(b=>b.onclick=()=>switchGameMode(b.dataset.gm));
+bestStarsUI();
 
 function setThrUI(pct){
  thrPct=Math.max(0,Math.min(1,pct));
@@ -3214,17 +3287,20 @@ function resetRed(msg){
  if(msg)updTower("stop",msg);
 }
 function stopGame(){
- clearInterval(g.t);g.on=false;g.ok=false;waterHold=false;waterPress=0;fireProgress=0;steerDir=0;setThrUI(0);engineStop();applySky();
+ clearInterval(g.t);gClearTimers();g.counting=false;const gc=$("gcount");if(gc)gc.classList.remove("on");$("cpbox").classList.remove("playing");g.on=false;g.ok=false;waterHold=false;waterPress=0;fireProgress=0;steerDir=0;setThrUI(0);engineStop();applySky();
  $("gstart").style.display="block";$("gctrl").style.display="none";
 }
 
 async function finishMiniGame(){
  const d=curDef();
- clearInterval(g.t);g.on=false;waterHold=false;
+ clearInterval(g.t);g.on=false;waterHold=false;$("cpbox").classList.remove("playing");
+ const stars=starsFor(g.mistakes||0),starsTxt="⭐".repeat(stars)+(stars===3?" 完美耐心，滿星！":(stars===2?" 很棒，再穩一點就滿星！":" 完成任務就是厲害！"));
+ recordStars(g.mode,stars);vib([60,50,60]);confetti(60);
+ if(g.mode==="fire")gPopShow("🐱");else if(g.mode==="rocket")gPopShow("🌙🚩");else if(g.mode==="ship")gPopShow("🎆");else if(g.mode==="truck")gPopShow("🏁");else gPopShow("🛬");
  if(g.mode==="ship")shipHorn();else chime();
  engineStop();
  if(g.mode==="rocket")startStarCatch();
- updTower("go","🎉 "+d.stages[4].name+"！");
+ updTower("go","🎉 "+d.stages[4].name+"！"+starsTxt);
  speak(d.stages[4].voice);
  $("gstart").textContent=d.againTxt;
  $("gstart").style.display="block";$("gctrl").style.display="none";
@@ -3233,16 +3309,16 @@ async function finishMiniGame(){
  if(!r)return;
  if(r.full)updTower("","先去「飛行」頁收藏來回機票喔！");
  else if(r.max){updTower("","今天的 3 趟駕駛任務完成囉，明天再開！");burst(V.position)}
- else{updTower("go","任務成功！+10 公里 🎉（今日 "+r.n+"/3 趟）");fx(r.old,r.nk)}
+ else{updTower("go","任務成功！+10 公里 🎉（今日 "+r.n+"/3 趟）"+starsTxt);fx(r.old,r.nk)}
 }
 
-$("gstart").onclick=()=>{
+function startGameNow(){
  ensureAudio();
  const m=g.mode;
  if(m==="ship"){shipHorn()}else{chime();if(m==="plane"){setChase(true);spawnTireSmoke()}}
  camP.set(0,0,0);
  engineStart();
- g.on=true;g.n=0;ringX=(Math.random()-.5)*4;ringDist=(m==="ship")?34:24;
+ g.on=true;g.n=0;g.mistakes=0;g.hot=false;$("cpbox").classList.add("playing");ringX=(Math.random()-.5)*4;ringDist=(m==="ship")?34:24;
  craneX=(Math.random()-.5)*3;waterPress=0;fireProgress=0;waterHold=false;
  if(m==="ship"){iceDists[0]=18;iceDists[1]=28;iceDists[2]=38}
  $("gstart").style.display="none";$("gctrl").style.display="grid";
@@ -3262,16 +3338,20 @@ $("gstart").onclick=()=>{
    $("plvl").style.height=waterPress+"%";
    $("pneedle").style.bottom=waterPress+"%";
    setThrUI(waterPress/100);
+   const fl=$("d-flame");if(fl){const sc=Math.max(.25,1-((g.n*20+fireProgress)/100)*.75);fl.setAttribute("transform","translate(58,54) scale("+sc+")")}
+   const jt=$("d-jet");if(jt)jt.setAttribute("opacity",(waterPress>=42&&waterPress<=80)?"1":(waterHold?".45":"0"));
+   if(waterPress<=80)g.hot=false;
    if(waterPress>=42&&waterPress<=80){
     fireProgress=Math.min(100,fireProgress+4.5);
     updTower("go","💦 水壓剛剛好！滅火進度 "+Math.round(fireProgress)+"%（繼續穩住）");
     if(fireProgress>=100){
-     fireProgress=0;g.n++;
+     fireProgress=0;g.n++;stageFx("fire");
      const fp=fireTargetGrp.position.clone();fp.y+=1.5;burst(fp,30);beep(560+g.n*80,.18);
      if(g.n>=5){finishMiniGame()}
      else{updTower("go","✅ "+curDef().stages[g.n-1].name+"！繼續滅下一處");speak(curDef().stages[g.n-1].voice)}
     }
    }else if(waterPress>80){
+    if(!g.hot){g.hot=true;gameMistake()}
     updTower("warn","🔴 水壓太強水帶甩動了！手指稍微放開一點點～");
    }else if(waterHold){
     updTower("","🔵 水壓正在上升中，繼續按住進入綠色區間…");
@@ -3307,12 +3387,13 @@ $("gstart").onclick=()=>{
     speak(m==="rocket"?"點火發射！請慢慢推桿":(m==="ship"?"綠燈了，請慢慢推傳令鐘":"綠燈了，請慢慢推油門"));
    }
   }else if(g.ok&&!thrDrag&&now-g.greenAt>=g.greenWait){
-   beep(300,.15);
+   beep(300,.15);gameMistake();
    resetRed(m==="rocket"?"🔴 錯過發射窗口，重新進入聽力倒數…":"🔴 信號轉紅燈囉，請再耐心等一下…");
    speak("變成紅燈囉，請再等一下");
   }
  },200);
-};
+}
+$("gstart").onclick=()=>{ensureAudio();if(g.on||g.counting)return;gameCountdown(startGameNow)};
 
 /* 消防水砲按住噴水事件 */
 const pbtn=$("pbtn");
@@ -3322,8 +3403,8 @@ pbtn.addEventListener("pointerdown",e=>{e.preventDefault();if(g.on&&g.mode==="fi
 /* 左右方向按鈕（同時支援飛機、船、卡車吊車左右對位） */
 function bindSteer(id,dir){
  const el=$(id);
- const on=e=>{e.preventDefault();steerDir=dir;el.classList.add("on");if(g.on&&g.mode==="truck")craneX=Math.max(-3.2,Math.min(3.2,craneX+dir*.45))};
- const off=()=>{if(steerDir===dir)steerDir=0;el.classList.remove("on")};
+ const on=e=>{e.preventDefault();steerDir=dir;el.classList.add("on");const hm=$("d-helm");if(hm)hm.setAttribute("transform","translate(42,42) rotate("+(dir*35)+")");if(g.on&&g.mode==="truck")craneX=Math.max(-3.2,Math.min(3.2,craneX+dir*.45))};
+ const off=()=>{if(steerDir===dir)steerDir=0;el.classList.remove("on");const hm=$("d-helm");if(hm)hm.setAttribute("transform","translate(42,42) rotate(0)")};
  el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);
  el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off);
 }
@@ -3337,7 +3418,7 @@ thrEl.addEventListener("pointerdown",e=>{
  thrEl.setPointerCapture(e.pointerId);
  if(!g.ok){
   $("gtow").classList.remove("shake");void $("gtow").offsetWidth;$("gtow").classList.add("shake");
-  beep(200,.3,"sawtooth");
+  beep(200,.3,"sawtooth");gameMistake();
   const errTxt=m==="rocket"?"🔴 還沒喊「點火發射」喔！用耳朵聽清楚再推～":"🔴 現在是紅燈喔！要重新耐心等綠燈再推～";
   resetRed(errTxt);
   speak(m==="rocket"?"還沒喊點火發射喔，請用耳朵聽清楚再推":"現在是紅燈，請再等一下喔");
@@ -3355,12 +3436,12 @@ thrEl.addEventListener("pointermove",async e=>{
   const elapsed=Date.now()-thrStartT;
   if(elapsed<750){
    $("gtow").classList.remove("shake");void $("gtow").offsetWidth;$("gtow").classList.add("shake");
-   beep(240,.25,"sawtooth");setThrUI(0);g.greenAt=Date.now();
+   beep(240,.25,"sawtooth");gameMistake();setThrUI(0);g.greenAt=Date.now();
    updTower("warn","🟡 推太快囉！請慢慢往上推～");
    speak("推太快囉，請慢慢推");
    return;
   }
-  g.n++;ringDist=2;
+  g.n++;ringDist=2;stageFx(m);
   if(m==="ship"){
    shipHornAnim=1;shipSurge=1;
    const gp=seaGate.position.clone();gp.y+=1.5;burst(gp,36);
@@ -3571,7 +3652,7 @@ $("drcmd").onclick=async()=>{
 
 /* ---------- 機長升級、護照入境章、日本探索卡 ---------- */
 const RANKS=[[0,"見習飛行員","🧒"],[500,"副機長","🧑‍✈️"],[1200,"資深副機長","🎖️"],[2450,"機長","👨‍✈️"],[4900,"資深機長","⭐"],[9800,"王牌機長","🏆"]];
-const DISC=[["🗻","富士山","日本最高的山，有 3776 公尺高，冬天山頂會戴白帽子。"],["🚄","新幹線","像子彈一樣快的火車，鼻子尖尖的。"],["🍣","壽司","小小的飯糰上面放著魚，日本人用手拿著吃。"],["🍜","拉麵","熱熱的麵湯，吃的時候可以呼嚕呼嚕出聲音。"],["🦌","奈良小鹿","奈良公園的小鹿會對你點頭鞠躬，等著吃鹿餅乾。"],["🐕","柴犬","捲捲尾巴的小狗，是日本很有名的狗狗。"],["🌸","櫻花","春天到了，粉紅色的花瓣像下雨一樣飄下來。"],["⛩️","鳥居","紅色的大門，是神社的入口。"],["🍡","糰子","三顆圓圓的麻糬串在一起，甜甜的。"],["🐙","章魚燒","圓圓的小球，裡面藏著一塊章魚，熱熱的。"],["🥷","忍者","穿黑衣服，輕輕走路不發出聲音的英雄。"],["🏯","城堡","日本的城堡有彎彎的屋頂，姬路城像白鷺鷥。"],["🐒","泡湯的猴子","冬天雪猴會泡在溫泉裡取暖，好舒服。"],["🍙","飯糰","三角形的飯糰，裡面可以包梅子或鮭魚。"],["🎏","鯉魚旗","五月的時候，鯉魚旗在天空裡游泳。"],["🚃","山手線電車","繞著東京轉一圈的綠色電車。"],["🗼","東京鐵塔","紅白相間的高塔，晚上會亮燈。"],["🦀","螃蟹","北海道的大螃蟹，有很長很長的腳。"],["🍵","抹茶","綠綠的茶粉，做成冰淇淋也很好吃。"],["🎐","風鈴","風一吹，叮叮噹噹，夏天的聲音。"],["🐼","熊貓","上野動物園有可愛的熊貓在吃竹子。"],["✈️","成田機場","飛機降落的地方，歡迎來到日本！"],["🎰","扭蛋","投一個硬幣，轉出一個驚喜小玩具。"],["🍧","刨冰","夏天的冰山，淋上甜甜的糖漿。"],["🦊","稻荷狐狸","神社裡的白狐狸，嘴巴咬著小鑰匙。"],["❄️","雪祭","北海道的雪雕又大又漂亮。"],["🐟","鯛魚燒","魚形狀的小蛋糕，裡面包著紅豆。"],["🎆","煙火大會","夏天夜晚，天空開出大大的花。"],["🎎","日本娃娃","小朋友節日會擺出漂亮的娃娃。"],["🏔️","日本阿爾卑斯","高高的雪山，空氣好乾淨。"]];
+const DISC=[["🗻","富士山","日本最高的山，有 3776 公尺高，冬天山頂會戴白帽子。"],["🚄","新幹線","像子彈一樣快的火車，鼻子尖尖的。"],["🍣","壽司","小小的飯糰上面放著魚，日本人用手拿著吃。"],["🍜","拉麵","熱熱的麵湯，吃的時候可以呼嚕呼嚕出聲音。"],["🦌","奈良小鹿","奈良公園的小鹿會對你點頭鞠躬，等著吃鹿餅乾。"],["🐕","柴犬","捲捲尾巴的小狗，是日本很有名的狗狗。"],["🌸","櫻花","春天到了，粉紅色的花瓣像下雨一樣飄下來。"],["⛩️","鳥居","紅色的大門，是神社的入口。"],["🍡","糰子","三顆圓圓的麻糬串在一起，甜甜的。"],["🐙","章魚燒","圓圓的小球，裡面藏著一塊章魚，熱熱的。"],["🥷","忍者","穿黑衣服，輕輕走路不發出聲音的英雄。"],["🏯","城堡","日本的城堡有彎彎的屋頂，姬路城像白鷺鷥。"],["🐒","泡湯的猴子","冬天雪猴會泡在溫泉裡取暖，好舒服。"],["🍙","飯糰","三角形的飯糰，裡面可以包梅子或鮭魚。"],["🎏","鯉魚旗","五月的時候，鯉魚旗在天空裡游泳。"],["🚃","山手線電車","繞著東京轉一圈的綠色電車。"],["🗼","東京鐵塔","紅白相間的高塔，晚上會亮燈。"],["🦀","螃蟹","北海道的大螃蟹，有很長很長的腳。"],["🍵","抹茶","綠綠的茶粉，做成冰淇淋也很好吃。"],["🎐","風鈴","風一吹，叮叮噹噹，夏天的聲音。"],["🐼","熊貓","上野動物園有可愛的熊貓在吃竹子。"],["✈️","日本的機場","飛機降落的地方，歡迎來到日本！"],["🎰","扭蛋","投一個硬幣，轉出一個驚喜小玩具。"],["🍧","刨冰","夏天的冰山，淋上甜甜的糖漿。"],["🦊","稻荷狐狸","神社裡的白狐狸，嘴巴咬著小鑰匙。"],["❄️","雪祭","北海道的雪雕又大又漂亮。"],["🐟","鯛魚燒","魚形狀的小蛋糕，裡面包著紅豆。"],["🎆","煙火大會","夏天夜晚，天空開出大大的花。"],["🎎","日本娃娃","小朋友節日會擺出漂亮的娃娃。"],["🏔️","日本阿爾卑斯","高高的雪山，空氣好乾淨。"]];
 const TRIP_LIV=["std","magpie","sakura","nightfury","fuji","pika"];
 let livTrip=null;
 function journeyUpdate(){
@@ -3586,17 +3667,18 @@ function journeyUpdate(){
   }
   livTrip=trip;
  }
- const L=S.tickets.length*TOT+S.km;
+ const L=cumKm(S.tickets,S.km);
  let ri=0;RANKS.forEach((r,i)=>{if(L>=r[0])ri=i});
  const R=RANKS[ri],N=RANKS[ri+1];
  $("rankcard").innerHTML='<div style="font-size:46px;line-height:1">'+R[2]+'</div><b style="font-size:20px">宇樂 '+R[1]+'</b><div class="sub">累計飛行 '+L+' 公里</div>'
   +(N?'<div style="height:8px;border-radius:6px;background:rgba(127,127,127,.25);margin:8px 0 4px;overflow:hidden"><div style="height:100%;width:'+Math.round((L-R[0])/(N[0]-R[0])*100)+'%;background:#22c55e"></div></div><div class="sub">再 '+(N[0]-L)+' 公里升級「'+N[1]+'」</div>':'<div class="sub" style="color:var(--ok);font-weight:700">已經是最高等級！</div>');
- const st=S.tickets.map((t,i)=>'<div style="display:inline-block;border:2px solid #dc2626;color:#dc2626;border-radius:10px;padding:4px 10px;margin:4px;transform:rotate('+(i%2?4:-4)+'deg);font-weight:700;font-size:13px;line-height:1.4">🇯🇵 成田 入境<br>第 '+(i+1)+' 趟・'+esc((t.d||"").slice(5))+'</div>').join("");
- $("passcard").innerHTML='<b>🛂 宇樂的護照</b><div class="sub">每飛到成田一次，就蓋一個入境章</div><div style="margin-top:6px">'+(st||'<div class="sub">還沒有入境章，快飛到成田吧！</div>')+'</div>'+(S.km<TOT?'<div class="sub" style="margin-top:6px">第 '+(S.tickets.length+1)+' 趟：再 '+(TOT-S.km)+' 公里就能蓋章</div>':'');
+ const st=S.tickets.map((t,i)=>'<div class="stamp stamp'+routeIdxOf(i)+'">🇯🇵 '+ticketRoute(t,i).dest+' 入境<br>第 '+(i+1)+' 趟・'+esc((t.d||"").slice(5))+'</div>').join("");
+ $("passcard").innerHTML='<b>🛂 宇樂的護照</b><div class="sub">每飛到目的地一次，就蓋一個入境章</div><div style="margin-top:6px">'+(st||'<div class="sub">還沒有入境章，快飛到'+CUR_ROUTE.dest+'吧！</div>')+'</div>'+(S.km<TOT?'<div class="sub" style="margin-top:6px">第 '+(S.tickets.length+1)+' 趟：再 '+(TOT-S.km)+' 公里就能蓋章</div>':'');
  const u=Math.min(DISC.length,Math.floor(L/100));
  $("disccard").innerHTML='<b>🎴 日本探索卡（'+u+' / '+DISC.length+'）</b><div class="sub">每飛 100 公里解鎖一張，點卡片看小知識</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px">'
   +DISC.map((d,i)=>i<u?'<button data-dc="'+i+'" style="font-size:26px;padding:6px 0;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:rgba(250,204,21,.15)">'+d[0]+'</button>':'<div style="font-size:22px;padding:8px 0;border-radius:10px;border:1px dashed rgba(127,127,127,.4);opacity:.45;text-align:center">❓</div>').join("")+'</div>';
  document.querySelectorAll("[data-dc]").forEach(b=>b.onclick=()=>{const d=DISC[+b.dataset.dc];pop(d[0],d[1],d[2]);speak(d[1]+"。"+d[2],true)});
+ renderRouteCards();
 }
 
 /* ---------- v4：每日驚喜箱、全家任務、真實天氣、自動調難度 ---------- */
@@ -3642,15 +3724,15 @@ function applyWx(){
 }
 async function loadWeather(){
  try{
-  const P=[["小港",22.57,120.35],["成田",35.77,140.39]];
+  const P=[["小港",22.57,120.35],CUR_ROUTE.wx];
   const R=await Promise.all(P.map(p=>fetch("https://api.open-meteo.com/v1/forecast?latitude="+p[1]+"&longitude="+p[2]+"&current_weather=true").then(r=>r.json())));
   const t=R.map((r,i)=>{const w=r.current_weather,m=WMO(w.weathercode);return{n:P[i][0],e:m[0],w:m[1],c:Math.round(w.temperature)}});
   wxData=t.map((x,i)=>({n:x.n,code:R[i].current_weather.weathercode,w:x.w}));
   $("wxcard").style.display="block";
-  $("wxcard").innerHTML='<b>🌦️ 真實天氣</b><div style="display:flex;justify-content:space-around;margin-top:6px">'+t.map(x=>'<div><div style="font-size:30px">'+x.e+'</div><div>'+x.n+' '+x.c+'°C</div><div class="sub">'+x.w+'</div></div>').join("")+'</div><div class="sub" style="margin-top:6px">宇樂現在飛在'+(S.km<TOT/2?"小港":"成田")+'附近，天空會跟著那裡的天氣（下雨、下雪）變化。</div><div class="sub" style="margin-top:4px">'+(t[1].c<=12?"成田比較冷，到那裡要穿外套喔！":"成田的天氣還不錯，期待出發！")+'</div>';
+  $("wxcard").innerHTML='<b>🌦️ 真實天氣</b><div style="display:flex;justify-content:space-around;margin-top:6px">'+t.map(x=>'<div><div style="font-size:30px">'+x.e+'</div><div>'+x.n+' '+x.c+'°C</div><div class="sub">'+x.w+'</div></div>').join("")+'</div><div class="sub" style="margin-top:6px">宇樂現在飛在'+(S.km<TOT/2?"小港":CUR_ROUTE.dest)+'附近，天空會跟著那裡的天氣（下雨、下雪）變化。</div><div class="sub" style="margin-top:4px">'+(t[1].c<=12?CUR_ROUTE.dest+"比較冷，到那裡要穿外套喔！":CUR_ROUTE.dest+"的天氣還不錯，期待出發！")+'</div>';
  }catch(e){$("wxcard").style.display="none"}
 }
-loadWeather();setInterval(loadWeather,30*60*1000);
+globalThis.__wxReady=true;loadWeather();setInterval(loadWeather,30*60*1000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
 
 /* v5：數魚（數量概念，範圍依表現自動調整） */
@@ -3870,7 +3952,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(lowPower?.001:.82);
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v18・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v24・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -3941,11 +4023,16 @@ $("wkcopy").onclick=async()=>{
  const top=arr=>{const c={};arr.forEach(l=>{const k=(l.t||"").replace(/^🩹補救：/,"");c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]+"("+x[1]+"次)").join("、")||"無"};
  const pr=live.filter(l=>/^(🐉|🚗)/.test(l.t||"")&&l.type==="km");
  const selfs=live.filter(l=>l.type==="self").map(l=>(l.d||"").slice(5)+" "+(l.t||"").replace("🌙睡前自評：","")).join("、")||"無";
+ const calmWk=live.filter(l=>l.type==="calm"),emoMap={},ctxMap={};
+ calmWk.forEach(l=>{if(l.emo)emoMap[l.emo]=(emoMap[l.emo]||0)+1});
+ beh.filter(l=>l.k<0&&l.ctx).forEach(l=>{ctxMap[l.ctx]=(ctxMap[l.ctx]||0)+1});
  const txt=["【宇樂本週行為摘要】"+dstr(new Date(wk)).slice(5)+" ~ "+today().slice(5),
   "加分 +"+P(()=>true)+"（在校 +"+P(l=>placeOf(l)==="school")+"、在家 +"+P(l=>placeOf(l)==="home")+"）",
   "扣分 −"+N(()=>true)+"（在校 −"+N(l=>placeOf(l)==="school")+"、在家 −"+N(l=>placeOf(l)==="home")+"）",
   "常做到的好行為："+top(beh.filter(l=>l.k>0)),"常被提醒的行為："+top(beh.filter(l=>l.k<0)),
   "馴龍學院／飛天跑車練習：深呼吸 "+cnt(pr,/深呼吸/)+"、龍的語言 "+cnt(pr,/龍的語言/)+"、飛行指令 "+cnt(pr,/飛行指令/)+"、數魚 "+cnt(pr,/數魚/)+"、停看翻 "+cnt(pr,/停看翻/)+"、冷靜緩降 "+cnt(pr,/冷靜緩降/)+"、輪流駕駛 "+cnt(pr,/輪流駕駛/)+"、交通安全 "+cnt(pr,/交通安全/)+" 次",
+  "冷靜模式："+calmWk.length+" 次"+(calmWk.length?"（"+Object.entries(emoMap).map(x=>x[0]+" "+x[1]).join("、")+"）":""),
+  "扣分情境："+(Object.keys(ctxMap).length?Object.entries(ctxMap).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+" "+x[1]+"次").join("、"):"無標籤紀錄"),
   "睡前自評："+selfs].join("\n");
  try{await navigator.clipboard.writeText(txt);pop("📋","已複製","可以直接貼到 LINE 給治療師或老師")}catch(e){prompt("請全選複製以下文字",txt)}
 };
@@ -4009,9 +4096,9 @@ $("abcgo").onclick=async()=>{
  await dragonReward("字母學院練習（答錯 "+miss+" 次"+(wrong.size?"；答錯字母："+[...wrong].join("、"):"")+"）");
 };
 /* 🧳 日本行前準備（爸媽用；所有人同步） */
-const TRIP_DEF=["辦好宇樂的護照","學會 5 句日語（你好、謝謝、請、對不起、好吃）","一起整理宇樂的小行李箱","查看成田機場那天的天氣","一起選一個想去的地方"];
+const tripDef=()=>["辦好宇樂的護照","學會 5 句日語（你好、謝謝、請、對不起、好吃）","一起整理宇樂的小行李箱","查看"+CUR_ROUTE.destFull+"那天的天氣","一起選一個想去的地方"];
 function tripUpdate(){
- const items=(S.trip&&Array.isArray(S.trip.items)&&S.trip.items.length)?S.trip.items:TRIP_DEF,done=(S.trip&&S.trip.done)||{};
+ const items=(S.trip&&Array.isArray(S.trip.items)&&S.trip.items.length)?S.trip.items:tripDef(),done=(S.trip&&S.trip.done)||{};
  const n=items.filter(x=>done[x]).length;
  $("tripcard").innerHTML='<b>🧳 日本行前準備（'+n+' / '+items.length+'）</b><div class="sub">爸媽和宇樂一起完成，打勾後大家的手機都會同步</div>'
   +items.map(x=>'<button class="chk'+(done[x]?" on":"")+'" data-trip="'+esc(x)+'">'+(done[x]?"✅ ":"⬜ ")+esc(x)+'</button>').join("")
@@ -4037,7 +4124,7 @@ $("restf").onchange=async e=>{
  try{
   const d=JSON.parse(await f.text());
   if(d.app!=="宇樂飛行"||!d.state)throw new Error("這不是宇樂飛行的備份檔");
-  const st=d.state,km=Math.max(0,Math.min(TOT,+st.km||0));
+  const st=d.state,km=Math.max(0,Math.min(ROUTES[routeIdxOf((st.tickets||[]).length)].tot,+st.km||0));
   const msg="備份時間："+(d.exportedAt||"").slice(0,16).replace("T"," ")+"\n備份的公里："+km+"（目前 "+S.km+"）\n備份的機票："+(st.tickets||[]).length+" 張（目前 "+S.tickets.length+" 張）\n\n還原會取代目前的公里、機票與加扣分條件，無法復原。\n要還原請輸入「還原」兩個字：";
   if(prompt(msg)!=="還原")return;
   await setDoc(doc(db,"state","main"),{km,tickets:st.tickets||[],gd:st.gd||{d:"",n:0}});
@@ -4071,7 +4158,7 @@ function setSub(g,scrollId){
  subTab=g;try{localStorage.setItem("yule_sub",g)}catch(e){}
  document.querySelectorAll(".grp").forEach(x=>x.classList.toggle("on",x.dataset.grp===g));
  document.querySelectorAll("#subnav button").forEach(b=>b.classList.toggle("on",b.dataset.sub===g));
- if(scrollId)setTimeout(()=>{const el=$(scrollId);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+ if(scrollId){const mw=$("morewrap");if(mw&&mw.contains($(scrollId))){mw.style.display="";const mb=$("morebtn");if(mb)mb.textContent="🎪 收起更多學院與收藏"}setTimeout(()=>{const el=$(scrollId);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},60)}
 }
 setSub(subTab);
 function todoUpdate(undoneSet){
@@ -4098,124 +4185,172 @@ function todoUpdate(undoneSet){
  const sb=document.querySelector('#subnav [data-sub="today"]');if(sb)sb.textContent="🏠 今日"+(n<R.length?"・"+(R.length-n):" ✓");
 }
 
-cfg();render();setTimeout(resize,120);
-
-/* ===== v18.1 互動體驗、主題切換、駕駛艙次數與紀錄篩選強化 ===== */
-const _haptic = ms => { try { if (navigator.vibrate) navigator.vibrate(ms || 18); } catch (e) {} };
-document.addEventListener("pointerdown", e => {
-  if (e.target.closest(".gb, .btn, .chk, .ybtn, #tabs button, #subnav button, .lf-btn")) _haptic(15);
-}, { passive: true });
-
-// 手動深淺色切換按鈕
-(function initThemeToggle() {
-  const saved = localStorage.getItem("yule-theme");
-  if (saved === "light" || saved === "dark") {
-    document.documentElement.setAttribute("data-theme", saved);
-  }
-  const topbtns = document.getElementById("topbtns");
-  if (topbtns && !document.getElementById("themeBtn")) {
-    const b = document.createElement("button");
-    b.id = "themeBtn";
-    const getIcon = () => {
-      const t = document.documentElement.getAttribute("data-theme");
-      if (t === "dark") return "☀️ 日間";
-      if (t === "light") return "🌙 夜間";
-      return "🌗 主題";
-    };
-    b.textContent = getIcon();
-    b.title = "切換日間 / 夜間模式";
-    b.onclick = () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("yule-theme", next);
-      b.textContent = getIcon();
-    };
-    topbtns.appendChild(b);
-  }
+/* ===== v20~v22：手機版面 / 冷靜模式 / 新航線儀式 ===== */
+let toastTimer=null;
+function showToast(why,r){
+ const t=$("toast");$("toasttxt").textContent="已記錄："+(why||"")+" "+(r.real>0?"+":"")+r.real+" 公里";
+ t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),5000);
+ $("toastundo").onclick=()=>{t.classList.remove("on");change(-r.real,"↩️撤銷："+(why||""),{undoOf:r._ts||Date.now(),bypassFloor:true})};
+}
+function armBad(btn,fn){
+ if(btn.dataset.arm){delete btn.dataset.arm;btn.classList.remove("arm");fn();return}
+ btn.dataset.arm="1";const old=btn.innerHTML;btn.innerHTML="⚠️ 再按一次<br>確認扣分";btn.classList.add("arm");
+ setTimeout(()=>{if(btn.isConnected&&btn.dataset.arm){delete btn.dataset.arm;btn.innerHTML=old;btn.classList.remove("arm")}},3000);
+}
+const CTX_LIST=["🌙睡前","🎒上學前","🍚吃飯","🧸玩玩具","🚗外出","❓其他"];
+let ctxCb=null;
+function openCtx(cb){ctxCb=cb;$("ctxsheet").classList.add("on")}
+function closeCtx(v){$("ctxsheet").classList.remove("on");const cb=ctxCb;ctxCb=null;if(cb)cb(v)}
+$("ctxchips").innerHTML=CTX_LIST.map(c=>'<button data-ctx="'+c+'">'+c+'</button>').join("");
+document.querySelectorAll("[data-ctx]").forEach(b=>b.onclick=()=>closeCtx(b.dataset.ctx));
+$("ctxskip").onclick=()=>closeCtx(null);
+$("ctxx").onclick=()=>closeCtx(null);
+$("ctxsheet").addEventListener("click",e=>{if(e.target.id==="ctxsheet")closeCtx(null)});
+function deduct(item,btn,onConfirm){
+ if(!item)return;
+ armBad(btn,()=>{if(onConfirm)onConfirm();openCtx(ctx=>{const ex={src:"beh"};if(ctx)ex.ctx=ctx;change(-item.k,(item.e||"")+item.n,ex)})});
+}
+/* FAB 快速記錄 sheet */
+function openFab(){
+ $("fabgood").innerHTML=S.good.map((g,i)=>'<button class="gb" data-fg="'+i+'"><b>'+esc(g.e)+'</b>'+esc(g.n)+' +'+g.k+'</button>').join("");
+ $("fabbad").innerHTML=S.bad.map((g,i)=>'<button class="gb r" data-fb="'+i+'"><b>'+esc(g.e)+'</b>'+esc(g.n)+' −'+g.k+'</button>').join("");
+ document.querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{const g=S.good[+b.dataset.fg];$("fabsheet").classList.remove("on");change(g.k,g.e+g.n,{src:"beh"})});
+ document.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>deduct(S.bad[+b.dataset.fb],b,()=>$("fabsheet").classList.remove("on")));
+ $("fabsheet").classList.add("on");
+}
+$("fab").onclick=openFab;
+$("fabx").onclick=()=>$("fabsheet").classList.remove("on");
+$("fabsheet").addEventListener("click",e=>{if(e.target.id==="fabsheet")$("fabsheet").classList.remove("on")});
+/* 首頁置頂：冷靜模式 + 每日任務三選一 + 更多學院收合 */
+(function homeTop(){
+ const p1=$("p1"),nav=$("subnav");
+ const calm=document.createElement("div");calm.id="calmcard";
+ calm.innerHTML='<button id="calmbtn">🫁 冷靜模式<span style="display:block;font-size:13px;font-weight:600;opacity:.92">生氣的時候先來這裡，不扣分</span></button>';
+ const daily=document.createElement("div");daily.className="card";daily.id="dailycard";
+ p1.insertBefore(calm,nav);p1.insertBefore(daily,nav);
+ $("calmbtn").onclick=openCalm;
+ const todayGrp=document.querySelector('.grp[data-grp="today"]');
+ if(todayGrp){
+  const wrap=document.createElement("div");wrap.id="morewrap";wrap.style.display="none";
+  ["goalcard","boxcard","famcard","selfcard","xmascard","wxcard"].forEach(id=>{const el=$(id);if(el)wrap.appendChild(el)});
+  const mb=document.createElement("button");mb.id="morebtn";mb.className="btn g";mb.textContent="🎪 更多學院與收藏";
+  mb.onclick=()=>{const open=wrap.style.display==="none";wrap.style.display=open?"":"none";mb.textContent=open?"🎪 收起更多學院與收藏":"🎪 更多學院與收藏"};
+  todayGrp.appendChild(mb);todayGrp.appendChild(wrap);
+ }
 })();
-
-// 駕駛艙剩餘趟數即時顯示
-function _updateGameQuota() {
-  try {
-    if (typeof S === "undefined" || !S) return;
-    const todayStr = (typeof today === "function") ? today() : new Date().toISOString().slice(0, 10);
-    const used = (S.gd && S.gd.d === todayStr) ? (S.gd.n || 0) : 0;
-    const left = Math.max(0, 3 - used);
-    let q = document.getElementById("cpquota");
-    const gs = document.getElementById("gstart");
-    if (!q && gs) {
-      q = document.createElement("div");
-      q.id = "cpquota";
-      q.className = "cp-quota";
-      gs.insertAdjacentElement("afterend", q);
-    }
-    if (q) {
-      q.textContent = left > 0
-        ? "🎯 今日駕駛任務剩餘 " + left + " / 3 趟（每趟 +10 公里）"
-        : "✅ 今日 3 趟駕駛任務已完成，明天再飛！";
-    }
-  } catch (e) {}
+function dailyCandidates(){
+ if(!S.good.length)return[];
+ const seed=parseInt(today().replace(/-/g,""),10)||0,out=[];
+ for(let i=0;i<Math.min(3,S.good.length);i++)out.push(S.good[(seed+i)%S.good.length]);
+ return out;
+}
+function dailyMissionUpdate(){
+ const el=$("dailycard");if(!el)return;
+ const key="yule_daily_"+today();let pick=null;try{pick=localStorage.getItem(key)}catch(e){}
+ const done=pick&&S.log.some(l=>l.d===today()&&l.type==="km"&&l.k>0&&!l.undoOf&&(l.t||"").includes(pick));
+ if(!pick){
+  el.innerHTML='<b>🎯 今日任務三選一</b><div class="sub" style="margin-bottom:8px">宇樂機長自己選一個今天要完成的任務</div><div class="sheetgrid" style="grid-template-columns:1fr 1fr 1fr">'
+   +dailyCandidates().map(g=>'<button class="gb" data-daily="'+esc(g.n)+'"><b>'+esc(g.e)+'</b>'+esc(g.n)+'</button>').join("")+'</div>';
+  el.querySelectorAll("[data-daily]").forEach(b=>b.onclick=()=>{try{localStorage.setItem(key,b.dataset.daily)}catch(e){}beep(760,.12);speak("今天的任務是"+b.dataset.daily+"，加油",true);dailyMissionUpdate()});
+ }else{
+  el.innerHTML='<b>🎯 今日任務：'+esc(pick)+'</b><div class="sub" style="margin-top:4px">'+(done?'✅ 完成了！宇樂機長太棒了 🎉':'還沒完成，做到之後記得按快速紀錄加分喔')+'</div>';
+ }
+}
+/* 冷靜模式 */
+let calmState=null,calmTimers=[];
+function calmClear(){calmTimers.forEach(clearTimeout);calmTimers=[]}
+function openCalm(){
+ calmState={emo:null,repair:null};calmClear();
+ $("calmov").classList.add("on");
+ $("calmbody").innerHTML='<div style="font-size:56px">🫁</div><h2>先停下來，沒關係</h2><div style="font-size:17px">宇樂現在是什麼感覺？點一個告訴我</div><div class="calmgrid">'
+  +[["😡","生氣"],["😢","難過"],["😖","挫折"],["😨","害怕"],["🥱","累了"]].map(x=>'<button data-emo="'+x[0]+x[1]+'"><b>'+x[0]+'</b>'+x[1]+'</button>').join("")+'</div>';
+ document.querySelectorAll("[data-emo]").forEach(b=>b.onclick=()=>{calmState.emo=b.dataset.emo;calmBreath()});
+ speak("先停下來，沒關係。宇樂現在是什麼感覺？",true);
+}
+function calmBreath(){
+ $("calmbody").innerHTML='<h2>跟著圓圈一起呼吸</h2><div style="font-size:16px">做 4 次，慢慢來</div><div id="breath">準備</div><div id="breathn" style="font-size:17px;font-weight:700">第 1 / 4 次</div><button class="calmx" id="breathskip">跳過呼吸</button>';
+ $("breathskip").onclick=()=>{calmClear();calmRepair()};
+ let cycle=0;
+ const phase=(txt,scale,dur,next)=>{const br=$("breath");if(!br)return;br.textContent=txt;br.style.transitionDuration=dur+"s";br.style.transform="scale("+scale+")";speak(txt,true);calmTimers.push(setTimeout(next,dur*1000))};
+ const run=()=>{if(cycle>=4){calmRepair();return}cycle++;const n=$("breathn");if(n)n.textContent="第 "+cycle+" / 4 次";
+  phase("吸氣",1.45,4,()=>phase("停住",1.45,2,()=>phase("吐氣",1,6,run)))};
+ calmTimers.push(setTimeout(run,600));
+}
+function calmRepair(){
+ calmClear();
+ $("calmbody").innerHTML='<div style="font-size:56px">🌈</div><h2>呼吸做完了，你很棒</h2><div style="font-size:17px">我現在可以…選一個</div><div class="calmgrid">'
+  +[["🗣️","好好說"],["🙏","道歉"],["🧸","收好玩具"],["🤗","抱抱"],["💧","喝水休息"]].map(x=>'<button data-repair="'+x[0]+x[1]+'"><b>'+x[0]+'</b>'+x[1]+'</button>').join("")+'</div>';
+ document.querySelectorAll("[data-repair]").forEach(b=>b.onclick=()=>calmDone(b.dataset.repair));
+ speak("呼吸做完了，你很棒。我現在可以做什麼？選一個",true);
+}
+async function calmDone(repair){
+ calmState.repair=repair;$("calmov").classList.remove("on");
+ let note="";
+ if(user>=0&&db){await txn(q=>({res:1,log:[{t:"🫁冷靜模式："+calmState.emo+"→"+repair,k:0,type:"calm",emo:calmState.emo,repair}]}))}
+ else note="（這次沒有登入，所以沒有寫進紀錄）";
+ speak("宇樂冷靜下來了，選擇"+repair+"，這是機長的本事",true);
+ pop("🌈","冷靜成功！","感覺"+calmState.emo+"的時候先呼吸，再選擇"+repair+"。"+note);
+}
+$("calmx").onclick=()=>{calmClear();$("calmov").classList.remove("on")};
+/* 那霸 / 仙台探索卡 */
+const OKA_CARDS=[["🦈","鯨鯊","世界上最大的魚，嘴巴很大，但只吃小小的浮游生物，很溫柔。"],["🏯","首里城","沖繩以前國王住的城堡，紅紅的牆很有名。"],["🦁","風獅爺","站在屋頂上的守護神，幫大家擋住壞運氣。"],["🍬","黑糖","用甘蔗做的糖，甜甜的，是沖繩的特產。"],["🥒","苦瓜","沖繩人很愛吃的蔬菜，雖然苦苦的，但很營養。"],["🍇","海葡萄","長在海裡的小綠珠子，吃起來啵啵啵，像葡萄一樣。"],["🪕","三線","沖繩的樂器，有三條弦，彈起來有海島的味道。"],["🐠","美麗海水族館","有超大的水槽，鯨鯊和鬼蝠魟在裡面游泳。"]];
+const SDJ_CARDS=[["🥩","牛舌","仙台最有名的食物，烤得香香的，很有嚼勁。"],["⚔️","伊達政宗","仙台以前的領主，戴著月亮形狀的頭盔，很帥氣。"],["🫛","毛豆奶昔","用毛豆做的綠色奶昔，甜甜的，是仙台的味道。"],["🎋","七夕祭","夏天掛滿彩色紙條的節日，大家把願望寫在上面。"],["🌲","松島","海上有好多長著松樹的小島，是日本三景之一。"],["🐟","笹かま","用魚漿做的點心，形狀像竹葉，烤過很香。"],["🏞️","廣瀨川","流過仙台市區的河，河邊有很多綠樹。"],["🏯","仙台城跡","伊達政宗城堡的遺跡，站在那裡可以看到整個仙台。"]];
+function okaUnlocked(tickets,km){if(tickets>=2)return 8;if(tickets===1)return Math.min(8,Math.floor(km/100));return 0}
+function sdjUnlocked(tickets,km){if(tickets>=3)return 8;if(tickets===2)return km<=850?0:Math.min(8,Math.floor((km-850)/225));return 0}
+function routeCardHtml(title,sub,cards,unlocked,attr){
+ return '<b>'+title+'（'+unlocked+' / '+cards.length+'）</b><div class="sub">'+sub+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">'
+ +cards.map((d,i)=>i<unlocked?'<button data-'+attr+'="'+i+'" style="font-size:26px;padding:10px 0;min-height:52px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:rgba(250,204,21,.15)">'+d[0]+'</button>':'<div style="font-size:22px;padding:12px 0;border-radius:10px;border:1px dashed rgba(127,127,127,.4);opacity:.45;text-align:center">❓</div>').join("")+'</div>';
+}
+function renderRouteCards(){
+ const ok=$("okacard"),sd=$("sdjcard");if(!ok||!sd)return;
+ ok.innerHTML=routeCardHtml("🌺 那霸探索卡","第 2 趟每飛 100 公里解鎖一張，點卡片看小知識",OKA_CARDS,okaUnlocked(S.tickets.length,S.km),"oka");
+ sd.innerHTML=routeCardHtml("🎋 仙台探索卡","第 3 趟那霸轉機後每飛 225 公里解鎖一張",SDJ_CARDS,sdjUnlocked(S.tickets.length,S.km),"sdj");
+ document.querySelectorAll("[data-oka]").forEach(b=>b.onclick=()=>{const d=OKA_CARDS[+b.dataset.oka];pop(d[0],d[1],d[2]);speak(d[1]+"。"+d[2],true)});
+ document.querySelectorAll("[data-sdj]").forEach(b=>b.onclick=()=>{const d=SDJ_CARDS[+b.dataset.sdj];pop(d[0],d[1],d[2]);speak(d[1]+"。"+d[2],true)});
+}
+/* 轉機儀式動畫 */
+let transTimer=null;
+function showTransfer(done){
+ const ov=$("transov");ov.classList.add("on");
+ const fin=()=>{if(!ov.classList.contains("on"))return;ov.classList.remove("on");clearTimeout(transTimer);if(done)done()};
+ ov.onclick=fin;transTimer=setTimeout(fin,3500);
 }
 
-// 紀錄頁篩選器（關鍵字 + 加分/扣分）
-window._logFilterMode = "all";
-window._logFilterKw = "";
-function _ensureLogFilterBar() {
-  const logEl = document.getElementById("logs") || document.getElementById("loglist");
-  if (!logEl) return;
-  if (!document.getElementById("logFilterBar")) {
-    const bar = document.createElement("div");
-    bar.id = "logFilterBar";
-    bar.className = "log-filter-bar";
-    bar.innerHTML =
-      '<input id="lfInput" type="search" placeholder="搜尋項目或大人名字…" />' +
-      '<button class="lf-btn on" data-m="all">全部</button>' +
-      '<button class="lf-btn" data-m="plus">加分</button>' +
-      '<button class="lf-btn" data-m="minus">扣分</button>';
-    logEl.parentNode.insertBefore(bar, logEl);
-    bar.querySelector("#lfInput").addEventListener("input", e => {
-      window._logFilterKw = (e.target.value || "").trim().toLowerCase();
-      _applyLogFilter();
-    });
-    bar.querySelectorAll(".lf-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        bar.querySelectorAll(".lf-btn").forEach(x => x.classList.remove("on"));
-        btn.classList.add("on");
-        window._logFilterMode = btn.dataset.m;
-        _applyLogFilter();
-      });
-    });
-  }
-  _applyLogFilter();
+/* ===== v23：進度天空色 + 加分彩帶（純視覺） ===== */
+function skyGrad(p){
+ p=Math.max(0,Math.min(1,p||0));
+ const stops=[[253,164,175],[251,191,36],[56,189,248],[124,58,237],[249,115,22]];
+ const sample=x=>{const f=x*(stops.length-1),i=Math.min(stops.length-2,Math.floor(f)),t=f-i;
+  return stops[i].map((v,j)=>Math.round(v+(stops[i+1][j]-v)*t))};
+ const c1=sample(p),c2=sample(Math.min(1,p+.3));
+ return "linear-gradient(90deg,rgb("+c1.join(",")+"),rgb("+c2.join(",")+"))";
 }
-function _applyLogFilter() {
-  const logEl = document.getElementById("logs") || document.getElementById("loglist");
-  if (!logEl) return;
-  const kw = window._logFilterKw;
-  const mode = window._logFilterMode;
-  Array.from(logEl.children).forEach(el => {
-    const txt = (el.textContent || "").toLowerCase();
-    const okKw = !kw || txt.includes(kw);
-    let okMode = true;
-    if (mode === "plus") okMode = txt.includes("+") && !txt.includes("補救");
-    if (mode === "minus") okMode = txt.includes("-") || txt.includes("−") || txt.includes("扣");
-    el.style.display = (okKw && okMode) ? "" : "none";
-  });
+let lastSkyPct=-1;
+function updateSky(p){
+ p=Math.max(0,Math.min(1,p||0));
+ const pct=Math.round(p*1000)/10;
+ if(Math.abs(pct-lastSkyPct)<.2)return;lastSkyPct=pct;
+ try{document.documentElement.style.setProperty("--skygrad",skyGrad(p))}catch(e){}
+ const bp=$("barplane");if(bp)bp.style.left=pct+"%";
+}
+function confetti(n){
+ try{
+  if(matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const wrap=document.createElement("div");wrap.className="confetti-wrap";
+  const colors=["#ff7a1a","#38bdf8","#2bb673","#f472b6","#facc15","#a78bfa"];
+  for(let i=0;i<(n||24);i++){const el=document.createElement("i");
+   el.style.left=(Math.random()*100)+"%";
+   el.style.background=colors[i%colors.length];
+   el.style.animationDelay=(Math.random()*.25)+"s";
+   el.style.setProperty("--dx",((Math.random()*120)-60)+"px");
+   el.style.setProperty("--rot",((Math.random()*720)-360)+"deg");
+   wrap.appendChild(el)}
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(),1600);
+ }catch(e){}
 }
 
-// 掛鉤原本的 render()
-if (typeof render === "function") {
-  const _origRenderV18 = render;
-  render = function () {
-    const r = _origRenderV18.apply(this, arguments);
-    _updateGameQuota();
-    _ensureLogFilterBar();
-    return r;
-  };
-}
-setTimeout(() => { _updateGameQuota(); _ensureLogFilterBar(); }, 300);
-
+cfg();render();setTimeout(resize,120);
 </script>
 </body>
 </html>
