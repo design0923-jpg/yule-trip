@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b3f9a">
+<meta name="theme-color" content="#1b3f9a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +14,7 @@
 <link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+:root{--bg:#eef6fc;--card:#fff;--ink:#1d2b3a;--sub:#5b6b7c;--mut:#5b6b7c;--btn:#e6f0f8;--acc:#ff7a1a;--ok:#2bb673;--bad:#e5484d;--line:#c9dff0;--ci:#1b3f9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}}
 :root[data-theme="dark"]{--bg:#101a26;--card:#1b2a3a;--ink:#f0f6fc;--sub:#9fb2c6;--line:#34506b;--acc:#ff9440}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
@@ -23,7 +24,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sa
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #topbtns{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:54%;z-index:3}
 #topbtns button{border:0;background:rgba(255,255,255,.92);color:#1d2b3a;border-radius:16px;padding:6px 10px;font-weight:700;font-size:13px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-@media (prefers-color-scheme:dark){#topbtns button{background:rgba(27,42,58,.9);color:#f0f6fc}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #topbtns button{background:rgba(18,28,47,.88);color:#f0f6fc}}
+:root[data-theme="dark"] #topbtns button{background:rgba(18,28,47,.88);color:#f0f6fc}
 #topbtns button svg{width:15px;height:15px;flex:0 0 auto}
 /* 小地圖：游標靠近(hover)或點擊自動放大 */
 #mapbox{position:absolute;right:8px;top:8px;width:min(42%,196px);background:rgba(255,255,255,.92);border-radius:12px;padding:4px;z-index:5;cursor:pointer;transform-origin:top right;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.22)}
@@ -71,11 +73,13 @@ input,textarea,select{width:100%;font-size:15px;font-family:inherit;padding:9px;
 
 /* 聖誕禮物進度卡（1.4米紅色電動聯結卡車） & 今日任務條 */
 .dr-card{background:linear-gradient(135deg,#ecfeff,#f0fdf4);border:2px solid #14b8a6;border-radius:16px;padding:12px 14px;margin-bottom:10px}
-@media (prefers-color-scheme:dark){.dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}}
+:root[data-theme="dark"] .dr-card{background:linear-gradient(135deg,#0f2a2e,#12261f);border-color:#2dd4bf}
 @keyframes drpulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.7)}50%{box-shadow:0 0 0 10px rgba(45,212,191,0)}}
 .dr-grid button.pulse{animation:drpulse 1.1s infinite;border:2px solid #2dd4bf}
 .tesla-card{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);border:2px solid #94a3b8;border-radius:16px;padding:12px 14px;margin-bottom:10px}
-@media (prefers-color-scheme:dark){.tesla-card{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#64748b}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tesla-card{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#64748b}}
+:root[data-theme="dark"] .tesla-card{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#64748b}
 .chk{display:block;width:100%;text-align:left;font-size:15px;padding:9px 12px;margin-top:5px;border-radius:12px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.12);color:inherit;font-family:inherit}
 .chk.on{background:rgba(34,197,94,.2);border-color:#22c55e}
 @keyframes carfly{0%{transform:translate(-110px,0) rotate(0)}50%{transform:translate(0,-50px) rotate(180deg)}100%{transform:translate(110px,0) rotate(360deg)}}
@@ -118,11 +122,13 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
 .brf button{font-size:34px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px;color:#fff;font-family:inherit}
 .brf button small{display:block;font-size:13px}
 .xmas-card{background:linear-gradient(135deg,#fff5f5 0%,#fef2f2 55%,#fffbeb 100%);border:2px solid #ef4444;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(239,68,68,.14)}
-@media (prefers-color-scheme:dark){.xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}}
+:root[data-theme="dark"] .xmas-card{background:linear-gradient(135deg,#2b161b 0%,#261924 55%,#292216 100%);border-color:#f87171}
 .xmas-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .xmas-badge{background:#dc2626;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .truck-svg{width:100%;height:auto;display:block;margin:8px 0 4px;border-radius:10px;background:rgba(255,255,255,.65);padding:4px}
-@media (prefers-color-scheme:dark){.truck-svg{background:rgba(15,23,42,.55)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .truck-svg{background:rgba(15,23,42,.55)}}
+:root[data-theme="dark"] .truck-svg{background:rgba(15,23,42,.55)}
 .xmas-parts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;text-align:center}
 .xp{background:rgba(0,0,0,.05);border:1px solid var(--line);border-radius:8px;padding:4px 2px;font-size:11px;opacity:.55}
 .xp.on{background:rgba(220,38,38,.14);border-color:#ef4444;opacity:1;font-weight:700}
@@ -251,6 +257,142 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
 .st{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 2px;font-size:12px}
 .st b{display:block;font-size:20px;margin:2px 0}
 .st.ok{border-color:var(--ok);background:rgba(43,182,115,.12)}
+
+/* ===== v18.1 版面與體驗優化補丁 ===== */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --card: #121c2f;
+  --ink: #e8eef7;
+  --mut: #9fb0c7;
+  --line: #23334d;
+  --btn: #1c2940;
+}
+:root[data-theme="dark"] .card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+#topbtns {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 62%;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#topbtns::-webkit-scrollbar { display: none; }
+#topbtns button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform .12s ease, background .15s ease;
+}
+#topbtns button:active { transform: scale(.93); }
+@media (max-width: 899px) {
+  #stage { flex: 0 0 36%; min-height: 215px; }
+}
+#subnav {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  scrollbar-width: none;
+}
+#subnav::-webkit-scrollbar { display: none; }
+#subnav button {
+  transition: transform .12s ease, background .18s ease, color .18s ease;
+}
+#subnav button:active { transform: scale(.95); }
+.gb, .btn, .chk, .todo-row {
+  transition: transform .12s ease, opacity .15s ease, filter .15s ease;
+}
+.gb:active, .btn:active, .chk:active { transform: scale(.97); }
+.gb:disabled, .btn:disabled { opacity: .55; cursor: not-allowed; }
+.card { border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.cp-quota {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: rgba(255,255,255,.12);
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+.log-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.log-filter-bar input {
+  flex: 1 1 140px;
+  min-width: 120px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+.log-filter-bar .lf-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--btn);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+.log-filter-bar .lf-btn.on {
+  background: var(--ci, #1b3f9a);
+  color: #fff;
+  border-color: transparent;
+}
+
+
+/* ===== v18.2 深色模式統一、觸控回饋與介面細節優化 ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #mapbox {
+    background: rgba(18, 28, 47, 0.9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] #mapbox {
+  background: rgba(18, 28, 47, 0.9);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+#hud {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+#tabs {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+}
+#tabs button:focus-visible,
+#topbtns button:focus-visible,
+#subnav button:focus-visible,
+.btn:focus-visible,
+.gb:focus-visible,
+.chk:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.log-filter-bar .lf-btn {
+  transition: transform .12s ease, background .15s ease, color .15s ease;
+}
+.log-filter-bar .lf-btn:active { transform: scale(.95); }
+.log-filter-bar input:focus {
+  outline: none;
+  border-color: var(--acc);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 22%, transparent);
+}
+
 </style>
 </head>
 <body>
@@ -3956,6 +4098,123 @@ function todoUpdate(undoneSet){
 }
 
 cfg();render();setTimeout(resize,120);
+
+/* ===== v18.1 互動體驗、主題切換、駕駛艙次數與紀錄篩選強化 ===== */
+const _haptic = ms => { try { if (navigator.vibrate) navigator.vibrate(ms || 18); } catch (e) {} };
+document.addEventListener("pointerdown", e => {
+  if (e.target.closest(".gb, .btn, .chk, .ybtn, #tabs button, #subnav button, .lf-btn")) _haptic(15);
+}, { passive: true });
+
+// 手動深淺色切換按鈕
+(function initThemeToggle() {
+  const saved = localStorage.getItem("yule-theme");
+  if (saved === "light" || saved === "dark") {
+    document.documentElement.setAttribute("data-theme", saved);
+  }
+  const topbtns = document.getElementById("topbtns");
+  if (topbtns && !document.getElementById("themeBtn")) {
+    const b = document.createElement("button");
+    b.id = "themeBtn";
+    const getIcon = () => {
+      const t = document.documentElement.getAttribute("data-theme");
+      if (t === "dark") return "☀️ 日間";
+      if (t === "light") return "🌙 夜間";
+      return "🌗 主題";
+    };
+    b.textContent = getIcon();
+    b.title = "切換日間 / 夜間模式";
+    b.onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("yule-theme", next);
+      b.textContent = getIcon();
+    };
+    topbtns.appendChild(b);
+  }
+})();
+
+// 駕駛艙剩餘趟數即時顯示
+function _updateGameQuota() {
+  try {
+    if (typeof S === "undefined" || !S) return;
+    const todayStr = (typeof today === "function") ? today() : new Date().toISOString().slice(0, 10);
+    const used = (S.gd && S.gd.d === todayStr) ? (S.gd.n || 0) : 0;
+    const left = Math.max(0, 3 - used);
+    let q = document.getElementById("cpquota");
+    const gs = document.getElementById("gstart");
+    if (!q && gs) {
+      q = document.createElement("div");
+      q.id = "cpquota";
+      q.className = "cp-quota";
+      gs.insertAdjacentElement("afterend", q);
+    }
+    if (q) {
+      q.textContent = left > 0
+        ? "🎯 今日駕駛任務剩餘 " + left + " / 3 趟（每趟 +10 公里）"
+        : "✅ 今日 3 趟駕駛任務已完成，明天再飛！";
+    }
+  } catch (e) {}
+}
+
+// 紀錄頁篩選器（關鍵字 + 加分/扣分）
+window._logFilterMode = "all";
+window._logFilterKw = "";
+function _ensureLogFilterBar() {
+  const logEl = document.getElementById("logs") || document.getElementById("loglist");
+  if (!logEl) return;
+  if (!document.getElementById("logFilterBar")) {
+    const bar = document.createElement("div");
+    bar.id = "logFilterBar";
+    bar.className = "log-filter-bar";
+    bar.innerHTML =
+      '<input id="lfInput" type="search" placeholder="搜尋項目或大人名字…" />' +
+      '<button class="lf-btn on" data-m="all">全部</button>' +
+      '<button class="lf-btn" data-m="plus">加分</button>' +
+      '<button class="lf-btn" data-m="minus">扣分</button>';
+    logEl.parentNode.insertBefore(bar, logEl);
+    bar.querySelector("#lfInput").addEventListener("input", e => {
+      window._logFilterKw = (e.target.value || "").trim().toLowerCase();
+      _applyLogFilter();
+    });
+    bar.querySelectorAll(".lf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        bar.querySelectorAll(".lf-btn").forEach(x => x.classList.remove("on"));
+        btn.classList.add("on");
+        window._logFilterMode = btn.dataset.m;
+        _applyLogFilter();
+      });
+    });
+  }
+  _applyLogFilter();
+}
+function _applyLogFilter() {
+  const logEl = document.getElementById("logs") || document.getElementById("loglist");
+  if (!logEl) return;
+  const kw = window._logFilterKw;
+  const mode = window._logFilterMode;
+  Array.from(logEl.children).forEach(el => {
+    const txt = (el.textContent || "").toLowerCase();
+    const okKw = !kw || txt.includes(kw);
+    let okMode = true;
+    if (mode === "plus") okMode = txt.includes("+") && !txt.includes("補救");
+    if (mode === "minus") okMode = txt.includes("-") || txt.includes("−") || txt.includes("扣");
+    el.style.display = (okKw && okMode) ? "" : "none";
+  });
+}
+
+// 掛鉤原本的 render()
+if (typeof render === "function") {
+  const _origRenderV18 = render;
+  render = function () {
+    const r = _origRenderV18.apply(this, arguments);
+    _updateGameQuota();
+    _ensureLogFilterBar();
+    return r;
+  };
+}
+setTimeout(() => { _updateGameQuota(); _ensureLogFilterBar(); }, 300);
+
 </script>
 </body>
 </html>
