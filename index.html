@@ -22,13 +22,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 "PingFang TC","Noto Sa
 #app{height:100%;display:flex;flex-direction:column}
 #stage{position:relative;flex:0 0 40%;min-height:235px;background:#9fd8ff}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#topbtns{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:54%;z-index:3}
-#topbtns button{border:0;background:rgba(255,255,255,.92);color:#1d2b3a;border-radius:16px;padding:6px 10px;font-weight:700;font-size:13px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#topbtns{position:absolute;left:8px;top:max(8px,env(safe-area-inset-top,0px));display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;max-width:56%;z-index:3;padding-bottom:2px}
+#topbtns::-webkit-scrollbar{display:none}
+#topbtns button{flex:0 0 auto;white-space:nowrap;border:0;background:rgba(255,255,255,.92);color:#1d2b3a;border-radius:16px;padding:6px 10px;min-height:34px;font-weight:700;font-size:13px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #topbtns button{background:rgba(18,28,47,.88);color:#f0f6fc}}
 :root[data-theme="dark"] #topbtns button{background:rgba(18,28,47,.88);color:#f0f6fc}
 #topbtns button svg{width:15px;height:15px;flex:0 0 auto}
 /* 小地圖：游標靠近(hover)或點擊自動放大 */
-#mapbox{position:absolute;right:8px;top:8px;width:min(42%,196px);background:rgba(255,255,255,.92);border-radius:12px;padding:4px;z-index:5;cursor:pointer;transform-origin:top right;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+#mapbox{position:absolute;right:8px;top:max(8px,env(safe-area-inset-top,0px));width:min(40%,196px);background:rgba(255,255,255,.92);border-radius:12px;padding:4px;z-index:5;cursor:pointer;transform-origin:top right;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;box-shadow:0 2px 8px rgba(0,0,0,.22)}
 #mapbox svg{width:100%;display:block}
 #mapbox.big{transform:scale(1.85);box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:15}
 @media(hover:hover){#mapbox:hover{transform:scale(1.85);box-shadow:0 10px 28px rgba(0,0,0,.38);z-index:15}}

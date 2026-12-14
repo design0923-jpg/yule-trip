@@ -1,4 +1,4 @@
-const CACHE="yule-v6";
+const CACHE="yule-v7";
 const HOSTS=["www.gstatic.com","cdnjs.cloudflare.com","cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(
