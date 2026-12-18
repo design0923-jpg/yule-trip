@@ -460,7 +460,7 @@ input,textarea,select{font-size:16px}
 .ov{padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
 .ov>div{max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet{max-height:calc(88dvh - env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#gmov,#brov,#calmov,#transov{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#gmov,#brov,#calmov,#transov,#vcov{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #bp-route{font-size:clamp(26px,8.2vw,42px);letter-spacing:0}
 @media(max-width:400px){#bp-route{font-size:29px}.bp-head{letter-spacing:.6px;font-size:10px}}
 .real-hero[data-hero="pika"]{background-position:50% 42%}
@@ -567,7 +567,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 .cockpit.playing.op-mode #opwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
 .cockpit.playing.op-mode .op-step{min-height:48px;font-size:14px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cockpit.playing.op-mode .op-step:nth-child(5){grid-column:1/-1}
-/* ===== v49 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
+/* ===== v45 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
 #topbtns{max-width:none;overflow:visible}
 #who{min-height:48px;padding:10px 14px;font-size:15px;border-radius:999px}
 #usersheet .uopt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -575,9 +575,60 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 #usersheet .uopt button{min-height:48px;min-width:132px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
 #usersheet .uopt button:active{transform:scale(.97)}
 #logoutbtn{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+
+/* ===== v50 向日葵班虛擬教室（同理心練習） ===== */
+#empcard{order:5}#dailycard{order:6}#subnav{order:7}
+#empbtn{width:100%;border:0;border-radius:16px;padding:16px;min-height:64px;font-size:19px;font-weight:800;font-family:inherit;color:#713f12;background:linear-gradient(90deg,#fde68a,#fbbf24);box-shadow:0 4px 12px rgba(245,158,11,.35);cursor:pointer;text-align:left}
+#empbtn span{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}
+#vcov{position:fixed;inset:0;z-index:72;background:linear-gradient(180deg,#fef9c3,#ffedd5 55%,#fed7aa);color:#431407;display:none;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#vcov.on{display:flex}
+#vcwrap{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
+#vcov h2{font-size:23px;margin:4px 0;text-align:center}
+.vc-sub{font-size:16px;text-align:center;line-height:1.55}
+.vc-scene{position:relative;width:100%;height:300px;border-radius:22px;overflow:hidden;margin:12px 0;background:linear-gradient(180deg,#fef3c7 0 62%,#fcd9a8 62% 100%);border:3px solid #f59e0b;box-sizing:border-box;flex:0 0 auto}
+.vc-win{position:absolute;top:14px;width:74px;height:86px;background:#bae6fd;border:5px solid #fff;border-radius:10px;box-sizing:border-box}
+.vc-win:before{content:"☀️";position:absolute;top:2px;left:4px;font-size:24px}
+.vc-sun{position:absolute;font-size:30px}
+.vc-board{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#166534;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap;border:4px solid #a16207}
+.vc-rug{position:absolute;left:12%;right:12%;bottom:16px;height:64px;background:#fda4af;border-radius:50%;opacity:.75}
+.vc-shelf{position:absolute;right:8px;bottom:52px;font-size:30px}
+.vc-kid{position:absolute;bottom:34px;width:86px;text-align:center;transition:transform .8s ease;z-index:3}
+.vc-kid .vc-face{font-size:52px;line-height:1;display:block}
+.vc-kid .vc-body{display:block;width:54px;height:52px;margin:-4px auto 0;border-radius:24px 24px 12px 12px}
+.vc-kid .vc-name{display:inline-block;background:rgba(255,255,255,.9);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800;margin-top:3px}
+.vc-teacher{left:2%}.vc-yule{left:50%;margin-left:-43px}.vc-mate{right:2%}
+.vc-teacher .vc-face{font-size:46px}.vc-teacher .vc-body{background:#a855f7}
+.vc-yule .vc-body{background:#0284c7}.vc-mate .vc-body{background:#f97316}
+.vc-prop{position:absolute;bottom:74px;left:56%;font-size:48px;z-index:4;transition:all .9s ease}
+.vc-bubble{position:absolute;top:64px;right:6%;max-width:46%;background:#fff;border-radius:16px;padding:8px 12px;font-size:17px;font-weight:800;z-index:5;box-shadow:0 3px 10px rgba(0,0,0,.15);opacity:0;transform:scale(.7);transition:all .4s ease}
+.vc-bubble.show{opacity:1;transform:scale(1)}
+.vc-heart{position:absolute;font-size:30px;z-index:5;opacity:0}
+.vc-scene.play[data-act="grab"] .vc-mate{transform:translateX(-86px)}
+.vc-scene.play[data-act="grab"] .vc-prop{left:76%;bottom:96px;transform:rotate(14deg)}
+.vc-scene.play[data-act="push"] .vc-mate{transform:translateX(-70px)}
+.vc-scene.play[data-act="push"] .vc-yule{animation:vcwob 1s ease .35s}
+@keyframes vcwob{0%,100%{transform:rotate(0)}25%{transform:translateX(16px) rotate(7deg)}55%{transform:translateX(8px) rotate(-5deg)}80%{transform:translateX(12px) rotate(3deg)}}
+.vc-scene.play[data-act="tower"] .vc-mate{transform:translateX(-64px)}
+.vc-scene.play[data-act="tower"] .vc-prop{transform:rotate(96deg) translateY(26px);left:50%}
+.vc-scene.play[data-act="run"] .vc-mate{transform:translateX(70px)}
+.vc-scene.play[data-act="run"] .vc-prop{transform:rotate(40deg);bottom:44px}
+.vc-scene.happy .vc-heart{opacity:1;animation:vcheart 1.6s ease infinite alternate}
+@keyframes vcheart{from{transform:translateY(0) scale(1)}to{transform:translateY(-14px) scale(1.18)}}
+.vc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.vc-grid button,.vc-wide{min-height:64px;border:3px solid #f59e0b;background:#fff;color:#431407;border-radius:18px;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;padding:10px 8px;line-height:1.35}
+.vc-grid button b{display:block;font-size:36px;font-weight:400}
+.vc-wide{width:100%;background:#f59e0b;color:#fff}
+.vc-x{margin-top:14px;border:2px solid #b45309;background:transparent;color:#92400e;border-radius:14px;padding:12px 22px;min-height:52px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.vc-top{display:flex;flex-direction:column;gap:8px;width:100%;margin:6px 0 4px}
+.vc-top button{min-height:56px;border:3px solid #f59e0b;background:#fff7ed;color:#431407;border-radius:16px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;padding:10px 14px;text-align:left;line-height:1.35}
+.vc-top button small{display:block;font-size:13px;font-weight:700;color:#92400e}
+.vc-h3{font-size:18px;font-weight:900;margin:12px 0 2px;text-align:center}
+.vc-stars{font-size:17px;font-weight:800;background:rgba(255,255,255,.75);border-radius:999px;padding:5px 14px}
+@media(max-width:380px){.vc-scene{height:272px}.vc-kid{width:76px}.vc-yule{margin-left:-38px}.vc-kid .vc-face{font-size:46px}.vc-prop{font-size:42px}.vc-board{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.vc-kid,.vc-prop,.vc-bubble{transition:none}.vc-scene.play .vc-yule,.vc-scene.happy .vc-heart{animation:none}}
 </style>
 <style>
-/* ===== v49 小地圖併入 boarding pass 頂部，進度只留一條 ===== */
+/* ===== v47 小地圖併入 boarding pass 頂部，進度只留一條 ===== */
 #routecard .bp-top{display:flex;gap:12px;align-items:center}
 #routecard .bp-top-main{flex:1;min-width:0}
 #routecard #bp-route{margin:6px 0 2px}
@@ -880,7 +931,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v49</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v51</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -959,6 +1010,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 <button id="logoutbtn">登出</button></div></div>
 <div id="toast" role="status" aria-live="polite"><span id="toasttxt"></span><button id="toastundo">↩️ 撤銷</button></div>
 <div id="calmov" role="dialog" aria-modal="true" aria-label="冷靜模式"><div id="calmbody" style="width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center"></div><button class="calmx" id="calmx">先不要，離開冷靜模式</button></div>
+<div id="vcov" role="dialog" aria-modal="true" aria-label="向日葵班虛擬教室"><div id="vcwrap"><div id="vcbody" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><button class="vc-x" id="vcx">先休息，離開虛擬教室</button></div></div>
 <div id="transov" role="dialog" aria-modal="true" aria-label="那霸轉機"><div id="transplane">✈️</div><h2>降落那霸機場，轉機囉！🔁</h2><div style="font-size:17px">宇樂機長換一架飛機，繼續飛往仙台！</div><div class="sub" style="margin-top:14px">點一下跳過</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(typeof THREE==="undefined")document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')</script>
@@ -1107,7 +1159,7 @@ function v39FabUI(){try{const fab=$("fab");if(!fab)return;
  const modalOpen=[...document.querySelectorAll(".ov")].some(e=>e.style.display==="flex")
   ||document.querySelector(".sheetov.on")
   ||["gmov","brov"].some(id=>{const e=$(id);return e&&e.style.display==="flex"})
-  ||["calmov","transov"].some(id=>{const e=$(id);return e&&e.classList.contains("on")});
+  ||["calmov","transov","vcov"].some(id=>{const e=$(id);return e&&e.classList.contains("on")});
  fab.classList.toggle("v39-hide",user<0||!!modalOpen||!!(g&&(g.on||g.counting)));
 }catch(e){}}
 function v39Sub(txt,ms){try{const el=$("v39sub");if(!el)return;el.textContent=txt;el.classList.add("on");
@@ -3016,7 +3068,7 @@ function mapUpd(k){
  if($("mship"))$("mship").setAttribute("transform","translate("+(sq.x+4)+","+(sq.y+7)+")");
 }
 let last=performance.now(),clock=0;const tmp=new T.Vector3(),rightV=new T.Vector3(),upV=new T.Vector3(0,1,0);
-let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("login")&&$("login").style.display==="flex")||($("calmov")&&$("calmov").classList.contains("on"))){if(++_frameSkip%6){last=now;return}}_frameSkip=0;const dt=Math.min(Math.max((now-last)/16.7,0.1),3);last=now;clock+=dt;
+let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("login")&&$("login").style.display==="flex")||($("calmov")&&$("calmov").classList.contains("on"))||($("vcov")&&$("vcov").classList.contains("on"))){if(++_frameSkip%6){last=now;return}}_frameSkip=0;const dt=Math.min(Math.max((now-last)/16.7,0.1),3);last=now;clock+=dt;
  cur+=(S.km-cur)*Math.min(.025*dt,1);if(Math.abs(S.km-cur)<.2)cur=S.km;
  const u=kmU(cur),p=curve.getPoint(u),tn=curve.getTangent(u);
  rightV.crossVectors(tn,upV).normalize();
@@ -3647,7 +3699,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v49",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v51",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -3787,7 +3839,7 @@ function render(){
  for(let i=6;i>=0;i--){const dt=new Date(Date.now()-i*864e5-new Date().getTimezoneOffset()*6e4);const ds=dt.toISOString().slice(0,10);const v=sums[ds]||0;
   stH+='<div class="st'+(v>0?" ok":"")+'"><span>'+ds.slice(8)+'日('+wk[dt.getUTCDay()]+')</span><b>'+(v>0?"✈️":(v<0?"💪":"⚪"))+'</b><span>'+(v!==0?fmtSigned(v):"-")+"</span></div>"}
  $("stamps").innerHTML=stH;
- renderWeeklyReport();
+ renderWeeklyReport();try{vcCardUI()}catch(e){}
  const old3=new Date(Date.now()-2*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
  const days=[];S.log.filter(l=>l.type!=="error").slice(0,300).forEach(l=>{let g=days[days.length-1];if(!g||g.d!==l.d){g={d:l.d,rows:[]};days.push(g)}g.rows.push(l)});
  let h="";
@@ -4954,7 +5006,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v49・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v51・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -5773,7 +5825,7 @@ function v44ModalVisible(el){if(!el)return false;
  if(el.classList.contains("sheetov")||el.id==="calmov"||el.id==="transov")return el.classList.contains("on");
  return el.style.display==="flex"}
 function v44A11yInit(){try{
- const ids=["login","pop","recapov","fabsheet","ctxsheet","usersheet","calmov","transov","gmov","brov"];
+ const ids=["login","pop","recapov","fabsheet","ctxsheet","usersheet","calmov","transov","gmov","brov","vcov"];
  const state={};let restoreTo=null;
  const check=el=>{
   const vis=v44ModalVisible(el);
@@ -5804,6 +5856,253 @@ function v44WebGLGuard(){try{
   v39Sub("🎨 3D 畫面回來囉！",2600)}catch(err){}});
 }catch(e){}}
 v44A11yInit();v44WebGLGuard();
+
+/* ===== v51 向日葵班虛擬教室：換個位置想一想（同理心練習） =====
+v51：讀 app 自己的扣分紀錄（老師自訂扣分原因），統計最常被扣的行為，
+依關鍵字對應場景模板生成換位情境；下方保留 6 個通用練習情境。
+星星只存 localStorage（key 沿用 v50），不動里程 / txn / Firebase / state，
+紀錄只在本機讀取呈現，不外送。 */
+const VC_SCENES=[
+ {id:"grab",icon:"🧸",title:"玩具被拿走",mate:"小葵",prop:"🧸",act:"grab",bubble:"我的！",
+  intro:"換你當同學：宇樂正在玩小熊，小葵忽然把小熊拿走了。",
+  feelQ:"小熊被拿走，你的心裡是什麼感覺？",
+  bridge:"原來玩具被拿走時，同學的心裡也是這種感覺呀。",
+  repairQ:"下次想玩同學的玩具，可以怎麼做？",
+  options:[["🗣️","好好說：可以輪流玩嗎？",1],["😤","大聲喊：給我！",0],["🏃","跑去拿別人的",0]],
+  hint:"大聲喊，同學可能會嚇一跳。試試看好好說。",
+  happy:"「可以輪流玩嗎？」小葵點點頭，兩個人一起玩，好開心！"},
+ {id:"push",icon:"👣",title:"排隊被推擠",mate:"阿哲",prop:"👣",act:"push",bubble:"讓我先！",
+  intro:"換你當同學：宇樂排隊等洗手，阿哲從後面推了你一下，你晃了晃。",
+  feelQ:"被推了一下，你的心裡是什麼感覺？",
+  bridge:"原來排隊被推擠時，同學的心裡也是這種感覺呀。",
+  repairQ:"下次排隊想快一點，可以怎麼做？",
+  options:[["🧍","站在腳印上等一下",1],["🖐️","推前面的人",0],["🏃","跑到最前面",0]],
+  hint:"推別人，別人會晃來晃去不舒服。試試看等一下。",
+  happy:"大家站在腳印上，一個一個洗手，很快就輪到了！"},
+ {id:"interrupt",icon:"🙋",title:"老師說話被打斷",mate:"小雨",prop:"📖",act:"words",bubble:"老師老師老師！",
+  intro:"換你當老師：老師正在說故事，小雨一直大聲喊，老師說不下去了。",
+  feelQ:"一直被打斷，老師的心裡是什麼感覺？",
+  bridge:"原來老師說話被打斷時，心裡也是這種感覺，故事也聽不清楚了。",
+  repairQ:"下次想跟老師說話，可以怎麼做？",
+  options:[["🙋","舉手，等老師說完",1],["📣","喊得更大聲",0],["😢","趴在桌上生氣",0]],
+  hint:"喊更大聲，大家都聽不到故事。試試看舉手等一下。",
+  happy:"舉起手，老師說完就看見你了，故事也聽得好清楚！"},
+ {id:"tower",icon:"🧱",title:"積木塔倒了",mate:"阿哲",prop:"🧱",act:"tower",bubble:"哇——",
+  intro:"換你當同學：宇樂蓋了好高的積木塔，阿哲跑過去，積木塔倒了。",
+  feelQ:"積木塔倒了，你的心裡是什麼感覺？",
+  bridge:"原來作品被弄倒時，同學的心裡也是這種感覺呀。",
+  repairQ:"下次不小心弄倒同學的作品，可以怎麼做？",
+  options:[["🙏","扶起來，說對不起",1],["🏃","趕快跑掉",0],["😆","笑同學",0]],
+  hint:"跑掉或笑，同學會更難過。試試看扶起來說對不起。",
+  happy:"一起把積木塔扶起來，蓋得比剛才還高呢！"},
+ {id:"words",icon:"💬",title:"聽到傷人的話",mate:"小葵",prop:"💬",act:"words",bubble:"你好慢喔！",
+  intro:"換你當同學：宇樂慢慢穿鞋子，小葵在旁邊說：「你好慢喔！」",
+  feelQ:"聽到這樣的話，你的心裡是什麼感覺？",
+  bridge:"原來聽到傷人的話時，同學的心裡也是這種感覺呀。",
+  repairQ:"下次想提醒同學，可以說什麼？",
+  options:[["💛","說好聽的話：慢慢來，我等你",1],["😝","學他說話笑他",0],["📣","大聲說他壞話",0]],
+  hint:"笑別人，心裡會刺刺的。試試看說好聽的話。",
+  happy:"「慢慢來，我等你。」聽到好聽的話，心裡暖暖的！"},
+ {id:"tidy",icon:"🧺",title:"玩具沒收好",mate:"小雨",prop:"🚗",act:"run",bubble:"我要去玩了！",
+  intro:"換你當同學：小雨玩完玩具沒有收，就跑去玩別的，宇樂想走過去，差點踩到小汽車。",
+  feelQ:"差點踩到玩具，你的心裡是什麼感覺？",
+  bridge:"原來玩具沒收好，同學走路時也會嚇一跳呀。",
+  repairQ:"下次玩完玩具，可以怎麼做？",
+  options:[["🧺","先收好，再去玩",1],["🏃","直接跑去玩",0],["🙈","把玩具藏起來",0]],
+  hint:"沒收好，別人可能會踩到。試試看先收好再玩。",
+  happy:"玩具收進籃子裡，教室乾乾淨淨，大家走路都安全！"}
+];
+const VC_FEELS=[["😢","難過"],["😡","生氣"],["🥺","委屈"],["😲","嚇一跳"],["🙂","沒關係"]];
+let vcState=null,vcTimers=[],vcTopCache=[];
+/* v51：從扣分紀錄統計最常被扣的行為（老師自訂原因就在 log.t） */
+function vcNormReason(t){
+return String(t||"")
+.replace(/^[\s\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]+/u,"")
+.replace(/[-−–]?\s*\d+\s*(公里|km|分)?/gi,"")
+.replace(/[\s，。、！？!?,.：:；;「」『』（）()\[\]…~～·・\/\\|]+/g,"")
+.trim();
+}
+function vcTopReasons(){
+const logs=(typeof S!=="undefined"&&Array.isArray(S.log))?S.log:[];
+const undone=new Set(logs.filter(l=>l&&l.undoOf).map(l=>l.undoOf));
+const map={};
+logs.forEach(l=>{
+if(!l||!(l.k<0))return;
+if(l.type&&l.type!=="km")return;
+if(l.undoOf||undone.has(l.ts)||l.repairOf)return;
+if(typeof isAdj==="function"&&isAdj(l))return;
+const raw=String(l.t||"").trim();
+if(!raw||raw==="扣哩程"||/^(↩️|🩹)/.test(raw)||/撤銷|補救|校準/.test(raw))return;
+const key=vcNormReason(raw);if(!key)return;
+const disp=raw.replace(/^[\s\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]+/u,"").trim()||raw;
+const ts=+l.ts||0;
+if(!map[key])map[key]={key,reason:disp,count:0,lastTs:0,lastD:l.d||"",ctx:l.ctx||""};
+map[key].count++;
+if(ts>=map[key].lastTs){map[key].lastTs=ts;map[key].reason=disp;map[key].lastD=l.d||map[key].lastD;if(l.ctx)map[key].ctx=l.ctx}
+});
+return Object.values(map).sort((a,b)=>b.count-a.count||b.lastTs-a.lastTs).slice(0,6);
+}
+function vcCloneScene(base,item,over){
+const sc=Object.assign({},base,over||{});
+sc.id="rec:"+item.key;sc.title=item.reason;sc.fromRecord=true;
+return sc;
+}
+function vcSceneForReason(item){
+const r=item.reason,byId=id=>VC_SCENES.find(x=>x.id===id);
+const pre="老師紀錄裡出現過「"+r+"」。換個位置想一想：";
+if(/午睡|睡覺|吵醒|躺/.test(r))return vcCloneScene(byId("words"),item,{icon:"🌙",prop:"🌙",act:"words",bubble:"起床玩啦！",
+intro:pre+"午睡時間，宇樂想安靜睡覺，同學在旁邊大聲說話，把你吵醒了。",
+feelQ:"被吵醒睡不著，你的心裡是什麼感覺？",
+bridge:"原來午睡被吵醒時，同學的心裡也是這種感覺，好想睡覺呀。",
+repairQ:"下次午睡時間，可以怎麼做？",
+options:[["🤫","安靜躺好，小小聲",1],["📣","大聲叫同學起床",0],["🏃","在教室跑來跑去",0]],
+hint:"大聲說話，同學會睡不著。試試看安靜躺好。",
+happy:"教室安安靜靜，大家都睡得好香，下午精神好好！"});
+if(/吃飯|挑食|玩食物|餐|飯|菜|湯/.test(r))return vcCloneScene(byId("words"),item,{icon:"🍚",prop:"🍚",act:"words",bubble:"我不要吃！",
+intro:pre+"吃飯時間，同學把食物弄得到處都是，還一直吵，宇樂沒辦法好好吃飯。",
+feelQ:"沒辦法好好吃飯，你的心裡是什麼感覺？",
+bridge:"原來吃飯被打擾時，同學的心裡也是這種感覺，肚子還餓餓的。",
+repairQ:"下次吃飯時間，可以怎麼做？",
+options:[["🍚","坐好慢慢吃，好好說",1],["🥄","玩食物丟來丟去",0],["📣","大聲吵不要吃",0]],
+hint:"玩食物，別人沒辦法好好吃飯。試試看坐好慢慢吃。",
+happy:"大家坐好慢慢吃，飯菜香香的，肚子飽飽好開心！"});
+if(/不收|沒收|亂丟|收玩具|整理/.test(r))return vcCloneScene(byId("tidy"),item,{intro:pre+byId("tidy").intro});
+if(/搶|拿走|奪|不輪流|不分享/.test(r))return vcCloneScene(byId("grab"),item,{intro:pre+byId("grab").intro});
+if(/丟|摔|弄壞|弄倒|倒|破壞|撕/.test(r))return vcCloneScene(byId("tower"),item,{intro:pre+byId("tower").intro});
+if(/罵|嘲笑|笑同學|傷人|難聽|說.*話|講.*話/.test(r))return vcCloneScene(byId("words"),item,{intro:pre+byId("words").intro});
+if(/大聲|吵|打斷|插嘴|尖叫|喊/.test(r))return vcCloneScene(byId("interrupt"),item,{intro:pre+byId("interrupt").intro});
+if(/推|擠|打|踢|咬|撞|碰|抓|捏/.test(r))return vcCloneScene(byId("push"),item,{intro:pre+byId("push").intro});
+if(/不聽|跑|離開|不排隊|排隊|亂跑|不坐|站起來/.test(r))return vcCloneScene(byId("push"),item,{icon:"👣",bubble:"我要先！",
+intro:pre+"大家排隊等老師，同學沒有排好一直往前擠，宇樂被擠得晃來晃去。",
+feelQ:"排隊被擠，你的心裡是什麼感覺？",
+bridge:"原來沒有排好隊時，同學的心裡也是這種感覺呀。",
+repairQ:"下次老師說排隊，可以怎麼做？",
+options:[["🧍","站在腳印上，聽老師說",1],["🏃","跑到最前面",0],["🖐️","推前面的人",0]],
+hint:"往前擠，同學會不舒服。試試看站在腳印上等。",
+happy:"大家排得整整齊齊，老師笑著說：向日葵班好棒！"});
+return vcCloneScene(byId("words"),item,{icon:"💛",prop:"💛",act:"words",bubble:"……",
+intro:"在教室裡發生了「"+r+"」。換你當同學，感受看看：宇樂的心裡有點不舒服，老師溫柔地陪著你。",
+feelQ:"發生這樣的事，你的心裡是什麼感覺？",
+bridge:"原來同學遇到這樣的事時，心裡也是這種感覺呀。",
+repairQ:"下次遇到這樣的事，可以怎麼做？",
+options:[["🗣️","好好說，請老師幫忙",1],["🌬️","先深呼吸，想一想",1],["📣","大聲喊回去",0]],
+hint:"大聲喊，心裡會更亂。試試看好好說，或先深呼吸。",
+happy:"好好說出來，老師和同學都懂了，心裡舒服多了！"});
+}
+function vcClear(){vcTimers.forEach(clearTimeout);vcTimers=[]}
+function vcStarsGet(){try{const o=JSON.parse(localStorage.getItem("yule_empathy_stars_v50")||"{}");return{total:+o.total||0,days:o.days||{},done:o.done||{}}}catch(e){return{total:0,days:{},done:{}}}}
+function vcStarsAdd(id){const o=vcStarsGet();o.total++;o.days[today()]=(o.days[today()]||0)+1;o.done[id]=(o.done[id]||0)+1;try{localStorage.setItem("yule_empathy_stars_v50",JSON.stringify(o))}catch(e){}return o}
+function vcSceneHTML(sc,mode,faceYule,faceMate){
+ return '<div class="vc-scene'+(mode==="happy"?" happy":"")+'" id="vcscene" data-act="'+sc.act+'">'
+ +'<div class="vc-win" style="left:12px"></div><div class="vc-win" style="right:12px"></div>'
+ +'<div class="vc-board">🌻 全人裕文幼兒園・向日葵班</div>'
+ +'<span class="vc-sun" style="left:6px;bottom:120px">🌻</span><span class="vc-sun" style="right:6px;bottom:150px">🌻</span>'
+ +'<div class="vc-rug"></div><div class="vc-shelf">🧸📚</div>'
+ +'<div class="vc-kid vc-teacher"><span class="vc-face">👩‍🏫</span><span class="vc-body"></span><span class="vc-name">老師</span></div>'
+ +'<div class="vc-kid vc-yule"><span class="vc-face" id="vcfacey">'+faceYule+'</span><span class="vc-body"></span><span class="vc-name">宇樂</span></div>'
+ +'<div class="vc-kid vc-mate"><span class="vc-face" id="vcfacem">'+faceMate+'</span><span class="vc-body"></span><span class="vc-name">'+sc.mate+'</span></div>'
+ +'<div class="vc-prop" id="vcprop">'+sc.prop+'</div>'
+ +'<div class="vc-bubble" id="vcbubble">'+sc.bubble+'</div>'
+ +(mode==="happy"?'<span class="vc-heart" style="left:38%;bottom:190px">💛</span><span class="vc-heart" style="left:55%;bottom:215px">💛</span><span class="vc-heart" style="left:47%;bottom:240px">⭐</span>':"")
+ +'</div>';
+}
+function vcHome(silent){
+vcClear();vcState=null;const st=vcStarsGet();
+vcTopCache=(typeof logsReady!=="undefined"&&logsReady)?vcTopReasons():[];
+let topHtml='<div class="vc-h3">📋 老師紀錄裡最常扣分的</div>';
+if(typeof logsReady==="undefined"||!logsReady){
+topHtml+='<div class="vc-sub" style="font-size:15px">紀錄載入中…等一下下就好 🌻</div>';
+}else if(!vcTopCache.length){
+topHtml+='<div class="vc-sub" style="font-size:15px">還沒有扣分紀錄，先玩下面的練習情境 🌻</div>';
+}else{
+topHtml+='<div class="vc-sub" style="font-size:14px">點一個，換你當同學感受看看</div><div class="vc-top">'
++vcTopCache.map((it,i)=>'<button data-vctop="'+i+'">'+esc(it.reason)+(st.done["rec:"+it.key]?' ⭐':'')
++'<small>出現 '+it.count+' 次'+(it.lastD?'・最近 '+esc(it.lastD.slice(5)):'')+(it.ctx?'・'+esc(it.ctx):'')+'</small></button>').join("")
++'</div>';
+}
+$("vcbody").innerHTML='<div style="font-size:52px">🌻</div><h2>向日葵班虛擬教室</h2>'
++'<div class="vc-sub">換個位置想一想：<br>如果我是同學，心裡會是什麼感覺？</div>'
++'<div class="vc-stars" style="margin:10px 0">⭐ 同理心星星 '+st.total+' 顆・今天 '+(st.days[today()]||0)+' 顆</div>'
++topHtml
++'<div class="vc-h3">🌻 練習情境</div>'
++'<div class="vc-grid">'+VC_SCENES.map((sc,i)=>'<button data-vc="'+i+'"><b>'+sc.icon+'</b>'+esc(sc.title)+(st.done[sc.id]?' ⭐':'')+'</button>').join("")+'</div>'
++'<div class="vc-sub" style="margin-top:10px;font-size:14px">慢慢來，沒有答錯這回事</div>';
+document.querySelectorAll("[data-vc]").forEach(b=>b.onclick=()=>vcPlay(+b.dataset.vc));
+document.querySelectorAll("[data-vctop]").forEach(b=>b.onclick=()=>{const it=vcTopCache[+b.dataset.vctop];if(it)vcPlayScene(vcSceneForReason(it))});
+if(!silent)speak("向日葵班虛擬教室。換個位置想一想，如果我是同學，心裡會是什麼感覺？選一個情境吧",true);
+}
+function vcPlay(i){vcPlayScene(VC_SCENES[i])}
+function vcPlayScene(sc){
+vcClear();vcState={sc,step:1,feel:null,starred:false};
+$("vcbody").innerHTML='<h2>'+sc.icon+' '+esc(sc.title)+'</h2><div class="vc-sub">'+esc(sc.intro)+'</div>' 
+ +vcSceneHTML(sc,"act","🙂","🙂")
+ +'<button class="vc-wide" id="vcnext1">我感覺到了，下一頁 ➜</button>';
+ speak(sc.intro,true);
+ vcTimers.push(setTimeout(()=>{const el=$("vcscene");if(!el)return;el.classList.add("play");
+  const bb=$("vcbubble");if(bb)bb.classList.add("show");
+  const fy=$("vcfacey");if(fy)fy.textContent="😲";beep(392,.18)},900));
+ $("vcnext1").onclick=vcFeel;
+}
+function vcFeel(){
+ vcClear();const sc=vcState.sc;vcState.step=2;
+ $("vcbody").innerHTML='<h2>你的感覺是？</h2><div class="vc-sub">'+esc(sc.feelQ)+'</div>'
+ +vcSceneHTML(sc,"act","🥺","🙂")
+ +'<div class="vc-grid">'+VC_FEELS.map(f=>'<button data-vcfeel="'+f[0]+f[1]+'"><b>'+f[0]+'</b>'+f[1]+'</button>').join("")+'</div>';
+ const el=$("vcscene");if(el)el.classList.add("play");
+ document.querySelectorAll("[data-vcfeel]").forEach(b=>b.onclick=()=>vcBridge(b.dataset.vcfeel));
+ speak(sc.feelQ,true);
+}
+function vcBridge(feel){
+ vcClear();const sc=vcState.sc;vcState.feel=feel;vcState.step=3;
+ $("vcbody").innerHTML='<h2>原來是這種感覺 💛</h2>'
+ +'<div class="vc-sub">你覺得「'+esc(feel)+'」。<br>'+esc(sc.bridge)+'</div>'
+ +vcSceneHTML(sc,"act","🥺","🥺")
+ +'<button class="vc-wide" id="vcnext2">那下次可以怎麼做？ ➜</button>';
+ speak("你覺得"+feel.replace(/[^一-鿿]/g,"")+"。"+sc.bridge,true);
+ $("vcnext2").onclick=vcRepair;
+}
+function vcRepair(){
+ vcClear();const sc=vcState.sc;vcState.step=4;
+ $("vcbody").innerHTML='<h2>下次可以怎麼做？</h2><div class="vc-sub">'+esc(sc.repairQ)+'</div>'
+ +vcSceneHTML(sc,"act","🙂","🥺")
+ +'<div class="vc-grid" style="grid-template-columns:1fr">'
+ +sc.options.map((o,i)=>'<button data-vcrep="'+i+'" style="min-height:60px">'+o[0]+' '+esc(o[1])+'</button>').join("")+'</div>'
+ +'<div class="vc-sub" id="vchint" style="margin-top:8px;min-height:24px"></div>';
+ speak(sc.repairQ,true);
+ document.querySelectorAll("[data-vcrep]").forEach(b=>b.onclick=()=>{
+  const o=sc.options[+b.dataset.vcrep];
+  if(o[2]){vcDone()}else{const h=$("vchint");if(h)h.textContent="💛 "+sc.hint;beep(330,.15);speak(sc.hint,true)}
+ });
+}
+function vcDone(){
+ vcClear();const sc=vcState.sc;
+ let st=vcStarsGet();
+ if(!vcState.starred){vcState.starred=true;st=vcStarsAdd(sc.id)}
+ if(typeof chime==="function")chime();
+ $("vcbody").innerHTML='<h2>⭐ 同理心星星 +1</h2><div class="vc-sub">'+esc(sc.happy)+'<br>宇樂有想到別人的感覺，真棒！</div>'
+ +vcSceneHTML(sc,"happy","😄","😄")
+ +'<div class="vc-stars" style="margin-bottom:10px">⭐ 同理心星星共 '+st.total+' 顆・今天 '+(st.days[today()]||0)+' 顆</div>'
+ +'<button class="vc-wide" id="vcnext3">再玩一個情境 🌻</button>';
+ speak(sc.happy+"宇樂有想到別人的感覺，得到一顆同理心星星，真棒",true);
+ $("vcnext3").onclick=()=>vcHome();vcCardUI();
+}
+function vcCardUI(){const el=$("empstars");const st=vcStarsGet();
+if(el){let t="⭐ 同理心星星 "+st.total+" 顆・今天 "+(st.days[today()]||0)+" 顆";
+try{if(typeof logsReady!=="undefined"&&logsReady){const top=vcTopReasons();if(top.length)t+="・最常練習："+top[0].reason}}catch(e){}
+el.textContent=t}
+const ov=$("vcov");
+if(ov&&ov.classList.contains("on")&&!vcState&&$("vcbody")&&$("vcbody").querySelector("[data-vc]"))vcHome(true);
+}
+function vcOpen(){$("vcov").classList.add("on");if(typeof v39FabUI==="function")v39FabUI();vcHome()}
+function vcClose(){vcClear();vcState=null;$("vcov").classList.remove("on");if(window.speechSynthesis)speechSynthesis.cancel();if(typeof v39FabUI==="function")v39FabUI();vcCardUI()}
+$("vcx").onclick=vcClose;
+(function vcCard(){
+ const p1=$("p1"),nav=$("subnav");if(!p1||!nav||$("empcard"))return;
+ const card=document.createElement("div");card.id="empcard";
+ card.innerHTML='<button id="empbtn">🌻 向日葵班虛擬教室<span>換個位置想一想，體會同學的感覺・<span id="empstars"></span></span></button>';
+ p1.insertBefore(card,nav);$("empbtn").onclick=vcOpen;vcCardUI();
+})();
+
 cfg();render();setTimeout(resize,120);
 </script>
 </body>
