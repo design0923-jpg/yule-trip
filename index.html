@@ -567,7 +567,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 .cockpit.playing.op-mode #opwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
 .cockpit.playing.op-mode .op-step{min-height:48px;font-size:14px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cockpit.playing.op-mode .op-step:nth-child(5){grid-column:1/-1}
-/* ===== v45 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
+/* ===== v46 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
 #topbtns{max-width:none;overflow:visible}
 #who{min-height:48px;padding:10px 14px;font-size:15px;border-radius:999px}
 #usersheet .uopt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -575,6 +575,16 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 #usersheet .uopt button{min-height:48px;min-width:132px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
 #usersheet .uopt button:active{transform:scale(.97)}
 #logoutbtn{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+</style>
+<style>
+/* ===== v46 小地圖＋進度條移至 boarding pass 上方 ===== */
+#navcard{display:flex;gap:12px;align-items:center;padding:10px 12px}
+#navcard #mapbox{position:relative;right:auto;top:auto;width:46%;flex:0 0 46%;transform-origin:left center;z-index:6}
+#navcard #mapbox.big{transform:scale(1.9);z-index:60}
+@media(hover:hover){#navcard #mapbox:hover{transform:scale(1.9);z-index:60}}
+@media(max-width:480px){#navcard #mapbox.big{transform:scale(1.85)}}
+#navcard #hud{position:static;flex:1;min-width:0;background:none;box-shadow:none;padding:0;border-radius:0}
+#navcard #fly{font-size:15px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -584,6 +594,12 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
   <div id="topbtns">
    <button id="who" aria-label="目前使用者，點按開啟設定選單" aria-haspopup="dialog"></button>
   </div>
+  <div id="v39guide" aria-hidden="true"></div><div id="v39sub" aria-live="polite"></div>
+ </div>
+ <div id="side">
+  <div id="content">
+   <div class="pn on" id="p1">
+    <div class="card" id="navcard">
   <div id="mapbox" title="靠近或點擊可放大地圖">
    <svg id="mm" viewBox="0 0 300 104">
     <defs>
@@ -616,11 +632,8 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
     </g>
    </svg>
   </div>
-  <div id="v39guide" aria-hidden="true"></div><div id="v39sub" aria-live="polite"></div><div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i><span id="barplane">✈️</span></div></div>
- </div>
- <div id="side">
-  <div id="content">
-   <div class="pn on" id="p1">
+     <div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i><span id="barplane">✈️</span></div></div>
+    </div>
     <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div id="bp-route">KHH → NRT</div><div class="real-hero" id="bp-hero" data-hero="narita" aria-label="成田機場與富士山"></div><div id="bp-sky"></div><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div><div class="bp-tear"></div><div class="bp-foot"><span>座位 1A・機長席</span><div class="bp-barcode" aria-hidden="true"></div></div></div>
     <div id="tkban"></div>
     <div id="remban"></div>
@@ -868,7 +881,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v45</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v46</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -3515,7 +3528,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v45",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v46",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -4822,7 +4835,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v45・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v46・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
