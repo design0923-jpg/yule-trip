@@ -567,6 +567,14 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 .cockpit.playing.op-mode #opwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
 .cockpit.playing.op-mode .op-step{min-height:48px;font-size:14px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cockpit.playing.op-mode .op-step:nth-child(5){grid-column:1/-1}
+/* ===== v45 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
+#topbtns{max-width:none;overflow:visible}
+#who{min-height:48px;padding:10px 14px;font-size:15px;border-radius:999px}
+#usersheet .uopt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+#usersheet .uopt .ulab{flex:1;font-weight:700;font-size:15px}
+#usersheet .uopt button{min-height:48px;min-width:132px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+#usersheet .uopt button:active{transform:scale(.97)}
+#logoutbtn{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -574,12 +582,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
  <div id="stage">
   <canvas id="c"></canvas>
   <div id="topbtns">
-   <button id="who" aria-label="目前使用者，點按登出或登入"></button>
-   <button id="camv" aria-label="切換鏡頭遠近">🎥 遠景</button>
-   <button id="livv" aria-label="切換飛機塗裝">🎨 標準機</button>
-   <button id="skyv" aria-label="切換天色">☀️ 自動天色</button>
-   <button id="xmasv" aria-label="切換聖誕雪景">🎄 聖誕雪景</button>
-   <button id="vbtn" title="切換語音播報" aria-label="切換語音播報">🔊</button>
+   <button id="who" aria-label="目前使用者，點按開啟設定選單" aria-haspopup="dialog"></button>
   </div>
   <div id="mapbox" title="靠近或點擊可放大地圖">
    <svg id="mm" viewBox="0 0 300 104">
@@ -865,7 +868,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v44</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v45</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -935,6 +938,13 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 <div class="custrow"><input id="fcn" type="number" value="10" inputmode="numeric" aria-label="公里數"><input id="fcm" type="text" placeholder="原因(選填)" aria-label="加扣分原因"></div>
 <div class="custbtns"><button class="gb" id="fca"><b>＋</b>加哩程</button><button class="gb r" id="fcs"><b>－</b>扣哩程</button></div><div class="sub" style="font-weight:700;margin-bottom:6px">🌟 好行為加哩程</div><div class="sheetgrid" id="fabgood"></div><div class="sub" style="font-weight:700;margin:14px 0 6px">➖ 要提醒扣哩程（按兩次確認）</div><div class="sheetgrid" id="fabbad"></div></div></div>
 <div class="sheetov" id="ctxsheet" role="dialog" aria-modal="true" aria-label="選擇發生情境"><div class="sheet"><button class="sheetx" id="ctxx" aria-label="關閉情境選擇">✕</button><h3>🕐 這是什麼時候發生的？</h3><div class="chips" id="ctxchips"></div><button class="btn g" id="ctxskip" style="min-height:52px">跳過，不記錄情境</button></div></div>
+<div class="sheetov" id="usersheet" role="dialog" aria-modal="true" aria-label="使用者設定"><div class="sheet"><button class="sheetx" id="userx" aria-label="關閉使用者設定">✕</button><h3 id="usertitle">⚙️ 設定</h3>
+<div class="uopt"><span class="ulab">🎥 鏡頭</span><button id="camv" aria-label="切換鏡頭遠近">🎥 遠景</button></div>
+<div class="uopt"><span class="ulab">🎨 飛機塗裝</span><button id="livv" aria-label="切換飛機塗裝">🎨 標準機</button></div>
+<div class="uopt"><span class="ulab">☀️ 天色</span><button id="skyv" aria-label="切換天色">☀️ 自動天色</button></div>
+<div class="uopt"><span class="ulab">🎄 場景主題</span><button id="xmasv" aria-label="切換聖誕雪景">🎄 聖誕雪景</button></div>
+<div class="uopt"><span class="ulab">🔊 語音播報</span><button id="vbtn" title="切換語音播報" aria-label="切換語音播報">🔊 語音開</button></div>
+<button id="logoutbtn">登出</button></div></div>
 <div id="toast" role="status" aria-live="polite"><span id="toasttxt"></span><button id="toastundo">↩️ 撤銷</button></div>
 <div id="calmov" role="dialog" aria-modal="true" aria-label="冷靜模式"><div id="calmbody" style="width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center"></div><button class="calmx" id="calmx">先不要，離開冷靜模式</button></div>
 <div id="transov" role="dialog" aria-modal="true" aria-label="那霸轉機"><div id="transplane">✈️</div><h2>降落那霸機場，轉機囉！🔁</h2><div style="font-size:17px">宇樂機長換一架飛機，繼續飛往仙台！</div><div class="sub" style="margin-top:14px">點一下跳過</div></div>
@@ -1072,7 +1082,7 @@ function speak(txt,now){
   u.onend=fin;u.onerror=fin;setTimeout(fin,Math.max(3000,txt.length*420));
   spN++;speechSynthesis.speak(u)}catch(e){res()}})}
 const say=async(t,min)=>{const p=speak(t);await Promise.all([p,new Promise(r=>setTimeout(r,voiceOn?300:(min||1500)))])};
-function syncVoiceUI(){$("mbtn").textContent=voiceOn?"🔊 語音開":"🔇 靜音";if($("vbtn"))$("vbtn").textContent=voiceOn?"🔊":"🔇"}
+function syncVoiceUI(){$("mbtn").textContent=voiceOn?"🔊 語音開":"🔇 靜音";if($("vbtn"))$("vbtn").textContent=voiceOn?"🔊 語音開":"🔇 靜音"}
 $("mbtn").onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem("yule_voice",voiceOn?"1":"0")}catch(e){}syncVoiceUI();if(!voiceOn){if(window.speechSynthesis)speechSynthesis.cancel();engineStop()}else if(g.on){engineStart();engineSet(g.n/5)}};
 if($("vbtn"))$("vbtn").onclick=()=>$("mbtn").click();
 
@@ -1142,7 +1152,10 @@ $("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pi
  try{await signInWithEmailAndPassword(auth,em,pw)}
  catch(e){const c=e.code||"";$("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤，請再試一次":"網路不穩，登入失敗，請檢查網路後再試一次"}};
 function who(){document.body.classList.toggle("role-t",user>=2);if(user>=0)setTimeout(()=>enablePush(false),0);$("who").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" ▾":"登入"}
-$("who").onclick=()=>{if(user>=0&&!confirm("要登出嗎？登出後要重新輸入密碼才能記錄。"))return;if(auth)signOut(auth)};
+$("who").onclick=()=>{$("usertitle").textContent=user>=0?USERS[user][0]+" "+USERS[user][1]+" 的設定":"⚙️ 設定";$("logoutbtn").textContent=user>=0?"登出":"登入";$("usersheet").classList.add("on")};
+$("userx").onclick=()=>$("usersheet").classList.remove("on");
+$("usersheet").addEventListener("click",e=>{if(e.target.id==="usersheet")$("usersheet").classList.remove("on")});
+$("logoutbtn").onclick=()=>{if(user>=0&&!confirm("要登出嗎？登出後要重新輸入密碼才能記錄。"))return;$("usersheet").classList.remove("on");if(auth)signOut(auth)};
 /* 推播通知 */
 let myToken="";
 async function enablePush(ask){
@@ -3502,7 +3515,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v44",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v45",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -4809,7 +4822,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v44・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v45・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -5628,7 +5641,7 @@ function v44ModalVisible(el){if(!el)return false;
  if(el.classList.contains("sheetov")||el.id==="calmov"||el.id==="transov")return el.classList.contains("on");
  return el.style.display==="flex"}
 function v44A11yInit(){try{
- const ids=["login","pop","recapov","fabsheet","ctxsheet","calmov","transov","gmov","brov"];
+ const ids=["login","pop","recapov","fabsheet","ctxsheet","usersheet","calmov","transov","gmov","brov"];
  const state={};let restoreTo=null;
  const check=el=>{
   const vis=v44ModalVisible(el);
