@@ -567,7 +567,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 .cockpit.playing.op-mode #opwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
 .cockpit.playing.op-mode .op-step{min-height:48px;font-size:14px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cockpit.playing.op-mode .op-step:nth-child(5){grid-column:1/-1}
-/* ===== v46 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
+/* ===== v47 身分頭貼＋設定 sheet（topbtns 濃縮） ===== */
 #topbtns{max-width:none;overflow:visible}
 #who{min-height:48px;padding:10px 14px;font-size:15px;border-radius:999px}
 #usersheet .uopt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -577,14 +577,17 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 #logoutbtn{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
 </style>
 <style>
-/* ===== v46 小地圖＋進度條移至 boarding pass 上方 ===== */
-#navcard{display:flex;gap:12px;align-items:center;padding:10px 12px}
-#navcard #mapbox{position:relative;right:auto;top:auto;width:46%;flex:0 0 46%;transform-origin:left center;z-index:6}
-#navcard #mapbox.big{transform:scale(1.9);z-index:60}
-@media(hover:hover){#navcard #mapbox:hover{transform:scale(1.9);z-index:60}}
-@media(max-width:480px){#navcard #mapbox.big{transform:scale(1.85)}}
-#navcard #hud{position:static;flex:1;min-width:0;background:none;box-shadow:none;padding:0;border-radius:0}
-#navcard #fly{font-size:15px;line-height:1.4}
+/* ===== v47 小地圖併入 boarding pass 頂部，進度只留一條 ===== */
+#routecard .bp-top{display:flex;gap:12px;align-items:center}
+#routecard .bp-top-main{flex:1;min-width:0}
+#routecard #bp-route{margin:6px 0 2px}
+#routecard #mapbox{position:relative;right:auto;top:auto;width:40%;max-width:152px;flex:0 0 40%;transform-origin:right center;z-index:6;background:rgba(13,38,66,.72);border:1px solid rgba(125,211,252,.35);box-shadow:0 4px 14px rgba(2,20,40,.35)}
+#routecard #mapbox.big{transform:scale(2.05);z-index:60}
+@media(hover:hover){#routecard #mapbox:hover{transform:scale(2.05);z-index:60}}
+#routecard #fly{font-size:13.5px;line-height:1.35;color:var(--sub);white-space:nowrap}
+#routecard #hud{position:static;background:none;box-shadow:none;padding:0;border-radius:0;margin:0 0 10px}
+#routecard #track{height:10px;margin-top:0}
+#routecard #barplane{font-size:17px}
 </style>
 </head>
 <body>
@@ -599,11 +602,10 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
  <div id="side">
   <div id="content">
    <div class="pn on" id="p1">
-    <div class="card" id="navcard">
-  <div id="mapbox" title="靠近或點擊可放大地圖">
+      <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div class="bp-top"><div class="bp-top-main"><div id="bp-route">KHH → NRT</div><div id="fly"></div></div><div id="mapbox" title="靠近或點擊可放大地圖">
    <svg id="mm" viewBox="0 0 300 104">
     <defs>
-     <linearGradient id="msea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+     <linearGradient id="msea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4e79"/><stop offset="1" stop-color="#0d2f52"/></linearGradient>
     </defs>
     <rect width="300" height="104" fill="url(#msea)" rx="8"/>
     <g stroke="#fff" stroke-opacity=".35" stroke-width=".7">
@@ -620,8 +622,8 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
     <g id="mfuji"><path d="M259 24l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/></g><g id="mtransfer"></g>
     <path id="mrt" d="M29 92Q150 8 280 22" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
     <path id="mfl" d="M29 92Q150 8 280 22" fill="none" stroke="#ff7a1a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 999"/>
-    <text x="45" y="99" font-size="10" font-weight="700" fill="#0f172a">小港 KHH</text>
-    <text id="mdest" x="288" y="40" font-size="10" font-weight="700" text-anchor="end" fill="#0f172a">成田 NRT</text>
+    <text x="45" y="99" font-size="10" font-weight="700" fill="#e8f3ff">小港 KHH</text>
+    <text id="mdest" x="288" y="40" font-size="10" font-weight="700" text-anchor="end" fill="#e8f3ff">成田 NRT</text>
     <circle id="mpulse" class="rpulse" cx="29" cy="92" r="6" fill="none" stroke="#ff7a1a" stroke-width="2"/>
     <g id="mship" transform="translate(33,98)">
      <path d="M-6 0 L6 0 L4 3 L-4 3 Z" fill="#111827" stroke="#fbbf24" stroke-width=".8"/>
@@ -631,10 +633,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
      <path d="M-7 2 L0 -2 L7 2 L0 -8 Z" fill="#1b3f9a" stroke="#fff" stroke-width="1.2"/>
     </g>
    </svg>
-  </div>
-     <div id="hud"><div id="fly"></div><div class="track" id="track"><i id="bar"></i><span id="barplane">✈️</span></div></div>
-    </div>
-    <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div id="bp-route">KHH → NRT</div><div class="real-hero" id="bp-hero" data-hero="narita" aria-label="成田機場與富士山"></div><div id="bp-sky"></div><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div><div class="bp-tear"></div><div class="bp-foot"><span>座位 1A・機長席</span><div class="bp-barcode" aria-hidden="true"></div></div></div>
+  </div></div><div class="real-hero" id="bp-hero" data-hero="narita" aria-label="成田機場與富士山"></div><div id="hud"><div class="track" id="track"><i id="bar"></i><span id="barplane">✈️</span></div></div><b id="trip"></b><div class="sub" id="nxt"></div><div class="sub" id="shipst" style="margin-top:4px;font-weight:600"></div><div class="bp-tear"></div><div class="bp-foot"><span>座位 1A・機長席</span><div class="bp-barcode" aria-hidden="true"></div></div></div>
     <div id="tkban"></div>
     <div id="remban"></div>
     <div class="card" id="opcard">
@@ -881,7 +880,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v46</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v47</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -3528,7 +3527,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v46",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v47",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -4835,7 +4834,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v46・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v47・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
