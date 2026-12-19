@@ -718,7 +718,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 </style>
 
 <style>
-/* ===== v61 首頁功能 dock（左右橫滑卡片） ===== */
+/* ===== v62 首頁功能 dock（左右橫滑卡片） ===== */
 #calmcard,#empcard,#cpcard{display:none!important}
 #dockcard{order:4;margin:12px 0 2px}
 #dockcard .dock-title{font-size:13px;font-weight:800;letter-spacing:.14em;margin:0 4px 8px;color:var(--muted,#7c8aa0)}
@@ -773,6 +773,23 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 
 #vcov{z-index:72}#cpov{z-index:73}#calmov{z-index:70}
 body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
+</style>
+<style>/* v62 SVG icon sizing fix: icons must never overflow/overlap labels */
+.vc-card{display:flex;flex-direction:column;align-items:stretch}
+.vc-card .vc-thumb{display:flex;align-items:center;justify-content:center;height:90px;overflow:hidden;flex:0 0 90px}
+.vc-card .vc-thumb svg{height:84px;width:auto;max-width:88%;display:block}
+.vc-card .vc-lab{display:block;position:relative;z-index:1}
+.vc-top .vc-tthumb{display:flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:56px;overflow:hidden}
+.vc-top .vc-tthumb svg{width:50px;height:50px;display:block}
+.vc-feel{display:flex;flex-direction:column;align-items:center;gap:4px}
+.vc-feel svg{width:72px;height:72px;display:block;flex:0 0 auto}
+.vc-rep svg{flex:0 0 52px;width:52px;height:52px;display:block}
+.vc-prop svg{width:88px;height:88px;display:block}
+.vc-heart svg{width:44px;height:44px;display:block}
+.vc-facebadge{display:grid;place-items:center;overflow:hidden}
+.vc-facebadge svg{width:100%;height:100%;display:block}
+.vc-kid svg.vc-charsvg{display:block;margin:0 auto;max-width:100%}
+@media(max-width:380px){.vc-card .vc-thumb{height:84px;flex-basis:84px}.vc-card .vc-thumb svg{height:78px}}
 </style>
 </head>
 <body>
@@ -1065,7 +1082,7 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v61</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v62</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -3915,7 +3932,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v61",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v62",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5222,7 +5239,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v61・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v62・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7099,7 +7116,7 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
  else nav.parentNode.insertBefore(card,nav);
  $("cpbtn").onclick=cpOpen})();
 
-/* ===== v61 首頁功能 dock：虛擬教室直接開啟 ===== */
+/* ===== v62 首頁功能 dock：虛擬教室直接開啟 ===== */
 (function homeDock(){
  const p1=$("p1"),route=$("routecard");if(!p1||!route||$("dockcard"))return;
  const dock=document.createElement("div");dock.id="dockcard";
