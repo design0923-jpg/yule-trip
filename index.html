@@ -718,7 +718,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 </style>
 
 <style>
-/* ===== v63 首頁功能 dock（左右橫滑卡片） ===== */
+/* ===== v64 首頁功能 dock（左右橫滑卡片） ===== */
 #calmcard,#empcard,#cpcard{display:none!important}
 #dockcard{order:4;margin:12px 0 2px}
 #dockcard .dock-title{font-size:13px;font-weight:800;letter-spacing:.14em;margin:0 4px 8px;color:var(--muted,#7c8aa0)}
@@ -774,7 +774,7 @@ body.v39-pending .gb,body.v39-pending .rbtn{opacity:.75}
 #vcov{z-index:72}#cpov{z-index:73}#calmov{z-index:70}
 body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
 </style>
-<style>/* v63 SVG icon sizing fix: icons must never overflow/overlap labels */
+<style>/* v64 SVG icon sizing fix: icons must never overflow/overlap labels */
 .vc-card{display:flex;flex-direction:column;align-items:stretch}
 .vc-card .vc-thumb{display:flex;align-items:center;justify-content:center;height:90px;overflow:hidden;flex:0 0 90px}
 .vc-card .vc-thumb svg{height:84px;width:auto;max-width:88%;display:block}
@@ -1082,7 +1082,7 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v63</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v64</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -3932,7 +3932,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v63",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v64",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5239,7 +5239,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v63・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v64・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -6435,10 +6435,10 @@ const CP_SPOTS={
  gate:{t:"🚪 行人校門・瑞吉街",d:"這是行人校門，面對瑞吉街，旁邊是寫著學校名字的招牌牆，柵欄門會橫移打開。學校還有第二個車輛校門，在西邊。",view:"gate",run:[-3,31]},
  gate2:{t:"🚗 車輛校門",d:"第二個校門在西南邊，是寬寬的車輛橫移門，旁邊有警衛室，裡面是車道和機車停放區。點門會橫移打開。",view:"gate2",run:[-47,34]},
  office:{t:"🏢 玄關・辦公室",d:"玄關旁邊是辦公室。宇樂每天從這裡往前走，扶著扶手上樓梯，到東側二樓的向日葵班。",view:"office",act:1,run:[8,31]},
- yard:{t:"🎠 庭院遊戲區",d:"格子磚廣場連著扇形活動地面，西邊停著老師的機車，還有向日葵風車轉啊轉。",view:"yard",run:[-9,16]},
- garden:{t:"🌳 花園",d:"東邊的花園有草地、一排小樹、紅色的花，還有木頭平台和木格柵欄。",view:"garden",run:[51,20]},
+ yard:{t:"🎠 庭院遊戲區",d:"格子磚廣場連著地景式遊戲場：小山丘滑梯、鑽洞、沙坑、鞦韆和平衡木，還有向日葵風車轉啊轉。",view:"yard",run:[-9,16]},
+ garden:{t:"🌳 花園",d:"東邊的花園有草地、一排小樹、紅色的花、木頭平台，還有一棵大芒果樹，夏天會結芒果喔。",view:"garden",run:[51,20]},
  solar:{t:"☀️ 太陽能屋頂",d:"北邊和中間建築的屋頂鋪了好多深藍色的太陽能板，曬太陽就可以發電，幫忙照顧地球。",view:"aerial",run:[0,-13]},
- elephant:{t:"🐘 大象藝術・奇想象",d:"主樓像一隻大象，四根柱子是象腿，頭上頂著紅蘋果和太陽能板，小鳥也來做客。點大象鼻子，會噴水喔！",view:"yard",run:[15,34]},
+ elephant:{t:"🐘 大象藝術・奇想象",d:"主樓像一隻大象，四根柱子是象腿，頭上頂著紅蘋果，旁邊有太陽、小鳥和樹。點大象鼻子，會噴水喔！",view:"yard",run:[15,34]},
  yule:{t:"🧒 宇樂",d:"嗨！我是宇樂，這是我的幼兒園全人裕文。點一個地方，我就跑過去給你看！",view:null}};
 const CP_NODES={street:[-3,45.5],gate:[-3,39.5],plaza:[-3,31],yard:[-9,16],west:[-24,30],main:[19,33],class:[19,33],gate2:[-47,34],street2:[-47,45.5],office:[8,31],
  elephant:[15,34],stair:[28,34],sign:[-23,35.5],garden:[51,20],lawn:[-50,18],north:[0,-13],mid:[-16,-8],east:[40,-8]};
@@ -6822,6 +6822,74 @@ function cpBuild(){
   const cm=new T.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.92});
   [[0,0,0,5],[4.6,-.6,.8,3.6],[-4.6,-.5,-.6,3.8],[1.6,1.4,-.4,3.2]].forEach(b=>{
    const m=new T.Mesh(new T.SphereGeometry(b[3],14,10),cm);m.position.set(b[0],b[1],b[2]);m.scale.y=.55;cl.add(m)})}
+
+ /* ===== v64 細節：地景式共融遊戲場＋芒果樹＋清水模線條＋街景 ===== */
+ const det=new T.Group();CP.scene.add(det);
+ /* 地景小山丘＋滑梯＋鑽洞（庭院北側） */
+ const mound=cpBall(6.5,0x7cc25e,-13,0,2,det,{sy:.42});mound.position.y=-.4;
+ const slide=new T.Group();slide.position.set(-8.5,0,5.5);slide.rotation.y=-.7;det.add(slide);
+ cpBox(1.7,.22,6.4,0xf59e0b,0,1.55,0,slide,{rx:.42});
+ cpBox(.18,.5,6.4,0xd97706,-.85,1.75,0,slide,{rx:.42});cpBox(.18,.5,6.4,0xd97706,.85,1.75,0,slide,{rx:.42});
+ for(let i=0;i<4;i++)cpBox(1.5,.16,.5,0xc9a06c,0,.55+i*.62,-3.6-i*.1,slide);
+ const tunnel=cpCyl(1.15,1.15,4.2,0x38bdf8,-18,1.05,6.5,det,{rz:Math.PI/2,ry:.5});
+ /* 沙坑＋平衡木＋鞦韆 */
+ cpBox(8,.35,6,0xe8d9a8,2,.18,4,det,{noShadow:true});
+ cpBox(8.5,.5,.4,0xa87f52,2,.3,1.1,det);cpBox(8.5,.5,.4,0xa87f52,2,.3,6.9,det);
+ cpBox(.4,.5,6,0xa87f52,-2.1,.3,4,det);cpBox(.4,.5,6,0xa87f52,6.1,.3,4,det);
+ cpCyl(.32,.32,5.5,0x9a7448,-4,.65,10,det,{rz:Math.PI/2});
+ const swing=new T.Group();swing.position.set(12,0,2);det.add(swing);
+ [-2.6,2.6].forEach(x=>{cpCyl(.09,.09,4.4,0x57534e,x,2.2,-.8,swing,{rx:.28});cpCyl(.09,.09,4.4,0x57534e,x,2.2,.8,swing,{rx:-.28})});
+ cpCyl(.08,.08,5.6,0x44403c,0,4.35,0,swing,{rz:Math.PI/2});
+ [-1.5,1.5].forEach(x=>{cpCyl(.03,.03,2.4,0x78716c,x-.5,3.1,0,swing);cpCyl(.03,.03,2.4,0x78716c,x+.5,3.1,0,swing);
+  cpBox(1.3,.14,.55,0xdc2626,x,1.85,0,swing)});
+ cpTag(det,"yard");
+ /* 大芒果樹（生命探索）＋芒果 */
+ const mango=new T.Group();mango.position.set(47,0,33);det.add(mango);
+ cpCyl(.45,.7,4.6,0x6b4a2f,0,2.3,0,mango);
+ cpBall(3.6,0x2f7a3e,0,6.6,0,mango,{sy:.85});cpBall(2.6,0x3e8e4f,-2.2,5.4,.8,mango);cpBall(2.4,0x357a43,2.3,5.6,-.6,mango);
+ for(let i=0;i<12;i++){const a=i/12*6.28;cpBall(.34,0xf59e0b,Math.cos(a)*3.1,5.4+((i*29)%10)/6,Math.sin(a)*3.1,mango,{sy:1.25,noShadow:true})}
+ /* 清水模模板線條＋螺栓孔（主樓南面/廚房南面） */
+ for(let i=0;i<4;i++)cpBox(28,.07,.06,0xbdb29c,27,2.2+i*2.6,28.32,det,{noShadow:true});
+ for(let i=0;i<8;i++)for(let j=0;j<3;j++)cpBall(.09,0xa89c84,15+i*3.6,3.4+j*2.6,28.34,det,{sz:.3,noShadow:true});
+ for(let i=0;i<2;i++)cpBox(24,.07,.06,0xbdb29c,-30,1.6+i*2.2,26.32,det,{noShadow:true});
+ /* 大象藝術補：太陽＋小樹（吳騏《奇想象》元素） */
+ const sunD=cpCyl(1.5,1.5,.3,0xfbbf24,33,14.6,26,det,{rx:Math.PI/2.3});
+ for(let i=0;i<8;i++){const a=i/8*6.28;cpBox(.22,1,.18,0xf59e0b,33+Math.cos(a)*2,14.6+Math.sin(a)*2,26,det,{rz:a+Math.PI/2,noShadow:true})}
+ cpTree(15,35.5,.62,false);
+ /* 屋頂水塔＋冷氣室外機＋女兒牆 */
+ cpCyl(1.5,1.5,2.2,0xcbd5e1,-20,10.6,-30,det);cpCyl(1.7,1.7,.3,0x94a3b8,-20,11.85,-30,det);
+ [[24,-2],[30,-4],[-30,-36]].forEach(p=>cpBox(2.2,1.1,1.1,0xe5e7eb,p[0],12.3,p[1],det));
+ /* 玄關無障礙斜坡＋鞋櫃＋雨遮 */
+ cpBox(4,.22,7,0xcfc9ba,1.5,.5,31.5,det,{rx:.1});
+ cpBox(6,1.5,.7,0xc9a06c,8,.85,27.9,det);
+ for(let i=0;i<6;i++)cpBox(.8,.5,.12,[0xef4444,0x38bdf8,0xfacc15,0x22c55e,0xf59e0b,0xa78bfa][i],5.6+i*.95,1.05,28.3,det,{noShadow:true});
+ /* 廚房側門＋瓦斯桶＋送餐推車 */
+ cpBox(2,3,.25,0x78716c,-43.2,1.5,20,det,{ry:Math.PI/2});
+ [[-44.5,23],[-44.5,21.6]].forEach(p=>cpCyl(.55,.55,1.7,0x9ca3af,p[0],.85,p[1],det));
+ cpBox(1.8,.9,1.1,0xd6d3d1,-18,.75,28.5,det);
+ /* 機車格線＋遮雨棚 */
+ for(let i=0;i<7;i++)cpBox(.14,.05,4.6,0xffffff,-27.8+i*2.6,.24,29,det,{noShadow:true});
+ /* 校門前斑馬線＋人行道樹＋255門牌 */
+ for(let i=0;i<6;i++)cpBox(1.1,.06,9.5,0xffffff,-7.5+i*1.9,.14,47.5,det,{noShadow:true});
+ [-58,-38,18,38,58].forEach(x=>cpTree(x,41,.75,false));
+ const numTex=cpTex(160,160,(g)=>{g.fillStyle="#166534";g.fillRect(0,0,160,160);g.fillStyle="#fff";
+  g.font="bold 62px sans-serif";g.textAlign="center";g.fillText("255",80,102)});
+ const plate=new T.Mesh(new T.PlaneGeometry(1.5,1.5),new T.MeshBasicMaterial({map:numTex}));
+ plate.position.set(-9.5,1.7,40.1);det.add(plate);
+ /* 招牌牆前花圃＋旗桿 */
+ for(let i=0;i<16;i++)cpBall(.3,[0xef4444,0xf59e0b,0xec4899,0xfacc15][i%4],-36+i*1.55,.55,40.6,det,{noShadow:true});
+ cpCyl(.07,.1,10,0x9ca3af,-13,5,33,det);
+ const flag=cpBox(2.6,1.5,.08,0x38bdf8,-11.6,9.1,33,det,{noShadow:true});CP.spin.push(flag);
+ /* 西側木欄＋綠籬（面停車場）＋北側圍籬 */
+ for(let i=0;i<14;i++)cpBox(.22,1.5,.14,0xa87f52,-57.5,.75,-24+i*4.2,det);
+ cpBox(.18,.22,58,0xb98d55,-57.5,1.45,3,det);cpHedge(-56,3,54,Math.PI/2);
+ for(let i=0;i<20;i++)cpBox(.2,1.4,.14,0xa87f52,-40+i*4.4,.7,-61.5,det);
+ cpBox(88,.2,.18,0xb98d55,2,1.35,-61.5,det);
+ /* 圖書室/健康中心小招牌 */
+ const libTex=cpTex(512,112,(g)=>{g.fillStyle="#eff6ff";g.fillRect(0,0,512,112);g.strokeStyle="#2563eb";g.lineWidth=8;g.strokeRect(5,5,502,102);
+  g.fillStyle="#1e40af";g.font="bold 50px 'PingFang TC',sans-serif";g.textAlign="center";g.fillText("📚 圖書室",256,74)});
+ const lib=new T.Mesh(new T.PlaneGeometry(6,1.3),new T.MeshBasicMaterial({map:libTex}));
+ lib.position.set(-25,8.6,-14.55);det.add(lib);
  /* 收集向日葵 */
  CP_FLOWERS.forEach(f=>{const g=cpSunflowerMesh(f);if(CP.collected[f.id])g.visible=false});
  cpFlowerUI();
@@ -7127,7 +7195,7 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
  else nav.parentNode.insertBefore(card,nav);
  $("cpbtn").onclick=cpOpen})();
 
-/* ===== v63 首頁功能 dock：虛擬教室直接開啟 ===== */
+/* ===== v64 首頁功能 dock：虛擬教室直接開啟 ===== */
 (function homeDock(){
  const p1=$("p1"),route=$("routecard");if(!p1||!route||$("dockcard"))return;
  const dock=document.createElement("div");dock.id="dockcard";
