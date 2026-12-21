@@ -791,21 +791,7 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
 .vc-kid svg.vc-charsvg{display:block;margin:0 auto;max-width:100%}
 @media(max-width:380px){.vc-card .vc-thumb{height:84px;flex-basis:84px}.vc-card .vc-thumb svg{height:78px}}
 </style>
-<style id="ui65">
-/* v65：首頁排序＝登機證 → 提醒 → 冷靜 → 每日任務 → 功能小站 → 分頁；虛擬教室／校園大按鈕與小站重複，改由小站進入 */
-#routecard{order:1!important}#tkban{order:2!important}#remban{order:3!important}#calmcard{order:4!important}#dailycard{order:5!important}#dockcard{order:6!important}#subnav{order:7!important}#p1 .grp{order:8!important}
-#empcard,#cpcard{display:none!important}
-#subnav button{font-size:15px}
-details.acad{margin:10px 0}
-details.acad>summary{font-size:16px}
-details.acad>.card,details.acad>.dr-card,details.acad>.tesla-card{margin:0 0 6px;box-shadow:none}
-details.fold{background:var(--card);border-radius:16px;padding:2px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-details.fold>summary{font-weight:700;padding:13px 0;cursor:pointer;list-style:none;font-size:15px}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"▾";float:right;color:var(--sub)}
-details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
-</style>
-<style id="ui66">button,[role=button],.feat-card,.chk,.gb,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style></head>
+</head>
 <body>
 <div id="app">
  <div id="stage">
@@ -1096,7 +1082,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v66</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v64</div>
     </div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
@@ -1218,9 +1204,9 @@ const ROUTES=[
    fuji:'<path d="M259 24l-5 6h10z" fill="#fff" stroke="#64748b" stroke-width=".8"/>'}},
  {tot:850,dest:"那霸",destFull:"那霸機場",code:"OKA",title:"小港 ✈ 那霸",ticket:"小港 ⇄ 那霸",
   out:"小港 ➜ 那霸",back:"那霸 ➜ 小港",wx:["那霸",26.21,127.68],
-  ms:[{k:0,n:"小港機場",e:"🛫"},{k:150,n:"台灣東部外海",e:"🌊"},{k:340,n:"與那國・先島群島",e:"🏝️"},{k:560,n:"宮古島",e:"🐢"},{k:775,n:"久米島",e:"🌺"},{k:820,n:"那霸市上空",e:"🏙️"},{k:850,n:"那霸機場",e:"🛬"}],
+  ms:[{k:0,n:"小港機場",e:"🛫"},{k:150,n:"台灣東部外海",e:"🌊"},{k:300,n:"先島群島",e:"🏝️"},{k:450,n:"宮古島",e:"🐢"},{k:600,n:"沖繩本島南端",e:"🌺"},{k:750,n:"那霸市上空",e:"🏙️"},{k:850,n:"那霸機場",e:"🛬"}],
   map:{path:"M29 92C75 72 135 58 192 44",destXY:[196,64],destAnchor:"start",
-   land:'<ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/><ellipse cx="93.2" cy="69.5" rx="3.4" ry="1.7" transform="rotate(-16 93.2 69.5)"/><ellipse cx="112.0" cy="64.2" rx="4.2" ry="2.1" transform="rotate(-15 112.0 64.2)"/><ellipse cx="135.8" cy="57.9" rx="4.8" ry="2.3" transform="rotate(-14 135.8 57.9)"/><ellipse cx="177.1" cy="47.6" rx="3.2" ry="1.7" transform="rotate(-14 177.1 47.6)"/><ellipse cx="203" cy="40" rx="13" ry="3.2" transform="rotate(-28 203 40)"/>',
+   land:'<ellipse cx="37" cy="86" rx="7" ry="14" transform="rotate(15 37 86)"/><ellipse cx="88" cy="70" rx="7" ry="3" transform="rotate(-18 88 70)"/><ellipse cx="112" cy="63" rx="6" ry="2.6" transform="rotate(-18 112 63)"/><ellipse cx="138" cy="55" rx="6.5" ry="3" transform="rotate(-18 138 55)"/><ellipse cx="163" cy="49" rx="5" ry="2.4" transform="rotate(-18 163 49)"/><ellipse cx="216" cy="36" rx="30" ry="7.5" transform="rotate(-22 216 36)"/>',
    fuji:""}},
  {tot:2670,dest:"仙台",destFull:"仙台機場",code:"SDJ",title:"小港 ✈ 那霸 🔁 仙台",ticket:"小港 ⇄ 那霸 ⇄ 仙台",
   out:"小港 ➜ 那霸 ➜ 仙台",back:"仙台 ➜ 那霸 ➜ 小港",wx:["仙台",38.14,140.92],transferK:850,
@@ -1457,7 +1443,7 @@ function step(n){$("lg1").style.display=n===1?"block":"none";$("lg2").style.disp
 document.querySelectorAll("#us button").forEach(b=>b.onclick=()=>{pick=+b.dataset.u;$("lgn").textContent=USERS[pick][0]+" "+USERS[pick][1];$("pin").value="";step(2);setTimeout(()=>$("pin").focus(),50)});
 $("lgb").onclick=()=>step(1);
 $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
-$("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4,8}$/.test(pin)){$("lge").textContent="請輸入 4～8 位數密碼";return}
+$("lgo").onclick=async()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pin)){$("lge").textContent="請輸入 4 位數密碼";return}
  const em=UID[pick]+"@yule.app",pw="yule-"+pin;$("lge").textContent="登入中…";
  try{await signInWithEmailAndPassword(auth,em,pw)}
  catch(e){const c=e.code||"";$("lge").textContent=/wrong|invalid|not-found/.test(c)?"密碼錯誤，請再試一次":"網路不穩，登入失敗，請檢查網路後再試一次"}};
@@ -1501,42 +1487,9 @@ function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連�
   if(!s.exists()){if(!s.metadata.fromCache)await setDoc(doc(db,"settings","main"),{good:DEF.good,bad:DEF.bad,rw:DEF.rw});return}
   const d=s.data();S.good=d.good||S.good;S.bad=d.bad||S.bad;S.rw=d.rw||S.rw;
   if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")cfg();render()},er));
- unsubs.push(onSnapshot(doc(db,"settings","archive"),s=>{const d=s.exists()?s.data():null;S.archive=(d&&Array.isArray(d.items))?d.items:[];mergeLogs();render()},er));
  unsubs.push(onSnapshot(doc(db,"settings","trip"),s=>{S.trip=s.exists()?s.data():null;render()},er));
  unsubs.push(onSnapshot(doc(db,"settings","checklist"),s=>{const d=s.exists()?s.data():null;S.chk=(d&&Array.isArray(d.items)&&d.items.length)?d.items:null;render()},er));
- unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.logWin=s.docs.map(x=>x.data());mergeLogs();logsReady=true;render()},er))}
-
-/* ---------- v66：進度存檔。最近 300 筆以外的舊紀錄，會自動存進 settings/archive，進度計算改用「存檔＋最近 300 筆」 ---------- */
-const archKey=l=>l.ts+"|"+(l.t||"");
-function mergeLogs(){
- const win=S.logWin||[],arc=S.archive||[];
- if(!arc.length){S.log=win;setTimeout(archiveOld,4000);return}
- const seen=new Set(win.map(archKey));
- S.log=win.concat(arc.filter(l=>!seen.has(archKey(l)))).sort((a,b)=>(b.ts||0)-(a.ts||0));
- setTimeout(archiveOld,4000);
-}
-const archCompact=l=>{const o={ts:l.ts,d:l.d,u:l.u,k:l.k,type:l.type,t:(l.t||"").slice(0,80)};if(l.undoOf!=null)o.undoOf=l.undoOf;if(l.v!=null)o.v=l.v;if(l.km!=null)o.km=l.km;return o};
-let archBusy=false;
-async function archiveOld(){
- if(archBusy||user<0||!logsReady||!S.logWin)return;
- try{
-  const k="yule_arch_ts";let last=0;try{last=+localStorage.getItem(k)||0}catch(e){}
-  if(Date.now()-last<3*3600e3)return;
-  const have=new Set((S.archive||[]).map(archKey)),cut=Date.now()-3*864e5;
-  const add=S.logWin.filter(l=>(l.ts||0)<cut&&l.type!=="error"&&!have.has(archKey(l))).map(archCompact);
-  if(!add.length){try{localStorage.setItem(k,String(Date.now()))}catch(e){}return}
-  archBusy=true;
-  await runTransaction(db,async t=>{
-   const ref=doc(db,"settings","archive"),sn=await t.get(ref);
-   const cur=(sn.exists()&&Array.isArray(sn.data().items))?sn.data().items:[],seen=new Set(cur.map(archKey));
-   let items=cur.concat(add.filter(l=>!seen.has(archKey(l)))).sort((a,b)=>(b.ts||0)-(a.ts||0));
-   while(JSON.stringify(items).length>900000)items=items.slice(0,Math.floor(items.length*.9));
-   t.set(ref,{items,ts:Date.now(),by:uName()});
-  });
-  try{localStorage.setItem(k,String(Date.now()))}catch(e){}
- }catch(e){}
- archBusy=false;
-}
+ unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.log=s.docs.map(x=>x.data());logsReady=true;render()},er))}
 function stop(){unsubs.forEach(f=>f());unsubs=[];firstSnap=true;stateReady=false;logsReady=false}
 if(cfgOK){$("login").style.display="flex";
  onAuthStateChanged(auth,u=>{
@@ -1621,8 +1574,6 @@ box(2.2,.8,1.4,0xdbe4ef,-42.8,.9,26.8);box(1.4,2.4,1.4,0xcfd8e3,-50.5,1.7,20.5);
 isl(-12,3,3.5,3,0);isl(8,-8,5,6,.4);isl(24,-17,7,3,-.3);isl(48,-26,14,22,-.5);
 add(new T.Mesh(new T.ConeGeometry(5,10,16),M(0x6a7fa0)),34,5,-22);add(new T.Mesh(new T.ConeGeometry(1.9,3.8,16),M(0xffffff)),34,8.1,-22);
 box(8,.15,1.4,0x555555,52,.5,-30);cyl(.9,1.2,6,0xf2f2f2,56,3.4,-34);cyl(1.8,1.4,1.4,0xe0392b,56,6.8,-34);
-isl(56,-40,8,10,-.3);box(8,.15,1.4,0x555555,56,.5,-43);cyl(.9,1.2,6,0xf2f2f2,60,3.4,-47);cyl(1.8,1.4,1.4,0x2563eb,60,6.8,-47);
-box(6,.15,1.2,0x555555,-12,.5,3.2);cyl(.8,1.1,5,0xf2f2f2,-8.8,3,5.2);cyl(1.6,1.3,1.3,0xe0392b,-8.8,5.9,5.2);
 
 /* 7 座深水港口座標（全部位於各島嶼海岸線外深水區，絕不開上陸地） */
 const PORTS=[
@@ -1699,8 +1650,8 @@ function repairBerth(port){
   dockX:port.px+ux*1.6,dockZ:port.pz+uz*1.6,
   berthX:port.px+ux*3.65,berthZ:port.pz+uz*3.65};
 }
-const P_A=[[-46,1.2,22],[-26,11,12],[-12,14,3],[8,15,-8],[24,14,-17],[34,15,-22],[52,1.5,-30]].map(a=>new T.Vector3(...a));
-let P=P_A;let curve=new T.CatmullRomCurve3(P);
+const P=[[-46,1.2,22],[-26,11,12],[-12,14,3],[8,15,-8],[24,14,-17],[34,15,-22],[52,1.5,-30]].map(a=>new T.Vector3(...a));
+const curve=new T.CatmullRomCurve3(P);
 const kmU=k=>{k=Math.max(0,Math.min(TOT,k));let i=0;while(i<5&&k>=MS[i+1].k)i++;return(i+(k-MS[i].k)/(MS[i+1].k-MS[i].k))/6};
 const uKm=u=>{const i=Math.min(5,Math.floor(u*6));return MS[i].k+(u*6-i)*(MS[i+1].k-MS[i].k)};
 const dotGeo=new T.SphereGeometry(.3,16,12),dotMatDone=new T.MeshBasicMaterial({color:0xff7a1a}),dotMatWait=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.62});
@@ -1709,10 +1660,7 @@ const cloudMat=new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:
 for(let i=0;i<14;i++){const g=new T.Group();[[0,0,0,2.4],[2.2,-.3,.5,1.7],[-2.2,-.2,-.4,1.8],[1.1,.75,-.3,1.45],[-1.15,.65,.35,1.3],[.2,-.55,.9,1.5]].forEach(a=>{const cb=ball(a[3],0xffffff,a[0],a[1],a[2],g,cloudMat);cb.scale.y=.72});g.position.set(-70+Math.random()*140,8+Math.random()*14+(Math.random()<.5?10:0),-50+Math.random()*80);scene.add(g)}
 function label(t){const cv=document.createElement("canvas");cv.width=360;cv.height=100;const x=cv.getContext("2d");x.shadowColor="rgba(0,0,0,.22)";x.shadowBlur=10;x.shadowOffsetY=4;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(8,8,344,82,26):x.rect(8,8,344,82);x.fill();x.shadowColor="transparent";x.fillStyle="#1d2b3a";x.font="bold 38px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(t,180,50);
  const s=new T.Sprite(new T.SpriteMaterial({map:v39Tex(new T.CanvasTexture(cv),true),transparent:true}));s.scale.set(7.6,2.15,1);return s}
-const msLabels=[];
-function buildLabels(){msLabels.forEach(x=>{scene.remove(x);if(x.material&&x.material.map&&x.material.map.dispose)x.material.map.dispose()});msLabels.length=0;
- MS.forEach((m,i)=>msLabels.push(add(label(m.e+m.n+" "+m.k),P[i].x,P[i].y+(i%6?5:6),P[i].z)))}
-buildLabels();
+MS.forEach((m,i)=>add(label(m.e+m.n+" "+m.k),P[i].x,P[i].y+(i%6?5:6),P[i].z));
 
 /* ---------- 升級版 華航 A321neo（含3種彩繪塗裝＋日夜發光窗＋落地燈＋接地煙） ---------- */
 function wing(s,c){const sh=new T.Shape();sh.moveTo(.65,1.2);sh.lineTo(4.95,-1.15);sh.lineTo(4.95,-1.85);sh.lineTo(.65,-1);sh.closePath();
@@ -3319,22 +3267,10 @@ cv.addEventListener("pointerup",e=>{
 function honk(){hop=1;beep(440,.15);setTimeout(()=>beep(554,.25),160);v39Sub("✈️ 叭叭！宇樂機長的飛機跟你打招呼！")}
 const MP=$("mrt");let ML=MP.getTotalLength();
 /* 依目前趟次切換航線：里程碑、總里程、小地圖、進度刻度一起換 */
-/* v66：每條航線各自的 3D 飛行路徑（0 小港→成田、1 小港→那霸、2 小港→那霸轉機→仙台） */
-const cA=new T.CatmullRomCurve3(P_A);
-const smp=(u0,u1,n,ys)=>Array.from({length:n},(_,i)=>{const p=cA.getPoint(u0+(u1-u0)*i/(n-1));return[p.x,ys[i],p.z]});
-const ROUTE3D=[P_A.map(v=>[v.x,v.y,v.z]),smp(0,1/3,7,[1.2,9,13,14,13,8,1.5]),P_A.slice(0,6).map(v=>[v.x,v.y,v.z]).concat([[56,1.5,-43]])];
-function setRoute3D(ri){
- const pts=ROUTE3D[ri]||ROUTE3D[0];
- P=pts.map(a=>new T.Vector3(a[0],a[1],a[2]));curve=new T.CatmullRomCurve3(P);
- dots.forEach((d,i)=>{const u=i/100;d.position.copy(curve.getPoint(u));d.userData.k=uKm(u)});
- buildLabels();
- try{titanicGrp.visible=(ri!==1)}catch(e){}
-}
 function applyRoute(){
  const ri=routeIdxOf((S.tickets||[]).length),changed=ri!==CUR_RI||!applyRoute.done;
  CUR_RI=ri;CUR_ROUTE=ROUTES[ri];MS=CUR_ROUTE.ms;TOT=CUR_ROUTE.tot;
  if(!changed)return;applyRoute.done=true;
- try{setRoute3D(ri)}catch(e){console.warn("setRoute3D",e)}
  const mp=CUR_ROUTE.map;
  $("mland").innerHTML=mp.land;$("mfuji").innerHTML=mp.fuji||"";
  MP.setAttribute("d",mp.path);$("mfl").setAttribute("d",mp.path);
@@ -4262,7 +4198,7 @@ $("rs").onclick=()=>{
   txn(q=>{q.km=0;return{res:1,log:[{t:"🔄重新開始旅程",k:0,type:"ticket"}]}}).then(()=>{cur=0;$("rm").textContent="已重來"});
  }
 };
-$("npb").onclick=async()=>{const v=$("np").value.trim();if(!/^\d{6,8}$/.test(v)){$("npm").textContent="請輸入 6～8 位數字（建議 8 位，比較安全）";return}
+$("npb").onclick=async()=>{const v=$("np").value.trim();if(!/^\d{4}$/.test(v)){$("npm").textContent="請輸入 4 位數字";return}
  try{await updatePassword(auth.currentUser,"yule-"+v);$("npm").textContent="密碼已變更,下次用新密碼登入";$("np").value=""}
  catch(e){$("npm").textContent=e.code==="auth/requires-recent-login"?"請按左上角名字登出,重新登入後再改":"變更失敗:"+(e.code||e.message)}};
 
@@ -5303,7 +5239,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v66・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v64・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -6419,7 +6355,6 @@ vcClear();vcState={sc,step:1,feel:null,starred:false};
  $("vcnext1").onclick=vcFeel;
 }
 function vcFeel(){
- if(!vcState.sc){vcHome();return}
  vcClear();const sc=vcState.sc;vcState.step=2;
   $("vcbody").innerHTML='<h2>你的感覺是？</h2><div class="vc-sub">'+esc(sc.feelQ)+'</div>'+vcReplayBtn()
  +vcSceneHTML(sc,"act","🥺","🙂")
@@ -6439,7 +6374,6 @@ function vcBridge(feel){
  $("vcnext2").onclick=vcRepair;
 }
 function vcRepair(){
- if(!vcState.sc){vcHome();return}
  vcClear();const sc=vcState.sc;vcState.step=4;
   $("vcbody").innerHTML='<h2>下次可以怎麼做？</h2><div class="vc-sub">'+esc(sc.repairQ)+'</div>'+vcReplayBtn()
  +vcSceneHTML(sc,"act","🙂","🥺")
@@ -7283,50 +7217,10 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
  $("dockcar").onclick=()=>setSub("car","carcard");
  const row=$("featrow"),dots=$("featdots");
  if(row&&dots){row.addEventListener("scroll",()=>{const c=row.querySelector(".feat-card");if(!c)return;const w=c.offsetWidth+12;const idx=Math.max(0,Math.min(5,Math.round(row.scrollLeft/w)));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx))},{passive:true});
-  let sx=0,moved=false,down=false;row.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false;down=true},{passive:true});
-  row.addEventListener("pointermove",e=>{if(down&&Math.abs(e.clientX-sx)>12)moved=true},{passive:true});
-  const rel=()=>{down=false;setTimeout(()=>{moved=false},80)};row.addEventListener("pointerup",rel,{passive:true});row.addEventListener("pointercancel",rel,{passive:true});
+  let sx=0,moved=false;row.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false},{passive:true});
+  row.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>12)moved=true},{passive:true});
   row.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
  if(typeof vcCardUI==="function")vcCardUI();
-})();
-
-/* ===== v65：首頁整理（學院合併成一個分頁、柯博文移到成長、去掉重複入口）、登機證主圖依航線更換 ===== */
-(function ui65(){
- const step=(n,f)=>{try{f()}catch(e){console.warn("ui65 "+n,e)}};
- step("hero",()=>{
-  const apply=()=>{const k=["narita","oka","sdj"][CUR_RI]||"narita";if(apply.k===k)return;apply.k=k;realHeroSet("bp-hero",k);
-   const h=$("bp-hero");if(h)h.setAttribute("aria-label",["成田機場與富士山","那霸機場與沖繩海岸","仙台機場與東北海岸"][CUR_RI]||"")};
-  const r0=render;render=function(){const x=r0.apply(this,arguments);try{apply()}catch(e){}return x};apply();
- });
- step("dup",()=>{const t=$("dockcalm");if(t)t.remove();const d=$("featdots");if(d&&d.children.length>5)d.lastElementChild.remove()});
- step("op",()=>{const g=document.querySelector('.grp[data-grp="grow"]'),o=$("opcard");if(g&&o)g.insertBefore(o,g.firstChild);const b=$("dockop");if(b)b.onclick=()=>setSub("grow","opcard")});
- step("academy",()=>{
-  const p1=$("p1"),nav=$("subnav");if(!p1||!nav)return;
-  const ac=document.createElement("div");ac.className="grp";ac.dataset.grp="academy";
-  [["dragon","🐉 夜煞馴龍學院","drcard"],["abc","🔤 字母學院","abccard"],["car","🚗 飛天跑車學院","carcard"]].forEach((a,i)=>{
-   const el=$(a[2]),d=document.createElement("details"),s=document.createElement("summary");
-   d.className="fold acad";d.id="ac_"+a[0];s.textContent=a[1];d.appendChild(s);if(el)d.appendChild(el);ac.appendChild(d);
-   if(i===0)d.open=true;
-   d.addEventListener("toggle",()=>{if(d.open)ac.querySelectorAll("details.acad").forEach(o=>{if(o!==d)o.open=false})});
-  });
-  ["dragon","abc","car"].forEach(g=>{const e=document.querySelector('.grp[data-grp="'+g+'"]');if(e)e.remove()});
-  p1.appendChild(ac);
-  nav.innerHTML=[["today","🏠 今日"],["academy","🎓 學院"],["grow","🌱 成長"]].map(x=>'<button data-sub="'+x[0]+'">'+x[1]+'</button>').join("");
-  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>setSub(b.dataset.sub));
-  setSub=function(g,scrollId){
-   let openId=null;if(g==="dragon"||g==="abc"||g==="car"){openId=g;g="academy"}
-   if(g!=="today"&&g!=="academy"&&g!=="grow")g="today";
-   subTab=g;try{localStorage.setItem("yule_sub",g)}catch(e){}
-   document.querySelectorAll(".grp").forEach(x=>x.classList.toggle("on",x.dataset.grp===g));
-   document.querySelectorAll("#subnav button").forEach(b=>b.classList.toggle("on",b.dataset.sub===g));
-   if(openId)document.querySelectorAll("details.acad").forEach(d=>{d.open=(d.id==="ac_"+openId)});
-   if(scrollId){const mw=$("morewrap");if(mw&&mw.contains($(scrollId))){mw.style.display="";const mb=$("morebtn");if(mb)mb.textContent="🎪 收起更多學院與收藏"}
-    setTimeout(()=>{const el=$(scrollId);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},60)}
-  };
-  let st="today";try{st=localStorage.getItem("yule_sub")||"today"}catch(e){}
-  setSub(st);
- });
- step("note",()=>{const m=$("mm");if(m&&!m.querySelector(".mnote"))m.insertAdjacentHTML("beforeend",'<text class="mnote" x="6" y="101" font-size="6.5" fill="#fff" opacity=".8">示意圖・不是實際比例</text>')});
 })();
 
 cfg();render();setTimeout(resize,120);
