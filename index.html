@@ -783,7 +783,7 @@ main,body{scroll-padding-bottom:140px}
 #vcov{z-index:72}#cpov{z-index:73}#calmov{z-index:70}
 body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
 </style>
-<style>/* v73 亮點時刻 */
+<style>/* v74 亮點時刻 */
 .feat-highlight .feat-img{background:linear-gradient(180deg,#fff3c4,#fdeede)}
 .hl-star{font-size:64px;line-height:118px}
 #hlbtn,#fabhlbtn{width:100%;min-height:60px;margin-top:10px;font-size:17px;border-color:#f2a65a;background:rgba(242,166,90,.18)}
@@ -1107,7 +1107,7 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v73</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v74</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -4087,7 +4087,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v73",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v74",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5400,7 +5400,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v73・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v74・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7495,10 +7495,19 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
 })();
 
 
-/* ===== v73 亮點時刻：微小但困難的進步，記錄成故事（不加哩程） =====
+/* ===== v74 亮點時刻：微小但困難的進步，記錄成故事（不加哩程） =====
    資料只用 logs 選填欄位 kind:"highlight" + cat，k:0；不新增 collection、不改 state/main。 */
 const HL_CATS=["💛關心同學","🧠記性好幫忙","🔍做事仔細","🩹道歉修復","🤝幫助同學和好","✨其他亮點"];
-let hlCat=HL_CATS[0],hlSaving=false,hlRec=null;
+let hlCat=HL_CATS[0],hlSaving=false,hlRec=null,hlListening=false,hlTimers=[];
+const hlIsIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function hlStopVoice(msg){
+ hlListening=false;hlTimers.forEach(clearTimeout);hlTimers=[];
+ const r=hlRec;hlRec=null;
+ if(r){try{r.onresult=r.onerror=r.onend=null}catch(e){} try{r.abort()}catch(e){try{r.stop()}catch(e2){}}}
+ const b=$("hlvoice");if(b&&!hlIsIOS)b.textContent="🎙️ 用說的記錄";
+ if(msg)$("hlmsg").textContent=msg;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hlStopVoice()});
 function hlList(){const und=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));
  return S.log.filter(l=>l.kind==="highlight"&&!l.undoOf&&!und.has(l.ts))
   .slice().sort((a,b)=>(b.ts||0)-(a.ts||0))}
@@ -7537,12 +7546,15 @@ function hlOpenSheet(){
   hlCat=b.dataset.hlcat;
   $("hlchips").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
  $("hlmsg").textContent="";
+ hlStopVoice();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- $("hlvoice").style.display=SR?"":"none";
+ if(hlIsIOS){$("hlvoice").style.display="";$("hlvoice").textContent="🎙️ 點這裡，再用鍵盤上的麥克風說話"}
+ else{$("hlvoice").style.display=SR?"":"none";$("hlvoice").textContent="🎙️ 用說的記錄"}
  $("hlsheet").classList.add("on");
  setTimeout(()=>{try{$("hltxt").focus()}catch(e){}},250);
 }
 async function hlSave(btn){
+ hlStopVoice();
  if(hlSaving||btn.disabled)return;
  if(v42NeedLogin())return;
  const txt=($("hltxt").value||"").trim();
@@ -7562,24 +7574,31 @@ async function hlSave(btn){
 if($("hlbtn"))$("hlbtn").onclick=hlOpenSheet;
 if($("fabhlbtn"))$("fabhlbtn").onclick=hlOpenSheet;
 if($("hlsave"))$("hlsave").onclick=e=>hlSave(e.currentTarget);
-if($("hlx2"))$("hlx2").onclick=()=>$("hlsheet").classList.remove("on");
-if($("hlsheet"))$("hlsheet").addEventListener("click",e=>{if(e.target.id==="hlsheet")$("hlsheet").classList.remove("on")});
+if($("hlx2"))$("hlx2").onclick=()=>{hlStopVoice();$("hlsheet").classList.remove("on")};
+if($("hlsheet"))$("hlsheet").addEventListener("click",e=>{if(e.target.id==="hlsheet"){hlStopVoice();$("hlsheet").classList.remove("on")}});
 if($("hlx"))$("hlx").onclick=hlClose;
 if($("hlopenadmin"))$("hlopenadmin").onclick=hlOpen;
 if($("hlopenrec"))$("hlopenrec").onclick=hlOpen;
 if($("hlvoice"))$("hlvoice").onclick=()=>{
+ if(hlIsIOS){try{$("hltxt").focus()}catch(e){}
+  $("hlmsg").textContent="鍵盤跳出來後，按鍵盤上的麥克風圖示就可以說話了。";return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$("hlmsg").textContent="這台裝置不支援語音輸入，請打字記錄。";return}
+ if(!SR){$("hlmsg").textContent="語音沒聽到，請打字或用鍵盤麥克風。";return}
+ if(hlListening){hlStopVoice("已停止語音，可以打字或再按一次。");return}
  try{
-  if(hlRec){hlRec.stop();return}
-  hlRec=new SR();hlRec.lang="zh-TW";hlRec.interimResults=false;
+  hlListening=true;let got=false;
+  hlRec=new SR();hlRec.lang="zh-TW";hlRec.interimResults=false;hlRec.continuous=false;
   $("hlvoice").textContent="🎙️ 正在聽…再按一次停止";
-  hlRec.onresult=e=>{const t=e.results[0][0].transcript||"";
-   $("hltxt").value=(($("hltxt").value||"").trim()+" "+t).trim().slice(0,200)};
-  hlRec.onerror=()=>{$("hlmsg").textContent="語音沒有聽清楚，可以再試一次或打字。"};
-  hlRec.onend=()=>{hlRec=null;$("hlvoice").textContent="🎙️ 用說的記錄"};
+  $("hlmsg").textContent="";
+  hlTimers.push(setTimeout(()=>{if(hlListening&&!got)hlStopVoice("語音沒聽到，請打字或用鍵盤麥克風。")},5000));
+  hlTimers.push(setTimeout(()=>{if(hlListening)hlStopVoice(got?"":"語音沒聽到，請打字或用鍵盤麥克風。")},15000));
+  hlRec.onresult=e=>{got=true;const t=(e.results[0]&&e.results[0][0].transcript)||"";
+   if(t)$("hltxt").value=(($("hltxt").value||"").trim()+" "+t).trim().slice(0,200);
+   hlStopVoice(t?"聽到了，可以檢查文字再存。":"語音沒聽到，請打字或用鍵盤麥克風。")};
+  hlRec.onerror=()=>hlStopVoice("語音沒聽到，請打字或用鍵盤麥克風。");
+  hlRec.onend=()=>{if(hlListening)hlStopVoice(got?"":"語音沒聽到，請打字或用鍵盤麥克風。")};
   hlRec.start();
- }catch(e){hlRec=null;$("hlmsg").textContent="語音輸入無法啟動，請打字記錄。"}
+ }catch(e){hlStopVoice("語音沒聽到，請打字或用鍵盤麥克風。")}
 };
 try{hlUI()}catch(e){}
 
