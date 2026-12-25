@@ -783,7 +783,7 @@ main,body{scroll-padding-bottom:140px}
 #vcov{z-index:72}#cpov{z-index:73}#calmov{z-index:70}
 body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
 </style>
-<style>/* v74 亮點時刻 */
+<style>/* v75 亮點時刻 */
 .feat-highlight .feat-img{background:linear-gradient(180deg,#fff3c4,#fdeede)}
 .hl-star{font-size:64px;line-height:118px}
 #hlbtn,#fabhlbtn{width:100%;min-height:60px;margin-top:10px;font-size:17px;border-color:#f2a65a;background:rgba(242,166,90,.18)}
@@ -792,6 +792,9 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
 .hlcard{background:linear-gradient(165deg,#fffaf0,#eef6f8);color:#274b63;border:1.5px solid rgba(242,166,90,.55);border-radius:20px;padding:14px;margin:10px 0;text-align:left}
 .hlcard .hlmeta{font-size:13px;font-weight:800;color:#b7791f}
 .hlcard .hlbody{font-size:17px;line-height:1.65;margin:6px 0 10px;white-space:pre-wrap;word-break:break-word}
+.hlcard .hldel{min-height:44px;border:1.5px solid rgba(180,120,90,.45);background:transparent;color:#9a6a4a;font-size:14px;padding:6px 12px;opacity:.8}
+.hldelrow{display:flex;align-items:center;gap:10px}.hldelrow .hldel{margin-left:auto}
+button.hldelsm{min-height:44px;min-width:44px;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:12px;font-size:15px;padding:6px 10px;cursor:pointer;font-family:inherit;flex:none;opacity:.75}
 .hlcard button{min-height:48px;border-radius:14px;border:2px solid #f2a65a;background:#fff7e6;color:#274b63;font-size:16px;font-weight:800;font-family:inherit;padding:8px 16px;cursor:pointer}
 .hltop{background:linear-gradient(165deg,#fff3c4,#fdeede)}
 .hlempty{color:#6b8aa0;line-height:1.7;text-align:center;padding:18px 8px}
@@ -1107,7 +1110,7 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v74</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v75</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1121,7 +1124,7 @@ body:has(#vcov.on,#cpov.on,#calmov.on){overflow:hidden}
     <div class="card" id="hlcard"><h2 style="margin-top:0">✨ 亮點時刻</h2>
     <div class="sub" style="line-height:1.7">看到微小但很難得的進步，就記下來。不加哩程，是留給宇樂的故事，之後可以唸給他聽：「你做得到的。」</div>
     <button class="gb" id="hlbtn">✨ 記錄亮點<br><small>選分類＋一句話，30 秒完成</small></button>
-    <div class="sub" id="hladminstat" style="margin-top:8px;font-weight:700"></div>
+    <div class="sub" id="hladminstat" style="margin-top:8px;font-weight:700"></div><div id="hladminlist"></div>
     <button class="btn g" id="hlopenadmin" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="v67card"><h2 style="margin-top:0">👩‍🏫 老師這樣按就好</h2>
     <div class="todaystrip" id="v67note"></div>
@@ -4023,7 +4026,7 @@ async function collect(){const r=await txn(q=>{if(q.km<TOT)return null;const ri=
 const isAdj=l=>l.type==="adjust"||/補回|校準/.test(l.t||"");
 /* 聖誕卡車進度:依時間順序累計,上限 720 公里(6節);滿了之後被扣分會立刻退回解鎖節數 */
 function xmasKm(logs){let run=0;logs.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(l=>{run=Math.min(720,Math.max(0,run+(l.k||0)))});return run}
-const kt=l=>l.kind==="highlight"?"✨":(l.type==="settings"?"📝":(l.type==="adjust"?"🔧":(l.type==="calm"?"🌬️":(l.type==="remind"?"🔔":(l.k===0?"🎫":fmtSigned(l.k))))));
+const kt=l=>(l.undoOf&&/^🗑️/.test(l.t||""))?"🗑️":(l.kind==="highlight"?"✨":(l.type==="settings"?"📝":(l.type==="adjust"?"🔧":(l.type==="calm"?"🌬️":(l.type==="remind"?"🔔":(l.k===0?"🎫":fmtSigned(l.k)))))));
 const logRow=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc((USERS.find(u=>u[1]===l.u)||[""])[0])+" "+esc(l.t||"")+((l.kind==="highlight"&&l.cat)?' <span class="sub">（'+esc(l.cat)+'）</span>':"")+((l.ctx&&l.ctx.indexOf("其他")<0)?' <span class="sub">（'+esc(l.ctx)+'）</span>':"")+'</span><b style="color:var(--'+((l.k||0)>=0?"ok-tx":"bad-tx")+')">'+kt(l)+"</b></div>";
 
 /* 3. 週報統計與 CSV 匯出 */
@@ -4087,7 +4090,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v74",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v75",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5400,7 +5403,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v74・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v75・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7495,10 +7498,11 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
 })();
 
 
-/* ===== v74 亮點時刻：微小但困難的進步，記錄成故事（不加哩程） =====
+/* ===== v75 亮點時刻：微小但困難的進步，記錄成故事（不加哩程） =====
    資料只用 logs 選填欄位 kind:"highlight" + cat，k:0；不新增 collection、不改 state/main。 */
 const HL_CATS=["💛關心同學","🧠記性好幫忙","🔍做事仔細","🩹道歉修復","🤝幫助同學和好","✨其他亮點"];
 let hlCat=HL_CATS[0],hlSaving=false,hlRec=null,hlListening=false,hlTimers=[];
+const hlDeleting=new Set(),hlDeletedLocal=new Set();
 const hlIsIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function hlStopVoice(msg){
  hlListening=false;hlTimers.forEach(clearTimeout);hlTimers=[];
@@ -7509,16 +7513,20 @@ function hlStopVoice(msg){
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hlStopVoice()});
 function hlList(){const und=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));
- return S.log.filter(l=>l.kind==="highlight"&&!l.undoOf&&!und.has(l.ts))
+ return S.log.filter(l=>l.kind==="highlight"&&!l.undoOf&&!und.has(l.ts)&&!hlDeletedLocal.has(l.ts))
   .slice().sort((a,b)=>(b.ts||0)-(a.ts||0))}
 function hlWeek(){const cut=Date.now()-7*864e5;return hlList().filter(l=>(l.ts||0)>=cut)}
 function hlUI(){
  const all=hlList(),wk=hlWeek();
  const st=$("hladminstat");if(st)st.textContent="✨ 已記錄 "+all.length+" 則亮點・本週 "+wk.length+" 則";
  const sub=$("dockhlsub");if(sub)sub.textContent=all.length?("已收集 "+all.length+" 則故事"):"老師看到的美好時刻";
- const w=$("hlweek");if(w)w.innerHTML=wk.length
-  ?'<div class="sub" style="font-weight:700;margin:4px 0">本週 '+wk.length+' 則</div>'+wk.slice(0,5).map(l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc(l.cat||"")+" "+esc((l.t||"").replace(/^✨/,""))+'</span><b>✨</b></div>').join("")
+ const row=l=>'<div class="log"><span>'+esc((l.d||"").slice(5))+" "+esc(l.cat||"")+" "+esc((l.t||"").replace(/^✨/,""))+'</span><button class="hldelsm" data-hldel="'+l.ts+'" aria-label="刪除這則亮點">🗑️</button></div>';
+ const w=$("hlweek");if(w){w.innerHTML=wk.length
+  ?'<div class="sub" style="font-weight:700;margin:4px 0">本週 '+wk.length+' 則</div>'+wk.slice(0,5).map(row).join("")
   :'<div class="sub">本週還沒有亮點。看到微小但很難得的進步，在管理頁或＋快速記錄按「✨記錄亮點」。</div>';
+  w.querySelectorAll("[data-hldel]").forEach(b=>b.onclick=()=>hlDelete(+b.dataset.hldel,b))}
+ const al=$("hladminlist");if(al){al.innerHTML=all.length?all.slice(0,5).map(row).join(""):"";
+  al.querySelectorAll("[data-hldel]").forEach(b=>b.onclick=()=>hlDelete(+b.dataset.hldel,b))}
 }
 function hlOpen(){
  const list=hlList(),book=$("hlbook");if(!book)return;
@@ -7531,14 +7539,36 @@ function hlOpen(){
    return '<div class="hlcard'+(i===0?" hltop":"")+'">'+top
     +'<div class="hlmeta">'+esc(l.d||"")+"・"+esc(l.cat||"✨其他亮點")+"・"+esc(l.u||"")+'</div>'
     +'<div class="hlbody">'+body+'</div>'
-    +'<button data-hlsay="'+i+'">🔊 唸給宇樂聽</button></div>'}).join("");
+    +'<div class="hldelrow"><button data-hlsay="'+i+'">🔊 唸給宇樂聽</button><button class="hldel" data-hldel="'+l.ts+'">🗑️ 刪除</button></div></div>'}).join("");
   book.querySelectorAll("[data-hlsay]").forEach(b=>b.onclick=()=>{
    const l=list[+b.dataset.hlsay];if(!l)return;
    speak("宇樂，這是你的亮點。"+(l.t||"").replace(/^✨/,"")+"。你做得很棒，老師都有看到。",true)});
+   book.querySelectorAll("[data-hldel]").forEach(b=>b.onclick=()=>hlDelete(+b.dataset.hldel,b));
  }
  $("hlov").classList.add("on");try{v39FabUI()}catch(e){}
 }
 function hlClose(){$("hlov").classList.remove("on");stopSpeak();try{v39FabUI()}catch(e){}}
+async function hlDelete(ts,btn){
+ if(!ts||hlDeleting.has(ts))return;
+ const l=S.log.find(x=>x.ts===ts&&x.kind==="highlight");
+ if(!l){pop("🗑️","找不到這則亮點","可能已經刪除了，重新打開故事書看看。");hlUI();return}
+ if(S.log.some(x=>x.undoOf===ts)){hlDeletedLocal.add(ts);hlUI();if($("hlov").classList.contains("on"))hlOpen();pop("🗑️","這則已經刪除了","不用再刪一次。");return}
+ if(v42NeedLogin())return;
+ const txt=(l.t||"").replace(/^✨/,"");
+ if(!confirm("確定刪除這則亮點？刪了不能復原。\n\n「"+txt+"」"))return;
+ hlDeleting.add(ts);if(btn){btn.disabled=true;btn.textContent="⏳"}
+ try{
+  const r=await txn(q=>({res:1,log:[{t:"🗑️刪除亮點："+txt,k:0,type:"highlight",undoOf:ts}]}));
+  if(r){
+   hlDeletedLocal.add(ts);stopSpeak();hlUI();
+   if($("hlov").classList.contains("on"))hlOpen();
+   pop("🗑️","亮點已刪除","這則故事已經移除，其他亮點和哩程都不受影響。");
+  }else{
+   pop("📶","沒有刪除成功","請檢查網路後再按一次刪除。");
+   if(btn){btn.disabled=false;btn.textContent="🗑️ 刪除"}
+  }
+ }finally{hlDeleting.delete(ts)}
+}
 function hlOpenSheet(){
  if(v42NeedLogin())return;
  $("hlchips").innerHTML=HL_CATS.map(c=>'<button data-hlcat="'+esc(c)+'" class="'+(c===hlCat?"on":"")+'">'+esc(c)+'</button>').join("");
