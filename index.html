@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
-<style>/* v78 開機載入畫面：登入狀態確認前蓋住主畫面，不閃舊框架 */
+<style>/* v79 開機載入畫面：登入狀態確認前蓋住主畫面，不閃舊框架 */
 html.booting #app,body.login-open #app{visibility:hidden}
 #bootsplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#bfe6ff 0%,#eef6fc 55%,#fff7e6 100%);color:#1d2b3a;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;text-align:center;padding:24px;transition:opacity .35s ease}
 #bootsplash .bp-plane{font-size:64px;line-height:1;animation:bpFloat 1.6s ease-in-out infinite}
@@ -849,7 +849,7 @@ button.hlmore{min-height:44px;border:0;background:transparent;color:#c2410c;font
 </head>
 <body>
 <div id="bootsplash" role="status" aria-label="載入中"><div class="bp-plane">✈️</div><div class="bp-title">宇樂飛行哩程</div><div class="bp-msg" id="bootmsg">載入中…</div></div>
-<script>/* v78: Firebase 較慢時的保險，6秒後先開登入畫面，不會卡在載入畫面 */
+<script>/* v79: Firebase 較慢時的保險，6秒後先開登入畫面，不會卡在載入畫面 */
 window.__bootDone=false;
 setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById("bootmsg"),lg=document.getElementById("login"),us=document.getElementById("us");
  if(lg&&us&&us.children.length){document.body.classList.add("login-open");lg.style.display="flex";var b=document.getElementById("bootsplash");if(b){b.classList.add("bp-hide");setTimeout(function(){b.remove()},400)}var e=document.getElementById("lge");if(e&&!e.textContent)e.textContent="連線較慢，可以先選身分登入";}
@@ -1139,7 +1139,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v78</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v79</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1814,6 +1814,22 @@ function routeTangent(k){
  const d=Math.max(2,TOT*.004);
  const a=routePoint(Math.max(0,k-d)),b=routePoint(Math.min(TOT,k+d));
  return b.sub(a).normalize()}
+/* v79 飛機姿勢與航線斜率分開：真飛機下降時機頭微抬、機腹朝下（降落姿勢），
+   不跟著拋物線切線機頭朝下俯衝。回傳機頭上仰角度（弧度，正值=機頭高）。
+   起飛抬頭最高 +12°、巡航約 +3°、下降 +3°→+5°、觸地前微收至 +4°，永遠不陡降俯衝。 */
+function flightPitch(k){
+ let f;
+ if(CUR_RI===2)f=k<=850?k/850:(k-850)/(TOT-850);
+ else f=k/TOT;
+ f=Math.max(0,Math.min(1,f));
+ const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ const mix=(a,b,t)=>a+(b-a)*sm(t);
+ let deg;
+ if(f<.08)deg=mix(2,12,f/.08);            /* 起飛抬頭 */
+ else if(f<.5)deg=mix(12,3,(f-.08)/.42);  /* 爬升漸平，最高點巡航 +3° */
+ else if(f<.85)deg=mix(3,5,(f-.5)/.35);   /* 下降：機頭微抬的降落姿勢 */
+ else deg=mix(5,4,(f-.85)/.15);           /* 進場 flare，觸地仍機頭略高 */
+ return deg*Math.PI/180}
 function routeTube(k0,k1,radius,mat){
  const pts=[];const n=140;
  for(let i=0;i<=n;i++){const k=k0+(k1-k0)*i/n;pts.push(routePoint(k))}
@@ -3514,9 +3530,13 @@ let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("log
 
  V.position.copy(p).addScaledVector(rightV,latOff);
  V.position.y+=Math.sin(clock*.05)*.25+(pitch*1.6);
- tmp.copy(V.position).add(tn);V.lookAt(tmp);
+ /* v79 朝向只取水平方向（不跟航線斜率俯衝），俯仰另外用 flightPitch 控制：
+    下降段機頭微抬、機腹朝下，像真飛機預備降落。柯博文/鋼鐵人掛在 pl 下同步小角度。 */
+ tmp.set(tn.x,0,tn.z);
+ if(tmp.lengthSq()<.0001)tmp.set(0,0,1);tmp.normalize().add(V.position);
+ V.lookAt(tmp);
  pl.rotation.z=(hop>0?Math.sin(hop*Math.PI*2)*.9:0)+Math.sin(clock*.6)*wob*.25 - bank;
- pl.rotation.x=-pitch*.45;
+ pl.rotation.x=-flightPitch(cur)-pitch*.45;
  try{v49CompanionTick(!(isShipGame||isFireGame||isTruckGame||isRocketGame||(g.on&&(g.mode==="op"||g.mode==="op2"))))}catch(e){}
 
  const spinSpd=g.on?(.22+g.n*.08+thrPct*.55):.16;
@@ -4129,7 +4149,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v78",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v79",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5442,7 +5462,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v78・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v79・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
