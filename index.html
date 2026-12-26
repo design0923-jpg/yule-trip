@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b3f9a'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='92' cy='34' r='16' fill='%23f472b6' opacity='.85'/%3E%3Cpath d='M22 80 L60 58 L98 28 C105 23 111 27 106 35 L76 70 L92 100 L82 104 L62 78 L40 90 L42 102 L34 105 L28 91 L16 86 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
-<style>/* v80 開機載入畫面：登入狀態確認前蓋住主畫面，不閃舊框架 */
+<style>/* v81 開機載入畫面：登入狀態確認前蓋住主畫面，不閃舊框架 */
 html.booting #app,body.login-open #app{visibility:hidden}
 #bootsplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#bfe6ff 0%,#eef6fc 55%,#fff7e6 100%);color:#1d2b3a;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;text-align:center;padding:24px;transition:opacity .35s ease}
 #bootsplash .bp-plane{font-size:64px;line-height:1;animation:bpFloat 1.6s ease-in-out infinite}
@@ -851,10 +851,16 @@ button.hlmore{min-height:44px;border:0;background:transparent;color:#c2410c;font
 @media(min-width:600px) and (max-width:899px){body{background:linear-gradient(180deg,#bfe3f7,#eef6fc)}#app{max-width:560px;margin:0 auto;box-shadow:0 0 40px rgba(27,63,154,.25)}#fab{right:max(16px,calc(50% - 264px))}}
 @media(min-width:900px){body{background:linear-gradient(180deg,#a8d8f5,#e8f4fc)}#app{max-width:1180px;margin:0 auto;box-shadow:0 0 50px rgba(27,63,154,.3)}#fab{right:max(16px,calc(50% - 574px));bottom:24px}.sheetov{align-items:center}.sheet{border-radius:22px;max-height:88dvh}#toast{bottom:24px}.big4 button{min-height:60px}.feat-card{flex-basis:64%}}
 </style>
+<style>/* v81 滿版：高度改用 dvh 吃滿螢幕，底部不再多一排空間；上方互動舞台放大 */
+html,body{height:100dvh}
+body{position:fixed;inset:0;width:100%}
+#app{height:100dvh}
+@media(max-width:899px){#stage{flex:0 0 40%;min-height:252px}}
+</style>
 </head>
 <body>
 <div id="bootsplash" role="status" aria-label="載入中"><div class="bp-plane">✈️</div><div class="bp-title">宇樂飛行哩程</div><div class="bp-msg" id="bootmsg">載入中…</div></div>
-<script>/* v80: Firebase 較慢時的保險，6秒後先開登入畫面，不會卡在載入畫面 */
+<script>/* v81: Firebase 較慢時的保險，6秒後先開登入畫面，不會卡在載入畫面 */
 window.__bootDone=false;
 setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById("bootmsg"),lg=document.getElementById("login"),us=document.getElementById("us");
  if(lg&&us&&us.children.length){document.body.classList.add("login-open");lg.style.display="flex";var b=document.getElementById("bootsplash");if(b){b.classList.add("bp-hide");setTimeout(function(){b.remove()},400)}var e=document.getElementById("lge");if(e&&!e.textContent)e.textContent="連線較慢，可以先選身分登入";}
@@ -1144,7 +1150,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v80</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v81</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1819,7 +1825,7 @@ function routeTangent(k){
  const d=Math.max(2,TOT*.004);
  const a=routePoint(Math.max(0,k-d)),b=routePoint(Math.min(TOT,k+d));
  return b.sub(a).normalize()}
-/* v80 飛機姿勢與航線斜率分開：真飛機下降時機頭微抬、機腹朝下（降落姿勢），
+/* v81 飛機姿勢與航線斜率分開：真飛機下降時機頭微抬、機腹朝下（降落姿勢），
    不跟著拋物線切線機頭朝下俯衝。回傳機頭上仰角度（弧度，正值=機頭高）。
    起飛抬頭最高 +12°、巡航約 +3°、下降 +3°→+5°、觸地前微收至 +4°，永遠不陡降俯衝。 */
 function flightPitch(k){
@@ -2671,7 +2677,7 @@ box(.36,.02,.03,0x3a4150,0,-.17,.56,head,eyeM(0x3a4150));
  cone(.085,.6,0x3b4252,sg*.22,.33,-.22,head,-1.05,-sg*.38);
  [[.37,.02,-.12,1.25],[.3,.2,-.28,.8],[.2,.3,-.4,.5]].forEach(n=>cone(.05,.24,BK,sg*n[0],n[1],n[2],head,-.4,-sg*n[3]));
 });
-/* v80 飛行姿勢：四肢流線後收貼身（前肢收在胸下往後、後肢沿身體往後伸），不是站立垂下 */
+/* v81 飛行姿勢：四肢流線後收貼身（前肢收在胸下往後、後肢沿身體往後伸），不是站立垂下 */
 [-1,1].forEach(sg=>{
  const mkLeg=(hx,hy,hz,len,r,sweep)=>{
   const leg=new T.Group();leg.position.set(sg*hx,hy,hz);leg.rotation.x=sweep;leg.rotation.z=sg*.06;dragonDuo.add(leg);
@@ -2702,7 +2708,7 @@ const goldSaddle=new T.Group();dragonDuo.add(goldSaddle);
 box(.56,.04,.64,0xfacc15,0,.99,.12,goldSaddle,PM(0xfacc15,110));
 [-1,1].forEach(sg=>box(.05,.07,.64,0xfacc15,sg*.27,.95,.12,goldSaddle,PM(0xfacc15,110)));
 const plasma=ball(.11,0x8b7cff,0,-.12,.74,head,new T.MeshBasicMaterial({color:0x8b7cff,transparent:true,opacity:.85})); /* v42 紫藍電漿 */
-/* v80 移除小嗝嗝頭上光圈；6級獎勵改為胸前友誼徽章 */
+/* v81 移除小嗝嗝頭上光圈；6級獎勵改為胸前友誼徽章 */
 const hiccup=new T.Group();hiccup.position.set(0,1.0,.12);dragonDuo.add(hiccup);
 cyl(.16,.2,.42,0x4f7f3b,0,.24,0,hiccup,PM(0x4f7f3b,35));
 box(.38,.26,.28,0x8b5a2b,0,.3,0,hiccup,PM(0x8b5a2b,30));
@@ -3546,7 +3552,7 @@ let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("log
 
  V.position.copy(p).addScaledVector(rightV,latOff);
  V.position.y+=Math.sin(clock*.05)*.25+(pitch*1.6);
- /* v80 朝向只取水平方向（不跟航線斜率俯衝），俯仰另外用 flightPitch 控制：
+ /* v81 朝向只取水平方向（不跟航線斜率俯衝），俯仰另外用 flightPitch 控制：
     下降段機頭微抬、機腹朝下，像真飛機預備降落。柯博文/鋼鐵人掛在 pl 下同步小角度。 */
  tmp.set(tn.x,0,tn.z);
  if(tmp.lengthSq()<.0001)tmp.set(0,0,1);tmp.normalize().add(V.position);
@@ -3677,7 +3683,7 @@ let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("log
  }else{
   const dp2=routePoint(TOT);
   const late=(CUR_RI===1&&cur>430)||(TOT-cur<260);
-  const dist=late?25:19;
+  const dist=late?(cam.aspect<1.3?28:25):19; /* v81 舞台變高、畫面變窄時鏡頭拉遠一點，飛機與目的地同框 */
   want=new T.Vector3(p.x+Math.sin(ang)*dist,p.y+8.5,p.z+Math.cos(ang)*dist);
   lTarget=late?p.clone().lerp(dp2,.38):p;
  }
@@ -4165,7 +4171,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v80",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v81",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5478,7 +5484,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v80・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v81・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
