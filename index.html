@@ -857,6 +857,20 @@ body{position:fixed;inset:0;width:100%}
 #app{height:100dvh}
 @media(max-width:899px){#stage{flex:0 0 40%;min-height:252px}}
 </style>
+<style>/* v82 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
+html,body{height:100%}
+body{position:fixed;inset:0;width:100%;margin:0}
+#app{height:100%;min-height:0}
+#side{min-height:0}
+#tabs{flex:0 0 auto;margin:0;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+#fab{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;text-align:center}
+#fab svg{width:28px;height:28px;display:block;pointer-events:none;flex:0 0 auto}
+.sheetx{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+@media(max-width:360px){#stage{flex:0 0 36%;min-height:216px}#content{padding-left:10px;padding-right:10px}.grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}#fab{width:56px;height:56px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px))}.big4 button{font-size:15px;min-height:58px}}
+@media(max-width:899px) and (max-height:640px){#stage{flex:0 0 32%;min-height:190px}}
+@media(min-width:600px) and (max-width:899px){#stage{flex:0 0 38%}}
+@media(min-width:900px){#fab{bottom:24px}#tabs{padding-bottom:4px}}
+</style>
 </head>
 <body>
 <div id="bootsplash" role="status" aria-label="載入中"><div class="bp-plane">✈️</div><div class="bp-title">宇樂飛行哩程</div><div class="bp-msg" id="bootmsg">載入中…</div></div>
@@ -1150,7 +1164,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v81</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v82</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1189,7 +1203,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <div class="grid" id="qact"></div>
      <div id="undobar"></div>
     </div>
-    <details class="fold"><summary>🔔 通知・🧰 系統狀態（省電模式、備份還原）</summary><div class="card"><b>🔔 手機通知</b><div class="sub" id="ntxt">開啟後,其他人加或扣宇樂的哩程時,這支手機會即時跳出通知</div><button class="btn g" id="nbtn">🔔 開啟通知</button></div>
+    <details class="fold"><summary>🔔 通知・🧰 系統狀態（省電模式、備份還原）</summary><div class="card"><b>🔔 手機通知</b><div class="sub" id="ntxt">開啟後,其他人加或扣宇樂的哩程時,這支手機會即時跳出通知</div><button class="btn g" id="nbtn">🔔 開啟通知</button><button class="btn g" id="ntestbtn" style="margin-top:6px">🧪 測試通知（這支手機）</button><div class="sub" id="ntestres" style="margin-top:6px"></div></div>
     <div class="card" id="syscard"><b>🧰 系統狀態</b><div class="sub" id="sysver"></div><button class="btn g" id="lowbtn" style="margin-top:6px">🔋 省電模式</button><button class="btn g adminonly" id="restbtn" style="margin-top:6px">♻️ 從備份檔還原（需輸入「還原」確認）</button><input type="file" id="restf" accept=".json,application/json" style="display:none">
       <div class="sub" style="margin-top:8px">🔑 提醒：請六位使用者都換掉舊的預設密碼（本頁下方「變更我的密碼」）。</div>
       <div class="sub" style="margin-top:8px;font-weight:700">最近的錯誤紀錄</div><div class="sub" id="syserr"></div></div>
@@ -1243,7 +1257,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
 <div class="ov" id="pop" role="dialog" aria-modal="true" aria-labelledby="pt"><div><div class="e" id="pe"></div><h2 id="pt"></h2><p id="pp"></p><button class="btn" id="pb">太棒了!</button></div></div>
 <div class="ov" id="recapov" role="dialog" aria-modal="true" aria-label="睡前航行回顧"><div><div class="e">🌙</div><h2 style="margin:4px 0">睡前 3 分鐘航行回顧</h2><div class="sub">和宇樂機長一起回顧今天的飛行冒險</div><div id="recapbody"></div><button class="btn" id="recapok"> 蓋上今日機長晚安章</button><button class="btn g" id="recapcl">關閉</button></div></div>
 
-<button id="fab" aria-label="快速記錄">＋</button>
+<button id="fab" aria-label="快速記錄"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
 <div class="sheetov" id="fabsheet" role="dialog" aria-modal="true" aria-label="快速記錄"><div class="sheet"><button class="sheetx" id="fabx" aria-label="關閉快速記錄">✕</button><h3>⚡ 快速記錄</h3><div class="sub" style="font-weight:700;margin-bottom:6px">✏️ 自訂加扣分（老師最常用）</div>
 <div class="custchips" id="fcchips"><button data-fcv="5">5</button><button data-fcv="10" class="on">10</button><button data-fcv="20">20</button><button data-fcv="30">30</button></div>
 <div class="custrow"><input id="fcn" type="number" value="10" inputmode="numeric" aria-label="公里數"><input id="fcm" type="text" placeholder="原因(選填)" aria-label="加扣分原因"></div>
@@ -1274,6 +1288,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
 <div class="uopt"><span class="ulab">🎨 飛機塗裝</span><button id="livv" aria-label="切換飛機塗裝">🎨 標準機</button></div>
 <div class="uopt"><span class="ulab">☀️ 天色</span><button id="skyv" aria-label="切換天色">☀️ 自動天色</button></div>
 <div class="uopt"><span class="ulab">🎄 場景主題</span><button id="xmasv" aria-label="切換聖誕雪景">🎄 聖誕雪景</button></div>
+<div class="uopt"><span class="ulab">🔔 通知測試</span><button id="ntestbtn2">傳測試通知</button></div>
 <div class="uopt"><span class="ulab">🔊 語音播報</span><button id="vbtn" title="切換語音播報" aria-label="切換語音播報">🔊 語音開</button></div>
 <button id="logoutbtn">登出</button></div></div>
 <div id="toast" role="status" aria-live="polite"><span id="toasttxt"></span><button id="toastundo">↩️ 撤銷</button></div>
@@ -1297,7 +1312,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,collection,onSnapshot,query,orderBy,limit,runTransaction,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getMessaging,getToken,isSupported} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
+import {getMessaging,getToken,isSupported,onMessage} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
 const $=id=>document.getElementById(id);
 /* ===== 推播通知設定 ===== */
 const VAPID_KEY="BCVc1fbwEjaYZyR4zpBY0tBGAdmJQbGOKJTYCu2fAQtMrbpIq4YPmOwOzRUO_imJxmfPJLuDOqqPvfFEfXQWQVY";
@@ -1579,27 +1594,67 @@ $("userx").onclick=()=>$("usersheet").classList.remove("on");
 $("usersheet").addEventListener("click",e=>{if(e.target.id==="usersheet")$("usersheet").classList.remove("on")});
 $("logoutbtn").onclick=()=>{if(user>=0&&!confirm("要登出嗎？登出後要重新輸入密碼才能記錄。"))return;$("usersheet").classList.remove("on");if(auth)signOut(auth)};
 /* 推播通知 */
-let myToken="";
+let myToken="",pushReg=null,fgPushOn=false;
+function fgPush(){if(fgPushOn)return;fgPushOn=true;try{onMessage(getMessaging(app),async p=>{const d=(p&&p.data)||{};const title=d.title||"宇樂飛行哩程",body=d.body||"哩程有更新";
+ /* v82: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
+ try{if(pushReg)await pushReg.showNotification(title,{body,icon:"icon-192.png",tag:"yule-push"})}catch(e){}
+ pop("🔔",title,body)})}catch(e){}}
 async function enablePush(ask){
+ const st={supported:false,permission:("Notification" in window)?Notification.permission:"unsupported",sw:false,token:false,error:""};
  try{
-  if(!("Notification" in window)||!("serviceWorker" in navigator)||!(await isSupported())){if(ask)pop("📱","這裡還不能開通知","iPhone 請用 Safari「分享 → 加入主畫面」,再從主畫面圖示打開");return}
-  if(ask&&await Notification.requestPermission()!=="granted"){pop("🔕","通知沒有開啟","請到手機「設定 → 通知」允許");return}
-  if(Notification.permission!=="granted"||user<0)return;
-  await navigator.serviceWorker.register("./sw.js");
-  const reg=await navigator.serviceWorker.ready;
-  myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
+  if(!("Notification" in window)||!("serviceWorker" in navigator)||!(await isSupported())){st.error="這台裝置/瀏覽器不支援推播";if(ask)pop("📱","這裡還不能開通知","iPhone 請用 Safari「分享 → 加入主畫面」,再從主畫面圖示打開");return st}
+  st.supported=true;
+  if(ask&&Notification.permission!=="granted")st.permission=await Notification.requestPermission();
+  st.permission=Notification.permission;
+  if(st.permission!=="granted"){if(ask)pop("🔕","通知沒有開啟","請到手機「設定 → 通知」允許");return st}
+  if(user<0){st.error="尚未登入";return st}
+  pushReg=await navigator.serviceWorker.register("./sw.js");
+  try{await pushReg.update()}catch(e){} /* v82: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
+  pushReg=await navigator.serviceWorker.ready;st.sw=true;
+  myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:pushReg})||"";
+  if(!myToken){st.error="拿不到推播 token，請重新開啟通知";if(ask)pop("⚠️","通知開啟失敗",st.error);return st}
+  st.token=true;
   await setDoc(doc(db,"pushTokens",myToken),{u:uName(),ts:Date.now()});
+  fgPush();
   $("nbtn").textContent="✅ 通知已開啟(再按可重新登記)";$("ntxt").textContent="這支手機會收到哩程加扣通知";
   if(ask)pop("🔔","通知開好了","其他人加扣哩程時,這支手機會跳通知");
- }catch(e){if(ask)pop("⚠️","通知開啟失敗",e.code||e.message)}
+  return st;
+ }catch(e){st.error=e.code||e.message||String(e);if(ask)pop("⚠️","通知開啟失敗",st.error);return st}
 }
 $("nbtn").onclick=()=>{if(user<0)pop("🔑","請先登入","登入後再開啟通知");else enablePush(true)};
+async function testPush(){
+ const res=$("ntestres");const lines=[];
+ const show=()=>{if(res)res.innerHTML=lines.map(esc).join("<br>")};
+ if(user<0){pop("🔑","請先登入","登入後再測試通知");return}
+ lines.push("測試中…");show();
+ const st=await enablePush(true);
+ lines.length=0;
+ lines.push((st.supported?"✅":"❌")+" 裝置支援推播"+(st.supported?"":"（iPhone 要從主畫面圖示打開）"));
+ lines.push((st.permission==="granted"?"✅":"❌")+" 通知權限："+st.permission);
+ lines.push((st.sw?"✅":"❌")+" Service Worker（sw.js）註冊");
+ lines.push((st.token?"✅":"❌")+" 推播 token 已登記到雲端");
+ if(st.error)lines.push("⚠️ "+st.error);
+ show();
+ if(st.sw&&st.permission==="granted"){
+  try{await pushReg.showNotification("🧪 宇樂飛行測試通知",{body:"看到這則，代表這支手機通知正常 ✅",icon:"icon-192.png",tag:"yule-test"});
+   lines.push("✅ 已送出測試通知，請看手機上方有沒有跳出來");show();
+   pop("🧪","測試通知已送出","手機上方應該會跳出「宇樂飛行測試通知」");
+  }catch(e){lines.push("❌ 顯示測試通知失敗："+(e.message||e));show()}
+ }else{
+  pop("⚠️","通知還沒開好","請看管理頁通知區的檢查結果");
+ }
+}
+$("ntestbtn").onclick=testPush;
+$("ntestbtn2").onclick=()=>{$("usersheet").classList.remove("on");testPush()};
 async function sendPush(l,total){
  if(!PUSH_URL.startsWith("https"))return;
- try{await fetch(PUSH_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
+ try{
+  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v82: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
+  const hl=l.kind==="highlight";
+  await fetch(PUSH_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
   idToken:await auth.currentUser.getIdToken(),skip:myToken,
-  title:(l.k>0?"✈️ 宇樂 +":"⚠️ 宇樂 ")+l.k+" 公里",
-  body:uName()+":"+String(l.t).replace(/🐉/g,"🖤")+"(目前 "+total+" 公里)"})})}catch(e){}
+  title:hl?"✨ 宇樂亮點時刻":(l.k>0?"✈️ 宇樂 +":"⚠️ 宇樂 ")+l.k+" 公里",
+  body:uName()+":"+String(l.t).replace(/🐉/g,"🖤")+(hl?"":"(目前 "+total+" 公里)")})})}catch(e){}
 }
 /* 資料同步 */
 let unsubs=[],firstSnap=true,stateReady=false,logsReady=false; /* v38: 資料未到齊前不可判定解鎖通知，避免空資料覆寫已看旗標 */
@@ -4035,7 +4090,7 @@ const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
 async function txn(fn){if(!db||user<0)return null;
  try{let sent=[],total=0;const res=await runTransaction(db,async t=>{sent=[];const ref=doc(db,"state","main"),s=await t.get(ref);
   const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
-  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k);total=q.km;
+  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v82: 亮點時刻也通知家人 */total=q.km;
   (out.log||[]).forEach(l=>{const _ts=Date.now();if(out.res&&typeof out.res==="object")out.res._ts=_ts;t.set(doc(collection(db,"logs")),Object.assign({ts:_ts,d:today(),u:uName(),km:q.km,type:"km"},l))});return out.res});
   sent.forEach(l=>sendPush(l,total));return res}
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
@@ -4171,7 +4226,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v81",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v82",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5248,7 +5303,7 @@ async function loadWeather(){
  }catch(e){$("wxcard").style.display="none"}
 }
 globalThis.__wxReady=true;loadWeather();setInterval(loadWeather,30*60*1000);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v82: 每次開啟主動檢查 sw.js 新版 */
 
 /* v5：數魚（數量概念，範圍依表現自動調整） */
 $("drcount").onclick=async()=>{
@@ -5484,7 +5539,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v81・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v82・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";

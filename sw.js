@@ -1,4 +1,5 @@
-const CACHE="yule-v4";
+/* 宇樂飛行 sw.js v82：離線快取（網路優先，不卡舊版）＋推播顯示 */
+const CACHE="yule-v82";
 const HOSTS=["www.gstatic.com","cdnjs.cloudflare.com","cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(
@@ -20,10 +21,19 @@ self.addEventListener("fetch",e=>{
   );
 });
 self.addEventListener("push",e=>{
-  let d={};try{d=e.data.json().data||{}}catch(_){}
-  e.waitUntil(self.registration.showNotification(d.title||"宇樂飛行哩程",{body:d.body||"哩程有更新",icon:"icon-192.png"}));
+  let d={};
+  try{const j=e.data.json();d=j.data||j.notification||j||{}}catch(_){
+    try{d={body:e.data.text()}}catch(__){}
+  }
+  e.waitUntil(self.registration.showNotification(d.title||"宇樂飛行哩程",{
+    body:d.body||"哩程有更新",
+    icon:"icon-192.png",
+    badge:"icon-192.png",
+    tag:"yule-push",
+    renotify:true
+  }));
 });
 self.addEventListener("notificationclick",e=>{
   e.notification.close();
-  e.waitUntil(clients.matchAll({type:"window"}).then(l=>l[0]?l[0].focus():clients.openWindow("./")));
+  e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>l[0]?l[0].focus():clients.openWindow("./")));
 });
