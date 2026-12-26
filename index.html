@@ -763,6 +763,7 @@ main,body{scroll-padding-bottom:140px}
 .feat-op .feat-img{background:#16283f}
 .feat-dragon .feat-img{background:linear-gradient(180deg,#dfeef5,#e8f2ec)}
 .feat-car .feat-img{background:linear-gradient(180deg,#fdeede,#eef6ee)}
+.feat-focus .feat-img{background:linear-gradient(180deg,#ffe9d6,#eaf6fb)}
 #featdots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px}
 #featdots i{width:7px;height:7px;border-radius:99px;background:rgba(124,138,160,.35);transition:all .25s}
 #featdots i.on{width:20px;background:#f2a65a}
@@ -1265,7 +1266,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v88</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v89</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -4328,7 +4329,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v88",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v89",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5641,7 +5642,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v88・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v89・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -5940,6 +5941,7 @@ function v67UI(){
  const rb=$("v67remind"),fr=$("fabremind");
  if(rb)rb.innerHTML="🔔 提醒一次<br><small>今天 "+v67Reminders()+" 次</small>";
  if(fr)fr.innerHTML="🔔 提醒一次<br><small>今天 "+v67Reminders()+" 次</small>";
+ if(window.v88StatsUI)window.v88StatsUI();
 }
 async function v67Remind(btn){
  if(btn.disabled)return;if(v42NeedLogin())return;
@@ -6009,7 +6011,7 @@ function openFab(){
  $("fabsheet").classList.add("on");
 }
 $("fab").onclick=openFab;
-if($("v67remind"))$("v67remind").onclick=e=>v67Remind(e.currentTarget);
+if($("v67remind"))$("v67remind").onclick=e=>{const b=e.currentTarget;if(window.scOpen)window.scOpen(()=>v67Remind(b));else v67Remind(b)};
 if($("v67nocoll"))$("v67nocoll").onclick=e=>v67Nocoll(e.currentTarget);
 /* v67 四顆大按鈕 */
 function v67CollItem(){return S.bad.find(g=>v67IsCollisionName(g.n))||{e:"💥",n:"碰撞/推同學",k:30}}
@@ -6026,7 +6028,7 @@ if($("v67good"))$("v67good").onclick=()=>{const el=$("v67goodlist");const open=e
 if($("v67coll"))$("v67coll").onclick=e=>deduct(v67CollItem(),e.currentTarget);
 if($("fabgoodbtn"))$("fabgoodbtn").onclick=()=>{const el=$("fabgood");el.scrollIntoView({behavior:"smooth",block:"start"})};
 if($("fabcoll"))$("fabcoll").onclick=e=>deduct(v67CollItem(),e.currentTarget,()=>$("fabsheet").classList.remove("on"));
-if($("fabremind"))$("fabremind").onclick=e=>v67Remind(e.currentTarget);
+if($("fabremind"))$("fabremind").onclick=e=>{const b=e.currentTarget;if(window.scOpen)window.scOpen(()=>v67Remind(b));else v67Remind(b)};
 if($("fabnocoll"))$("fabnocoll").onclick=e=>v67Nocoll(e.currentTarget);
 $("fabx").onclick=()=>$("fabsheet").classList.remove("on");
 $("fabsheet").addEventListener("click",e=>{if(e.target.id==="fabsheet")$("fabsheet").classList.remove("on")});
@@ -6854,6 +6856,7 @@ topHtml+='<div class="vc-sub" style="font-size:15px">還沒有扣分紀錄，先
 +'<div class="vc-sub" style="margin-top:10px;font-size:14px">慢慢來，沒有答錯這回事</div>';
 document.querySelectorAll("[data-vc]").forEach(b=>b.onclick=()=>vcPlay(+b.dataset.vc));
 document.querySelectorAll("[data-vctop]").forEach(b=>b.onclick=()=>{const it=vcTopCache[+b.dataset.vctop];if(it)vcPlayScene(vcSceneForReason(it))});
+if(window.g1Append)window.g1Append();
 if(!silent)vcSay("向日葵班虛擬教室。換個位置想一想，如果我是同學，心裡會是什麼感覺？選一個情境吧");
 }
 function vcPlay(i){vcPlayScene(VC_SCENES[i])}
@@ -7726,13 +7729,15 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
   +card("dockcp",vcIcon("campus"),"虛擬校園","分享今天・想念走走","feat-campus")
   +card("dockvc",vcIcon("classroom"),"虛擬教室"," 0 顆","feat-classroom")
   +card("dockcalm",vcIcon("calm"),"冷靜模式","生氣先來這","feat-calm")
+  +card("dockfc",'<span style="font-size:64px">🎯</span>',"專注任務","一次一件事","feat-focus")
   +card("dockhl",'<span class="hl-star">✨</span>',"我的亮點","老師看到的美好時刻","feat-highlight")
   +card("dockop",'<img src="'+REAL_IMG.op+'" alt="">',"柯博文","變形夥伴","feat-op")
   +card("dockdragon",'<img src="'+REAL_IMG.dragon+'" alt="">',"馴龍學院","餵沒牙","feat-dragon")
   +card("dockcar",'<img src="'+REAL_IMG.roadster+'" alt="">',"跑車學院","停看翻","feat-car")
-  +'</div><div id="featdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  +'</div><div id="featdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
  if(route.nextSibling)p1.insertBefore(dock,route.nextSibling);else p1.appendChild(dock);
  $("dockcalm").onclick=()=>openCalm();
+ if($("dockfc"))$("dockfc").onclick=()=>{if(window.fcOpen)window.fcOpen()};
  if($("dockhl"))$("dockhl").onclick=()=>hlOpen();try{hlUI()}catch(e){}
  $("dockvc").onclick=()=>vcOpen();
  $("dockcp").onclick=()=>cpOpen();
@@ -7740,7 +7745,7 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
  $("dockdragon").onclick=()=>setSub("dragon","drcard");
  $("dockcar").onclick=()=>setSub("car","carcard");
  const row=$("featrow"),dots=$("featdots");
- if(row&&dots){row.addEventListener("scroll",()=>{const c=row.querySelector(".feat-card");if(!c)return;const w=c.offsetWidth+12;const idx=Math.max(0,Math.min(6,Math.round(row.scrollLeft/w)));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx))},{passive:true});
+ if(row&&dots){row.addEventListener("scroll",()=>{const c=row.querySelector(".feat-card");if(!c)return;const w=c.offsetWidth+12;const idx=Math.max(0,Math.min(dots.children.length-1,Math.round(row.scrollLeft/w)));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx))},{passive:true});
   let sx=0,moved=false;row.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false},{passive:true});
   row.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>12)moved=true},{passive:true});
   row.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
@@ -7933,6 +7938,8 @@ if($("hlvoice"))$("hlvoice").onclick=()=>{
 };
 try{hlUI()}catch(e){}
 
+/* v89: 橋接給附加 script（module 內函式外面拿不到；附加 script 先跑、點擊時才取用） */
+window.__yule={txn,change,today,esc,pop,speak,stopSpeak,beep,chime,v42NeedLogin,v67Live,vcStarsAdd,vcStarsGet,vcPlayScene,vcSay,vcCardUI,vcHome,get S(){return S}};
 cfg();render();setTimeout(resize,120);
 </script>
 <script>
@@ -7968,7 +7975,24 @@ cfg();render();setTimeout(resize,120);
    里程小額有上限避免刷分：專注完成 +5、每日上限 +10；自我檢查 +2、每日上限 +4。 */
 (function(){
 const $id=id=>document.getElementById(id);
-const live=()=> (typeof v67Live==="function")?v67Live():((typeof S!=="undefined"&&S.log)||[]);
+const M=()=>window.__yule||{};
+const today=()=>M().today?M().today():new Date().toISOString().slice(0,10);
+const esc=x=>M().esc?M().esc(x):String(x==null?"":x);
+const pop=(...a)=>{if(M().pop)M().pop(...a)};
+const speak=(...a)=>{if(M().speak)M().speak(...a)};
+const stopSpeak=()=>{if(M().stopSpeak)M().stopSpeak()};
+const beep=(...a)=>{if(M().beep)M().beep(...a)};
+const chime=()=>{if(M().chime)M().chime()};
+const txn=(...a)=>M().txn(...a);
+const change=(...a)=>M().change(...a);
+const v42NeedLogin=()=>M().v42NeedLogin?M().v42NeedLogin():false;
+const vcStarsAdd=(...a)=>M().vcStarsAdd(...a);
+const vcStarsGet=()=>M().vcStarsGet();
+const vcPlayScene=(...a)=>M().vcPlayScene(...a);
+const vcSay=(...a)=>{if(M().vcSay)M().vcSay(...a)};
+const vcCardUI=()=>{if(M().vcCardUI)M().vcCardUI()};
+const vcHome=(...a)=>M().vcHome(...a);
+const live=()=>{const m=M();return m.v67Live?m.v67Live():((m.S&&m.S.log)||[])};
 const todayLogs=()=>live().filter(l=>l.d===today());
 const sumKind=(kind)=>todayLogs().filter(l=>l.kind===kind).reduce((a,l)=>a+(l.k>0?l.k:0),0);
 
@@ -7979,7 +8003,8 @@ function fcLevel(){try{const v=+localStorage.getItem("yule_focus_level");return 
 function fcSetLevel(v){try{localStorage.setItem("yule_focus_level",String(v))}catch(e){}}
 function fcStop(){if(fcTimer)clearInterval(fcTimer);fcTimer=null;fcRunning=false}
 function fcOpen(){fcStop();$id("fcov").classList.add("on");fcHome()}
-function fcClose(){fcStop();$id("fcov").classList.remove("on");if(typeof stopSpeak==="function")stopSpeak()}
+function fcClose(){fcStop();$id("fcov").classList.remove("on");stopSpeak()}
+window.fcOpen=fcOpen;
 function fcHome(){
  const lv=fcLevel();
  $id("fcbody").innerHTML='<h2>🎯 專注任務</h2><div class="fcsub">一次只做一件事，慢慢來。<br>今天的挑戰是 <b>'+lv+' 分鐘</b>，完成 +5 公里（每天最多 +10）</div>'
@@ -8056,19 +8081,8 @@ function fcCardUI(){const el=$id("dockfcsub");if(!el)return;
  const mins=todayLogs().filter(l=>l.kind==="focus").reduce((a,l)=>a+(+l.mins||0),0);
  el.textContent=mins?("今天專注 "+mins+" 分鐘"):("一次一件事・"+fcLevel()+" 分鐘")}
 
-/* 功能小站加卡（第 8 張） */
-(function(){
- const row=$id("featrow");if(!row||$id("dockfc"))return;
- const b=document.createElement("button");b.className="feat-card feat-focus";b.id="dockfc";b.setAttribute("aria-label","專注任務");
- b.innerHTML='<span class="feat-img"><span style="font-size:64px">🎯</span></span><span class="feat-body"><b>專注任務</b><small id="dockfcsub">一次一件事</small></span>';
- row.insertBefore(b,row.children[3]||null);
- b.onclick=fcOpen;
- const dots=$id("featdots");if(dots){dots.appendChild(document.createElement("i"));
-  row.addEventListener("scroll",()=>{const c=row.querySelector(".feat-card");if(!c)return;const w=c.offsetWidth+12;
-   const idx=Math.max(0,Math.min(dots.children.length-1,Math.round(row.scrollLeft/w)));
-   [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx))},{passive:true})}
- fcCardUI();
-})();
+/* v89: 專注卡已整合進主 featrow 生成（dockfc），不再事後注入 */
+fcCardUI();
 
 /* ---------- 🪞 自我監控「我檢查好了嗎」 ---------- */
 const SC_ITEMS=[["🧍","身體坐好"],["👀","眼睛看老師"],["🖐️","手放好"]];
@@ -8078,6 +8092,7 @@ function scOpen(after){
  if(typeof speak==="function")speak("我檢查好了嗎？身體坐好，眼睛看老師，手放好。自己點勾勾");
 }
 function scClose(){$id("scov").classList.remove("on");scAfter=null}
+window.scOpen=scOpen;
 function scDraw(){
  const all=scDone.size===3;
  $id("scbody").innerHTML='<h2>🪞 我檢查好了嗎？</h2><div class="fcsub">宇樂自己檢查，點一點勾起來</div>'
@@ -8103,9 +8118,7 @@ function scDraw(){
   if(a)a();
  };
 }
-/* 提醒流程整合：按提醒先跳自我檢查（可略過） */
-["v67remind","fabremind"].forEach(id=>{const b=$id(id);if(!b)return;
- b.onclick=e=>{const btn=e.currentTarget;scOpen(()=>v67Remind(btn))}});
+/* v89: 提醒→自我檢查綁定已整合進主流程（v67remind/fabremind onclick），不再事後覆寫 */
 
 /* ---------- 🎒 小一預演（虛擬教室新情境組） ---------- */
 const G1_SCENES=[
@@ -8170,10 +8183,8 @@ function g1Bag(){
  draw();
  if(typeof vcSay==="function")vcSay("收書包檢查。鉛筆盒、水壺、聯絡簿、外套，一樣一樣勾起來");
 }
-/* vcHome 後附加小一預演區 */
-const _vcHome=vcHome;
-vcHome=function(silent){
- _vcHome(silent);
+/* v89: 小一預演區由主 vcHome 直接呼叫 g1Append，不再包裝覆寫 vcHome */
+window.g1Append=function(){
  const body=$id("vcbody");if(!body||$id("g1sec"))return;
  const st=vcStarsGet();
  const sec=document.createElement("div");sec.id="g1sec";sec.style.width="100%";
@@ -8205,10 +8216,9 @@ function v88Stats(){
 (function(){
  const st=$id("v67stats");
  if(st&&!$id("v88stats")){const d=document.createElement("div");d.id="v88stats";d.style.marginTop="8px";st.parentNode.insertBefore(d,st.nextSibling)}
- const _ui=v67UI;v67UI=function(){_ui();v88Stats();fcCardUI()};
+ window.v88StatsUI=function(){v88Stats();fcCardUI()};
  v88Stats();
 })();
-window.fcOpen=fcOpen;window.scOpen=scOpen;
 })();
 </script></body>
 </html>
