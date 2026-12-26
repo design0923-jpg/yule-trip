@@ -857,7 +857,7 @@ body{position:fixed;inset:0;width:100%}
 #app{height:100dvh}
 @media(max-width:899px){#stage{flex:0 0 40%;min-height:252px}}
 </style>
-<style>/* v84 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
+<style>/* v85 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
 html,body{height:100%}
 body{position:fixed;inset:0;width:100%;margin:0}
 #app{height:100%;min-height:0}
@@ -871,7 +871,7 @@ body{position:fixed;inset:0;width:100%;margin:0}
 @media(min-width:600px) and (max-width:899px){#stage{flex:0 0 38%}}
 @media(min-width:900px){#fab{bottom:24px}#tabs{padding-bottom:4px}}
 </style>
-<style>/* v84 iOS 主畫面 App 底部空條：版面高度少算底部安全區時，用 JS 量測的 --app-h 補滿；lvh 為後備層 */
+<style>/* v85 iOS 主畫面 App 底部空條：版面高度少算底部安全區時，用 JS 量測的 --app-h 補滿；lvh 為後備層 */
 :root{--app-h:100lvh;--app-extra:0px}
 html{background:var(--card)}
 html,body{height:100vh;height:100svh;height:100lvh;height:var(--app-h)}
@@ -884,7 +884,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
 #toast{bottom:calc(74px + env(safe-area-inset-bottom,0px) + var(--app-extra))}
 @media(min-width:900px){#fab{bottom:24px}#toast{bottom:24px}}
 </style>
-<style>/* v84 電腦版滿版寬度：≥900px 不再置中 1180px、左右無漸層空隙；左舞台吃掉多餘寬度，
+<style>/* v85 電腦版滿版寬度：≥900px 不再置中 1180px、左右無漸層空隙；左舞台吃掉多餘寬度，
    右欄維持 440–480px 好讀寬度（超寬螢幕也封頂 480px），導覽列在右欄上方，＋貼視窗右下。
    平板(600–899px)與手機(<600px)完全不動。 */
 @media(min-width:900px){
@@ -896,7 +896,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
  #toast{left:auto;right:24px;width:min(440px,calc(100vw - 48px));bottom:96px}
 }
 </style>
-<script>/* v84: 量測真實可視高度。iOS standalone 有時 innerHeight 不含底部安全區，導覽列下就露一條；
+<script>/* v85: 量測真實可視高度。iOS standalone 有時 innerHeight 不含底部安全區，導覽列下就露一條；
    取 innerHeight / visualViewport / 100lvh / (iOS standalone 時) 螢幕高度 的最大值，寫入 --app-h。
    Android/桌面不拿螢幕高度（導覽列會蓋住），只用版面量測值，不受影響。 */
 (function(){
@@ -933,6 +933,19 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
  setTimeout(measure,300);setTimeout(measure,1200); /* iOS 啟動後版面高度有時晚一步才定 */
 })();
 </script>
+<style>/* v85 小地圖：電腦版不遮 OKA、點擊切換放大縮小（取消 hover 自動放大）；虛擬校園手機觸控 */
+#routecard #mapbox{cursor:pointer}
+@media(hover:hover){#routecard #mapbox:hover{transform:none;box-shadow:0 4px 14px rgba(2,20,40,.35)}
+#routecard #mapbox.big:hover{transform:scale(2.05);box-shadow:0 10px 28px rgba(0,0,0,.38)}}
+@media(min-width:900px){
+ #routecard .bp-top{gap:10px}
+ #routecard #bp-route{font-size:32px;letter-spacing:0}
+ #routecard #mapbox{width:128px;max-width:128px;flex:0 0 128px}
+}
+#cpcv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cpstage{touch-action:none;overscroll-behavior:contain}
+#cpov{overscroll-behavior:contain}
+</style>
 </head>
 <body>
 <div id="bootsplash" role="status" aria-label="載入中"><div class="bp-plane">✈️</div><div class="bp-title">宇樂飛行哩程</div><div class="bp-msg" id="bootmsg">載入中…</div></div>
@@ -953,7 +966,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
  <div id="side">
   <div id="content">
    <div class="pn on" id="p1">
-      <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div class="bp-top"><div class="bp-top-main"><div id="bp-route">KHH → NRT</div><div id="fly"></div></div><div id="mapbox" title="靠近或點擊可放大地圖">
+      <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div class="bp-top"><div class="bp-top-main"><div id="bp-route">KHH → NRT</div><div id="fly"></div></div><div id="mapbox" title="點擊可放大地圖" role="button" aria-label="小地圖，點擊放大或縮小" aria-expanded="false">
    <svg id="mm" viewBox="0 0 300 104">
     <defs>
      <linearGradient id="msea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4e79"/><stop offset="1" stop-color="#0d2f52"/></linearGradient>
@@ -1226,7 +1239,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v84</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v85</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1463,9 +1476,10 @@ $("pwabtn").onclick=async()=>{
 /* v67 小地圖：點一下放大、再點地圖本身縮小；點空白處也縮小 */
 $("mapbox").addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();
  const mb=$("mapbox");mb.classList.toggle("big");
- mb.title=mb.classList.contains("big")?"再點地圖可縮小":"點擊可放大地圖"});
+ const big=mb.classList.contains("big");
+ mb.title=big?"再點地圖可縮小":"點擊可放大地圖";mb.setAttribute("aria-expanded",big?"true":"false")});
 $("mapbox").addEventListener("click",e=>{e.stopPropagation();e.preventDefault()});
-document.addEventListener("pointerdown",e=>{if(!$("mapbox").contains(e.target))$("mapbox").classList.remove("big")});
+document.addEventListener("pointerdown",e=>{const mb=$("mapbox");if(!mb.contains(e.target)){mb.classList.remove("big");mb.title="點擊可放大地圖";mb.setAttribute("aria-expanded","false")}});
 
 /* ---------- 音效、噴射引擎聲與塔台語音 ---------- */
 let actx=null,engGain=null,engFilter=null,engOsc=null,voiceOn=true;try{voiceOn=localStorage.getItem("yule_voice")!=="0"}catch(e){}
@@ -1658,7 +1672,7 @@ $("logoutbtn").onclick=()=>{if(user>=0&&!confirm("要登出嗎？登出後要重
 /* 推播通知 */
 let myToken="",pushReg=null,fgPushOn=false;
 function fgPush(){if(fgPushOn)return;fgPushOn=true;try{onMessage(getMessaging(app),async p=>{const d=(p&&p.data)||{};const title=d.title||"宇樂飛行哩程",body=d.body||"哩程有更新";
- /* v84: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
+ /* v85: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
  try{if(pushReg)await pushReg.showNotification(title,{body,icon:"icon-192.png",tag:"yule-push"})}catch(e){}
  pop("🔔",title,body)})}catch(e){}}
 async function enablePush(ask){
@@ -1671,7 +1685,7 @@ async function enablePush(ask){
   if(st.permission!=="granted"){if(ask)pop("🔕","通知沒有開啟","請到手機「設定 → 通知」允許");return st}
   if(user<0){st.error="尚未登入";return st}
   pushReg=await navigator.serviceWorker.register("./sw.js");
-  try{await pushReg.update()}catch(e){} /* v84: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
+  try{await pushReg.update()}catch(e){} /* v85: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
   pushReg=await navigator.serviceWorker.ready;st.sw=true;
   myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:pushReg})||"";
   if(!myToken){st.error="拿不到推播 token，請重新開啟通知";if(ask)pop("⚠️","通知開啟失敗",st.error);return st}
@@ -1711,7 +1725,7 @@ $("ntestbtn2").onclick=()=>{$("usersheet").classList.remove("on");testPush()};
 async function sendPush(l,total){
  if(!PUSH_URL.startsWith("https"))return;
  try{
-  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v84: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
+  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v85: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
   const hl=l.kind==="highlight";
   await fetch(PUSH_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
   idToken:await auth.currentUser.getIdToken(),skip:myToken,
@@ -3800,7 +3814,7 @@ let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("log
  }else{
   const dp2=routePoint(TOT);
   const late=(CUR_RI===1&&cur>430)||(TOT-cur<260);
-  const dist=late?(cam.aspect<1.3?28:(cam.aspect>1.9?23:25)):(cam.aspect>1.9?17.5:19); /* v81 窄舞台拉遠；v84 電腦滿版超寬舞台略靠近，飛機與目的地同框不顯小 */
+  const dist=late?(cam.aspect<1.3?28:(cam.aspect>1.9?23:25)):(cam.aspect>1.9?17.5:19); /* v81 窄舞台拉遠；v85 電腦滿版超寬舞台略靠近，飛機與目的地同框不顯小 */
   want=new T.Vector3(p.x+Math.sin(ang)*dist,p.y+8.5,p.z+Math.cos(ang)*dist);
   lTarget=late?p.clone().lerp(dp2,.38):p;
  }
@@ -4152,7 +4166,7 @@ const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
 async function txn(fn){if(!db||user<0)return null;
  try{let sent=[],total=0;const res=await runTransaction(db,async t=>{sent=[];const ref=doc(db,"state","main"),s=await t.get(ref);
   const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
-  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v84: 亮點時刻也通知家人 */total=q.km;
+  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v85: 亮點時刻也通知家人 */total=q.km;
   (out.log||[]).forEach(l=>{const _ts=Date.now();if(out.res&&typeof out.res==="object")out.res._ts=_ts;t.set(doc(collection(db,"logs")),Object.assign({ts:_ts,d:today(),u:uName(),km:q.km,type:"km"},l))});return out.res});
   sent.forEach(l=>sendPush(l,total));return res}
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
@@ -4288,7 +4302,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v84",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v85",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5365,7 +5379,7 @@ async function loadWeather(){
  }catch(e){$("wxcard").style.display="none"}
 }
 globalThis.__wxReady=true;loadWeather();setInterval(loadWeather,30*60*1000);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v84: 每次開啟主動檢查 sw.js 新版 */
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v85: 每次開啟主動檢查 sw.js 新版 */
 
 /* v5：數魚（數量概念，範圍依表現自動調整） */
 $("drcount").onclick=async()=>{
@@ -5601,7 +5615,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v84・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v85・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7562,19 +7576,31 @@ function cpLoop(now){if(!CP.open)return;CP.raf=requestAnimationFrame(cpLoop);
  CP.spin.forEach((h,i)=>{h.rotation.z=t*(1.1+i*.23)});
  if(CP.R&&CP.scene)CP.R.render(CP.scene,CP.cam)}
 function cpPointerInit(){const cv=$("cpcv");if(!cv||cv.dataset.cp)return;cv.dataset.cp="1";
- cv.addEventListener("pointerdown",e=>{CP.touched=true;CP.fly=null;CP.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  CP.moved=0;CP.downAt=performance.now();try{cv.setPointerCapture(e.pointerId)}catch(err){}});
- cv.addEventListener("pointermove",e=>{if(!CP.ptrs.has(e.pointerId))return;
+ cv.style.touchAction="none";
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();CP.touched=true;CP.fly=null;
+  if(CP.ptrs.size===0){CP.moved=0;CP.downAt=performance.now();CP.pinched=false}
+  CP.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(CP.ptrs.size===2){CP.pinched=true;const pts=[...CP.ptrs.values()];
+   CP.pinch=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)}
+  try{cv.setPointerCapture(e.pointerId)}catch(err){}},{passive:false});
+ cv.addEventListener("pointermove",e=>{if(!CP.ptrs.has(e.pointerId))return;e.preventDefault();
   const prev=CP.ptrs.get(e.pointerId);CP.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(CP.ptrs.size===2){const pts=[...CP.ptrs.values()];
+  if(CP.ptrs.size>=2){const pts=[...CP.ptrs.values()];
    const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-   if(CP.pinch)CP.dist=Math.max(18,Math.min(200,CP.dist*CP.pinch/d));CP.pinch=d;CP.moved+=4;return}
+   if(CP.pinch&&d>0)CP.dist=Math.max(18,Math.min(200,CP.dist*CP.pinch/d));
+   CP.pinch=d;CP.moved+=4;return}
   const dx=e.clientX-prev.x,dy=e.clientY-prev.y;CP.moved+=Math.abs(dx)+Math.abs(dy);
-  CP.az-=dx*.0055;CP.pol=Math.max(.16,Math.min(1.48,CP.pol-dy*.0045))});
- const up=e=>{const wasTap=CP.ptrs.size===1&&CP.moved<7&&performance.now()-CP.downAt<450;
-  CP.ptrs.delete(e.pointerId);if(CP.ptrs.size<2)CP.pinch=0;
+  CP.az-=dx*.0055;CP.pol=Math.max(.16,Math.min(1.48,CP.pol-dy*.0045))},{passive:false});
+ const up=e=>{e.preventDefault();
+  const wasTap=CP.ptrs.size===1&&!CP.pinched&&CP.moved<10&&performance.now()-CP.downAt<500;
+  CP.ptrs.delete(e.pointerId);
+  if(CP.ptrs.size<2)CP.pinch=0;
+  if(CP.ptrs.size===0)CP.pinched=false;
   if(wasTap)cpTap(e)};
- cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+ cv.addEventListener("pointerup",up,{passive:false});
+ cv.addEventListener("pointercancel",e=>{CP.ptrs.delete(e.pointerId);if(CP.ptrs.size<2)CP.pinch=0;if(CP.ptrs.size===0)CP.pinched=false},{passive:false});
+ cv.addEventListener("contextmenu",e=>e.preventDefault());
+ ["gesturestart","gesturechange"].forEach(t=>cv.addEventListener(t,e=>e.preventDefault(),{passive:false}));
  cv.addEventListener("wheel",e=>{e.preventDefault();CP.touched=true;CP.fly=null;
   CP.dist=Math.max(18,Math.min(200,CP.dist*(e.deltaY>0?1.09:.92)))},{passive:false})}
 function cpTap(e){if(!CP.R||!CP.scene)return;const cv=$("cpcv"),r=cv.getBoundingClientRect();if(!r.width)return;
