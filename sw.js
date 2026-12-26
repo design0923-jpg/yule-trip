@@ -1,5 +1,5 @@
-/* 宇樂飛行 sw.js v82：離線快取（網路優先，不卡舊版）＋推播顯示 */
-const CACHE="yule-v82";
+/* 宇樂飛行 sw.js v83：離線快取（網路優先，不卡舊版）＋推播顯示 */
+const CACHE="yule-v83";
 const HOSTS=["www.gstatic.com","cdnjs.cloudflare.com","cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(

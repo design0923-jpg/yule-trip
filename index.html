@@ -857,7 +857,7 @@ body{position:fixed;inset:0;width:100%}
 #app{height:100dvh}
 @media(max-width:899px){#stage{flex:0 0 40%;min-height:252px}}
 </style>
-<style>/* v82 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
+<style>/* v83 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
 html,body{height:100%}
 body{position:fixed;inset:0;width:100%;margin:0}
 #app{height:100%;min-height:0}
@@ -871,6 +871,56 @@ body{position:fixed;inset:0;width:100%;margin:0}
 @media(min-width:600px) and (max-width:899px){#stage{flex:0 0 38%}}
 @media(min-width:900px){#fab{bottom:24px}#tabs{padding-bottom:4px}}
 </style>
+<style>/* v83 iOS 主畫面 App 底部空條：版面高度少算底部安全區時，用 JS 量測的 --app-h 補滿；lvh 為後備層 */
+:root{--app-h:100lvh;--app-extra:0px}
+html{background:var(--card)}
+html,body{height:100vh;height:100svh;height:100lvh;height:var(--app-h)}
+body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
+#app{height:100%;min-height:0}
+#bootsplash{top:0;left:0;right:0;bottom:auto;height:100vh;height:100lvh;height:var(--app-h)}
+.ov,.sheetov,#wxov,#gmov,#brov,#calmov,#transov,#vcov,#cpov,#hlov,.confetti-wrap{bottom:auto;height:100vh;height:100lvh;height:var(--app-h)}
+#tabs{flex:0 0 auto}
+#fab{bottom:calc(78px + env(safe-area-inset-bottom,0px) + var(--app-extra))}
+#toast{bottom:calc(74px + env(safe-area-inset-bottom,0px) + var(--app-extra))}
+@media(min-width:900px){#fab{bottom:24px}#toast{bottom:24px}}
+</style>
+<script>/* v83: 量測真實可視高度。iOS standalone 有時 innerHeight 不含底部安全區，導覽列下就露一條；
+   取 innerHeight / visualViewport / 100lvh / (iOS standalone 時) 螢幕高度 的最大值，寫入 --app-h。
+   Android/桌面不拿螢幕高度（導覽列會蓋住），只用版面量測值，不受影響。 */
+(function(){
+ function probe(css){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;"+css;
+  (document.body||document.documentElement).appendChild(d);var v=parseFloat(getComputedStyle(d).height)||0;d.remove();return v}
+ function safeBottom(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)";
+  (document.body||document.documentElement).appendChild(d);var v=parseFloat(getComputedStyle(d).paddingBottom)||0;d.remove();return v}
+ function measure(){
+  try{
+   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+   var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+   var cands=[window.innerHeight||0,document.documentElement.clientHeight||0];
+   if(standalone||ios)cands.push(probe("height:100lvh")); /* 瀏覽器分頁不用 lvh，免得網址列還在時把導覽列推到畫面外 */
+   if(window.visualViewport)cands.push(window.visualViewport.height+(window.visualViewport.offsetTop||0));
+   var sb=safeBottom();
+   if(standalone&&ios){
+     var scr=Math.max(screen.height||0,screen.width||0), scrMin=Math.min(screen.height||0,screen.width||0);
+     var portrait=(window.innerHeight||0)>=(window.innerWidth||0);
+     var scrH=portrait?scr:scrMin;
+     if(scrH>cands[0]&&scrH-cands[0]<=120)cands.push(scrH); /* 只補合理範圍內的少算，避免誤判 */
+     if(sb>0)cands.push((window.innerHeight||0)+sb);
+   }
+   var h=Math.max.apply(null,cands);
+   if(h>0){document.documentElement.style.setProperty("--app-h",h+"px");
+     document.documentElement.style.setProperty("--app-extra",Math.max(0,h-(window.innerHeight||h))+"px")}
+  }catch(e){}
+ }
+ measure();
+ window.addEventListener("resize",measure);
+ window.addEventListener("orientationchange",function(){setTimeout(measure,120);setTimeout(measure,500)});
+ window.addEventListener("pageshow",measure);
+ if(window.visualViewport)window.visualViewport.addEventListener("resize",measure);
+ document.addEventListener("DOMContentLoaded",measure);
+ setTimeout(measure,300);setTimeout(measure,1200); /* iOS 啟動後版面高度有時晚一步才定 */
+})();
+</script>
 </head>
 <body>
 <div id="bootsplash" role="status" aria-label="載入中"><div class="bp-plane">✈️</div><div class="bp-title">宇樂飛行哩程</div><div class="bp-msg" id="bootmsg">載入中…</div></div>
@@ -1164,7 +1214,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v82</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v83</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1596,7 +1646,7 @@ $("logoutbtn").onclick=()=>{if(user>=0&&!confirm("要登出嗎？登出後要重
 /* 推播通知 */
 let myToken="",pushReg=null,fgPushOn=false;
 function fgPush(){if(fgPushOn)return;fgPushOn=true;try{onMessage(getMessaging(app),async p=>{const d=(p&&p.data)||{};const title=d.title||"宇樂飛行哩程",body=d.body||"哩程有更新";
- /* v82: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
+ /* v83: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
  try{if(pushReg)await pushReg.showNotification(title,{body,icon:"icon-192.png",tag:"yule-push"})}catch(e){}
  pop("🔔",title,body)})}catch(e){}}
 async function enablePush(ask){
@@ -1609,7 +1659,7 @@ async function enablePush(ask){
   if(st.permission!=="granted"){if(ask)pop("🔕","通知沒有開啟","請到手機「設定 → 通知」允許");return st}
   if(user<0){st.error="尚未登入";return st}
   pushReg=await navigator.serviceWorker.register("./sw.js");
-  try{await pushReg.update()}catch(e){} /* v82: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
+  try{await pushReg.update()}catch(e){} /* v83: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
   pushReg=await navigator.serviceWorker.ready;st.sw=true;
   myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:pushReg})||"";
   if(!myToken){st.error="拿不到推播 token，請重新開啟通知";if(ask)pop("⚠️","通知開啟失敗",st.error);return st}
@@ -1649,7 +1699,7 @@ $("ntestbtn2").onclick=()=>{$("usersheet").classList.remove("on");testPush()};
 async function sendPush(l,total){
  if(!PUSH_URL.startsWith("https"))return;
  try{
-  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v82: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
+  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v83: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
   const hl=l.kind==="highlight";
   await fetch(PUSH_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
   idToken:await auth.currentUser.getIdToken(),skip:myToken,
@@ -4090,7 +4140,7 @@ const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
 async function txn(fn){if(!db||user<0)return null;
  try{let sent=[],total=0;const res=await runTransaction(db,async t=>{sent=[];const ref=doc(db,"state","main"),s=await t.get(ref);
   const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
-  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v82: 亮點時刻也通知家人 */total=q.km;
+  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v83: 亮點時刻也通知家人 */total=q.km;
   (out.log||[]).forEach(l=>{const _ts=Date.now();if(out.res&&typeof out.res==="object")out.res._ts=_ts;t.set(doc(collection(db,"logs")),Object.assign({ts:_ts,d:today(),u:uName(),km:q.km,type:"km"},l))});return out.res});
   sent.forEach(l=>sendPush(l,total));return res}
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
@@ -4226,7 +4276,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v82",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v83",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5303,7 +5353,7 @@ async function loadWeather(){
  }catch(e){$("wxcard").style.display="none"}
 }
 globalThis.__wxReady=true;loadWeather();setInterval(loadWeather,30*60*1000);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v82: 每次開啟主動檢查 sw.js 新版 */
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v83: 每次開啟主動檢查 sw.js 新版 */
 
 /* v5：數魚（數量概念，範圍依表現自動調整） */
 $("drcount").onclick=async()=>{
@@ -5539,7 +5589,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v82・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v83・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
