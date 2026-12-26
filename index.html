@@ -857,7 +857,7 @@ body{position:fixed;inset:0;width:100%}
 #app{height:100dvh}
 @media(max-width:899px){#stage{flex:0 0 40%;min-height:252px}}
 </style>
-<style>/* v86 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
+<style>/* v88 響應式稽核：＋號改 SVG 置中（不靠字型）、底部空隙修復、各尺寸斷點 */
 html,body{height:100%}
 body{position:fixed;inset:0;width:100%;margin:0}
 #app{height:100%;min-height:0}
@@ -871,7 +871,7 @@ body{position:fixed;inset:0;width:100%;margin:0}
 @media(min-width:600px) and (max-width:899px){#stage{flex:0 0 38%}}
 @media(min-width:900px){#fab{bottom:24px}#tabs{padding-bottom:4px}}
 </style>
-<style>/* v86 iOS 主畫面 App 底部空條：版面高度少算底部安全區時，用 JS 量測的 --app-h 補滿；lvh 為後備層 */
+<style>/* v88 iOS 主畫面 App 底部空條：版面高度少算底部安全區時，用 JS 量測的 --app-h 補滿；lvh 為後備層 */
 :root{--app-h:100dvh;--app-extra:0px}
 html{background:var(--card)}
 html,body{height:100vh;height:100dvh;height:var(--app-h)}
@@ -884,7 +884,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
 #toast{bottom:calc(74px + env(safe-area-inset-bottom,0px) + var(--app-extra))}
 @media(min-width:900px){#fab{bottom:24px}#toast{bottom:24px}}
 </style>
-<style>/* v86 電腦版滿版寬度：≥900px 不再置中 1180px、左右無漸層空隙；左舞台吃掉多餘寬度，
+<style>/* v88 電腦版滿版寬度：≥900px 不再置中 1180px、左右無漸層空隙；左舞台吃掉多餘寬度，
    右欄維持 440–480px 好讀寬度（超寬螢幕也封頂 480px），導覽列在右欄上方，＋貼視窗右下。
    平板(600–899px)與手機(<600px)完全不動。 */
 @media(min-width:900px){
@@ -896,7 +896,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
  #toast{left:auto;right:24px;width:min(440px,calc(100vw - 48px));bottom:96px}
 }
 </style>
-<script>/* v86: 量測真實可視高度。iOS standalone 有時 innerHeight 不含底部安全區，導覽列下就露一條；
+<script>/* v88: 量測真實可視高度。iOS standalone 有時 innerHeight 不含底部安全區，導覽列下就露一條；
    取 innerHeight / visualViewport / 100lvh / (iOS standalone 時) 螢幕高度 的最大值，寫入 --app-h。
    Android/桌面不拿螢幕高度（導覽列會蓋住），只用版面量測值，不受影響。 */
 (function(){
@@ -908,7 +908,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
   try{
    var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
    var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-   /* v86: 不再用螢幕高度/innerHeight+安全區推算——那會讓 App 比畫面高，
+   /* v88: 不再用螢幕高度/innerHeight+安全區推算——那會讓 App 比畫面高，
       導覽列標籤被推到螢幕外、整體版面爆框。高度以實際可視高度為準，絕不超過 innerHeight。 */
    var ih=window.innerHeight||document.documentElement.clientHeight||0;
    var cands=[ih];
@@ -927,7 +927,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
  setTimeout(measure,300);setTimeout(measure,1200); /* iOS 啟動後版面高度有時晚一步才定 */
 })();
 </script>
-<style>/* v86 小地圖：電腦版不遮 OKA、點擊切換放大縮小（取消 hover 自動放大）；虛擬校園手機觸控 */
+<style>/* v88 小地圖：電腦版不遮 OKA、點擊切換放大縮小（取消 hover 自動放大）；虛擬校園手機觸控 */
 #routecard #mapbox{cursor:pointer}
 @media(hover:hover){#routecard #mapbox:hover{transform:none;box-shadow:0 4px 14px rgba(2,20,40,.35)}
 #routecard #mapbox.big:hover{transform:scale(2.05);box-shadow:0 10px 28px rgba(0,0,0,.38)}}
@@ -940,7 +940,7 @@ body{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%}
 #cpstage{touch-action:none;overscroll-behavior:contain}
 #cpov{overscroll-behavior:contain}
 </style>
-<style>/* v86 爆框修復：寬度不超過畫面、卡片留邊、導覽列標籤完整 */
+<style>/* v88 爆框修復：寬度不超過畫面、卡片留邊、導覽列標籤完整 */
 html,body{width:100%;max-width:100vw;overflow-x:clip}
 body{left:0;right:0}
 #app{width:100%;max-width:100vw;overflow:hidden}
@@ -956,6 +956,21 @@ img,svg,canvas,video{max-width:100%}
 #tabs button{min-width:0}
 @media(max-width:899px){#stage{flex:0 0 38%;min-height:220px}}
 @media(max-width:899px) and (max-height:700px){#stage{flex-basis:34%;min-height:196px}}
+</style>
+<style>/* v88 功能小站卡片內距：.feat-body 原為 inline span，padding 不生效導致文字貼邊；改 block 並加內距，稽核其他卡片/按鈕水平內距 */
+.feat-body{display:block;padding:12px 18px 16px}
+.feat-body b{font-size:19px}
+.feat-body small{font-size:13px;margin-top:4px}
+.feat-img{padding:10px 18px 2px}
+.feat-img img{border-radius:14px}
+.hl-star{line-height:1.2}
+#featrow{padding-left:6px}
+.chips button,.calmgrid button{padding-left:12px;padding-right:12px}
+.custchips button{padding:8px 12px}
+.us button{padding-left:12px;padding-right:12px}
+.dr-grid button{padding-left:8px;padding-right:8px}
+.stat-box,.st{padding-left:8px;padding-right:8px}
+@media(min-width:900px){.feat-body{padding:14px 20px 18px}.feat-img{padding:12px 20px 4px}}
 </style>
 </head>
 <body>
@@ -1250,7 +1265,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v86</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v88</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1683,7 +1698,7 @@ $("logoutbtn").onclick=()=>{if(user>=0&&!confirm("要登出嗎？登出後要重
 /* 推播通知 */
 let myToken="",pushReg=null,fgPushOn=false;
 function fgPush(){if(fgPushOn)return;fgPushOn=true;try{onMessage(getMessaging(app),async p=>{const d=(p&&p.data)||{};const title=d.title||"宇樂飛行哩程",body=d.body||"哩程有更新";
- /* v86: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
+ /* v88: App 開著（前景）時 FCM 不會自己跳通知，要自己顯示；以前沒處理，所以開著 App 時收不到 */
  try{if(pushReg)await pushReg.showNotification(title,{body,icon:"icon-192.png",tag:"yule-push"})}catch(e){}
  pop("🔔",title,body)})}catch(e){}}
 async function enablePush(ask){
@@ -1696,7 +1711,7 @@ async function enablePush(ask){
   if(st.permission!=="granted"){if(ask)pop("🔕","通知沒有開啟","請到手機「設定 → 通知」允許");return st}
   if(user<0){st.error="尚未登入";return st}
   pushReg=await navigator.serviceWorker.register("./sw.js");
-  try{await pushReg.update()}catch(e){} /* v86: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
+  try{await pushReg.update()}catch(e){} /* v88: 主動檢查 sw.js 新版，不等瀏覽器 24 小時 */
   pushReg=await navigator.serviceWorker.ready;st.sw=true;
   myToken=await getToken(getMessaging(app),{vapidKey:VAPID_KEY,serviceWorkerRegistration:pushReg})||"";
   if(!myToken){st.error="拿不到推播 token，請重新開啟通知";if(ask)pop("⚠️","通知開啟失敗",st.error);return st}
@@ -1736,7 +1751,7 @@ $("ntestbtn2").onclick=()=>{$("usersheet").classList.remove("on");testPush()};
 async function sendPush(l,total){
  if(!PUSH_URL.startsWith("https"))return;
  try{
-  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v86: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
+  if(!myToken&&"Notification" in window&&Notification.permission==="granted")await enablePush(false); /* v88: 先拿到自己的 token，skip 才有效，不會收到自己觸發的通知 */
   const hl=l.kind==="highlight";
   await fetch(PUSH_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
   idToken:await auth.currentUser.getIdToken(),skip:myToken,
@@ -3825,7 +3840,7 @@ let _frameSkip=0;function frame(now){requestAnimationFrame(frame);try{if(($("log
  }else{
   const dp2=routePoint(TOT);
   const late=(CUR_RI===1&&cur>430)||(TOT-cur<260);
-  const dist=late?(cam.aspect<1.3?28:(cam.aspect>1.9?23:25)):(cam.aspect>1.9?17.5:19); /* v81 窄舞台拉遠；v86 電腦滿版超寬舞台略靠近，飛機與目的地同框不顯小 */
+  const dist=late?(cam.aspect<1.3?28:(cam.aspect>1.9?23:25)):(cam.aspect>1.9?17.5:19); /* v81 窄舞台拉遠；v88 電腦滿版超寬舞台略靠近，飛機與目的地同框不顯小 */
   want=new T.Vector3(p.x+Math.sin(ang)*dist,p.y+8.5,p.z+Math.cos(ang)*dist);
   lTarget=late?p.clone().lerp(dp2,.38):p;
  }
@@ -4177,7 +4192,7 @@ const floorK=k=>{let f=0;MS.forEach(m=>{if(m.k<=k)f=m.k});return f};
 async function txn(fn){if(!db||user<0)return null;
  try{let sent=[],total=0;const res=await runTransaction(db,async t=>{sent=[];const ref=doc(db,"state","main"),s=await t.get(ref);
   const o=s.exists()?s.data():{};const q={km:o.km||0,tickets:o.tickets||[],gd:o.gd||{d:"",n:0}};
-  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v86: 亮點時刻也通知家人 */total=q.km;
+  const out=fn(q);if(!out)return null;t.set(ref,q);sent=(out.log||[]).filter(l=>l.k||l.kind==="highlight"); /* v88: 亮點時刻也通知家人 */total=q.km;
   (out.log||[]).forEach(l=>{const _ts=Date.now();if(out.res&&typeof out.res==="object")out.res._ts=_ts;t.set(doc(collection(db,"logs")),Object.assign({ts:_ts,d:today(),u:uName(),km:q.km,type:"km"},l))});return out.res});
   sent.forEach(l=>sendPush(l,total));return res}
  catch(e){$("fl").textContent="連線失敗,這次沒有記錄";pop("📶","沒有記錄成功","請檢查網路後再按一次");return null}}
@@ -4313,7 +4328,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v86",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v88",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5390,7 +5405,7 @@ async function loadWeather(){
  }catch(e){$("wxcard").style.display="none"}
 }
 globalThis.__wxReady=true;loadWeather();setInterval(loadWeather,30*60*1000);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v86: 每次開啟主動檢查 sw.js 新版 */
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{}); /* v88: 每次開啟主動檢查 sw.js 新版 */
 
 /* v5：數魚（數量概念，範圍依表現自動調整） */
 $("drcount").onclick=async()=>{
@@ -5626,7 +5641,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v86・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v88・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7924,5 +7939,276 @@ cfg();render();setTimeout(resize,120);
 /* v60: body scroll lock while any fullscreen overlay open (fallback for :has) */
 (function(){var ids=["vcov","cpov","calmov"];function sync(){var open=ids.some(function(id){var e=document.getElementById(id);return e&&e.classList.contains("on")});document.body.style.overflow=open?"hidden":""}var mo=new MutationObserver(sync);ids.forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});sync()})();
 </script>
-</body>
+<style>/* v88 教育功能：專注任務/自我監控/小一預演 */
+#fcov,#scov{position:fixed;inset:0;z-index:74;display:none;overflow-y:auto;background:linear-gradient(180deg,#eaf6fb,#fdfaf0 60%,#eef6ee);color:#274b63;padding:max(16px,env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#fcov.on,#scov.on{display:block}
+.fcwrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fcwrap h2{margin:4px 0;font-size:24px;text-align:center}
+.fcsub{font-size:16px;line-height:1.6;text-align:center;color:#4a6b80}
+.fcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.fcbtn{min-height:64px;border:2px solid #bcd8ea;border-radius:18px;background:#fff;font-size:18px;font-weight:800;color:#274b63;padding:10px 14px;font-family:inherit;cursor:pointer}
+.fcbtn.on{border-color:#ff7a1a;background:#fff3e6}
+.fcwide{width:100%;min-height:60px;border:0;border-radius:18px;background:#ff7a1a;color:#fff;font-size:19px;font-weight:800;padding:12px 16px;font-family:inherit;cursor:pointer}
+.fcwide.g{background:#fff;color:#4a6b80;border:2px solid #bcd8ea}
+.fcplane{width:100%;background:#fff;border:2px solid #bcd8ea;border-radius:18px;padding:16px 14px}
+.fctrack{position:relative;height:14px;border-radius:8px;background:#dceef7;margin:26px 6px 8px}
+.fcfill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#7dd3fc,#ff7a1a);width:0%}
+.fcjet{position:absolute;top:-24px;font-size:26px;transform:translateX(-50%)}
+.fctime{font-size:34px;font-weight:800;text-align:center}
+.sccard{width:100%;min-height:84px;display:flex;align-items:center;gap:14px;border:2.5px solid #bcd8ea;border-radius:20px;background:#fff;font-size:21px;font-weight:800;color:#274b63;padding:14px 18px;font-family:inherit;cursor:pointer;text-align:left}
+.sccard .scbox{flex:0 0 44px;height:44px;border:3px solid #9fc6de;border-radius:12px;display:grid;place-items:center;font-size:28px;color:#fff}
+.sccard.done{border-color:#2bb673;background:#eafaf2}.sccard.done .scbox{background:#2bb673;border-color:#2bb673}
+.feat-focus .feat-img{background:linear-gradient(180deg,#ffe9d6,#eaf6fb)}
+</style><div id="fcov" role="dialog" aria-modal="true" aria-label="專注任務"><div class="fcwrap" id="fcbody"></div></div>
+<div id="scov" role="dialog" aria-modal="true" aria-label="我檢查好了嗎"><div class="fcwrap" id="scbody"></div></div>
+<script>
+/* ===== v88 教育功能：🎯專注任務＋🪞自我監控＋🎒小一預演 =====
+   原則：獎勵耐心穩定不獎勵速度、失敗不嚇孩子、可修復；UI 不出現任何標籤字眼。
+   資料只用 logs 選填欄位 kind:"focus"/"selfcheck"（+mins），不動 state/main/Firebase/txn 核心。
+   里程小額有上限避免刷分：專注完成 +5、每日上限 +10；自我檢查 +2、每日上限 +4。 */
+(function(){
+const $id=id=>document.getElementById(id);
+const live=()=> (typeof v67Live==="function")?v67Live():((typeof S!=="undefined"&&S.log)||[]);
+const todayLogs=()=>live().filter(l=>l.d===today());
+const sumKind=(kind)=>todayLogs().filter(l=>l.kind===kind).reduce((a,l)=>a+(l.k>0?l.k:0),0);
+
+/* ---------- 🎯 專注任務 ---------- */
+const FC_TASKS=[["📖","看書"],["🧩","拼圖"],["🎨","畫畫"],["✏️","寫字練習"]];
+let fcTask="看書",fcTimer=null,fcEnd=0,fcTotal=0,fcPausedAt=0,fcRunning=false;
+function fcLevel(){try{const v=+localStorage.getItem("yule_focus_level");return [5,10,15].includes(v)?v:5}catch(e){return 5}}
+function fcSetLevel(v){try{localStorage.setItem("yule_focus_level",String(v))}catch(e){}}
+function fcStop(){if(fcTimer)clearInterval(fcTimer);fcTimer=null;fcRunning=false}
+function fcOpen(){fcStop();$id("fcov").classList.add("on");fcHome()}
+function fcClose(){fcStop();$id("fcov").classList.remove("on");if(typeof stopSpeak==="function")stopSpeak()}
+function fcHome(){
+ const lv=fcLevel();
+ $id("fcbody").innerHTML='<h2>🎯 專注任務</h2><div class="fcsub">一次只做一件事，慢慢來。<br>今天的挑戰是 <b>'+lv+' 分鐘</b>，完成 +5 公里（每天最多 +10）</div>'
+ +'<div class="fcgrid">'+FC_TASKS.map(t=>'<button class="fcbtn'+(fcTask===t[1]?" on":"")+'" data-fctask="'+t[1]+'">'+t[0]+" "+t[1]+'</button>').join("")+'</div>'
+ +'<input id="fccustom" placeholder="或自己寫一個任務（例如：疊積木）" maxlength="20" style="width:100%;min-height:52px;border:2px solid #bcd8ea;border-radius:16px;padding:10px 14px;font-size:16px;font-family:inherit;box-sizing:border-box">'
+ +'<button class="fcwide" id="fcbody30">🤸 先動一動 30 秒（跳一跳／推牆）</button>'
+ +'<button class="fcwide" id="fcstart">✈️ 開始專注 '+lv+' 分鐘</button>'
+ +(lv>5?'<button class="fcwide g" id="fcdown">今天想輕鬆一點，改回 '+(lv===15?10:5)+' 分鐘（不扣分）</button>':"")
+ +'<button class="fcwide g" id="fcx">先休息，離開專注任務</button>';
+ document.querySelectorAll("[data-fctask]").forEach(b=>b.onclick=()=>{fcTask=b.dataset.fctask;$id("fccustom").value="";fcHome()});
+ $id("fcx").onclick=fcClose;
+ const dn=$id("fcdown");if(dn)dn.onclick=()=>{fcSetLevel(lv===15?10:5);fcHome()};
+ $id("fcbody30").onclick=fcMove;
+ $id("fcstart").onclick=()=>{const c=$id("fccustom").value.trim();if(c)fcTask=c;fcRun(fcLevel())};
+ if(typeof speak==="function")speak("專注任務。一次只做一件事，選一個任務，慢慢來");
+}
+function fcMove(){
+ let left=30;
+ const draw=()=>{$id("fcbody").innerHTML='<h2>🤸 動一動</h2><div class="fcsub">跳一跳、推推牆、伸伸懶腰<br>身體動過了，坐下來比較穩</div><div class="fctime">'+left+'</div><button class="fcwide" id="fcmovego">動好了，開始專注</button><button class="fcwide g" id="fcmoveskip">跳過，直接開始</button>';
+  $id("fcmovego").onclick=$id("fcmoveskip").onclick=()=>{fcStop();fcRun(fcLevel())}};
+ draw();fcStop();
+ fcTimer=setInterval(()=>{left--;if(left<=0){fcStop();fcRun(fcLevel())}else draw()},1000);
+}
+function fcRun(mins){
+ fcStop();fcTotal=mins*60;fcEnd=Date.now()+fcTotal*1000;fcRunning=true;fcPausedAt=0;
+ $id("fcbody").innerHTML='<h2>🎯 '+esc(fcTask)+'</h2><div class="fcsub">飛機慢慢飛到目的地，就完成囉<br>不用快，穩穩做就好</div>'
+ +'<div class="fcplane"><div class="fctrack"><div class="fcfill" id="fcfill"></div><div class="fcjet" id="fcjet">✈️</div></div>'
+ +'<div class="fctime" id="fctime"></div><div class="fcsub" id="fcmsg">專注中…</div></div>'
+ +'<button class="fcwide g" id="fcpause">⏸️ 先停一下</button>'
+ +'<button class="fcwide g" id="fcquit">今天先到這裡（不扣分）</button>';
+ const tick=()=>{
+  if(fcPausedAt)return;
+  const left=Math.max(0,Math.round((fcEnd-Date.now())/1000));
+  const pct=Math.min(100,((fcTotal-left)/fcTotal)*100);
+  const f=$id("fcfill"),j=$id("fcjet"),t=$id("fctime");
+  if(!f){fcStop();return}
+  f.style.width=pct+"%";j.style.left=pct+"%";
+  t.textContent=Math.floor(left/60)+" 分 "+String(left%60).padStart(2,"0")+" 秒";
+  if(left<=0){fcStop();fcDone(mins)}
+ };
+ tick();fcTimer=setInterval(tick,250);
+ $id("fcpause").onclick=e=>{
+  if(fcPausedAt){fcEnd+=Date.now()-fcPausedAt;fcPausedAt=0;e.currentTarget.textContent="⏸️ 先停一下";$id("fcmsg").textContent="回來囉，繼續慢慢做 💛"}
+  else{fcPausedAt=Date.now();e.currentTarget.textContent="▶️ 我回來了，繼續";$id("fcmsg").textContent="休息一下沒關係，準備好再按繼續"}};
+ $id("fcquit").onclick=()=>{fcStop();pop("💛","今天先到這裡","有開始就很棒了，不扣分。想再試的時候，飛機隨時等你。");fcClose()};
+ if(typeof speak==="function")speak("開始專注"+fcTask+"，飛機慢慢飛，穩穩做就好");
+}
+document.addEventListener("visibilitychange",()=>{
+ if(!fcRunning)return;
+ if(document.hidden&&!fcPausedAt)fcPausedAt=Date.now();
+ else if(!document.hidden&&fcPausedAt&&$id("fcpause")&&$id("fcpause").textContent.indexOf("繼續")<0){fcEnd+=Date.now()-fcPausedAt;fcPausedAt=0}
+});
+async function fcDone(mins){
+ const lv=fcLevel(),next=lv===5?10:lv===10?15:15;
+ if(next>lv)fcSetLevel(next);
+ let msg="專注了 "+mins+" 分鐘，飛機到目的地囉！";
+ if(typeof v42NeedLogin==="function"&&v42NeedLogin()){fcClose();return}
+ if(sumKind("focus")>=10){
+  await txn(q=>({res:1,log:[{t:"🎯專注任務："+fcTask+" "+mins+" 分鐘",k:0,kind:"focus",mins:mins}]}));
+  msg+=" 今天專注里程已達上限 +10，這次記下分鐘數，明天再飛。";
+ }else{
+  const r=await change(5,"🎯專注任務："+fcTask+" "+mins+" 分鐘",{src:"beh",kind:"focus",mins:mins});
+  if(r&&r.real>0)msg+=" +"+r.real+" 公里！";else msg+=" 這次分鐘數有記下來。";
+ }
+ if(next>lv)msg+=" 下次挑戰 "+next+" 分鐘，太難隨時可以改回來。";
+ $id("fcbody").innerHTML='<h2>🎉 完成了！</h2><div class="fcsub">'+esc(msg)+'</div>'
+ +'<button class="fcwide" id="fcagain">再做一個任務</button><button class="fcwide g" id="fcdone">先休息</button>';
+ $id("fcagain").onclick=fcHome;$id("fcdone").onclick=fcClose;
+ if(typeof chime==="function")chime();
+ if(typeof speak==="function")speak("完成了，專注了"+mins+"分鐘，真棒");
+ fcCardUI();
+}
+function fcCardUI(){const el=$id("dockfcsub");if(!el)return;
+ const mins=todayLogs().filter(l=>l.kind==="focus").reduce((a,l)=>a+(+l.mins||0),0);
+ el.textContent=mins?("今天專注 "+mins+" 分鐘"):("一次一件事・"+fcLevel()+" 分鐘")}
+
+/* 功能小站加卡（第 8 張） */
+(function(){
+ const row=$id("featrow");if(!row||$id("dockfc"))return;
+ const b=document.createElement("button");b.className="feat-card feat-focus";b.id="dockfc";b.setAttribute("aria-label","專注任務");
+ b.innerHTML='<span class="feat-img"><span style="font-size:64px">🎯</span></span><span class="feat-body"><b>專注任務</b><small id="dockfcsub">一次一件事</small></span>';
+ row.insertBefore(b,row.children[3]||null);
+ b.onclick=fcOpen;
+ const dots=$id("featdots");if(dots){dots.appendChild(document.createElement("i"));
+  row.addEventListener("scroll",()=>{const c=row.querySelector(".feat-card");if(!c)return;const w=c.offsetWidth+12;
+   const idx=Math.max(0,Math.min(dots.children.length-1,Math.round(row.scrollLeft/w)));
+   [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===idx))},{passive:true})}
+ fcCardUI();
+})();
+
+/* ---------- 🪞 自我監控「我檢查好了嗎」 ---------- */
+const SC_ITEMS=[["🧍","身體坐好"],["👀","眼睛看老師"],["🖐️","手放好"]];
+let scDone=new Set(),scAfter=null;
+function scOpen(after){
+ scDone=new Set();scAfter=after||null;$id("scov").classList.add("on");scDraw();
+ if(typeof speak==="function")speak("我檢查好了嗎？身體坐好，眼睛看老師，手放好。自己點勾勾");
+}
+function scClose(){$id("scov").classList.remove("on");scAfter=null}
+function scDraw(){
+ const all=scDone.size===3;
+ $id("scbody").innerHTML='<h2>🪞 我檢查好了嗎？</h2><div class="fcsub">宇樂自己檢查，點一點勾起來</div>'
+ +SC_ITEMS.map((it,i)=>'<button class="sccard'+(scDone.has(i)?" done":"")+'" data-sc="'+i+'"><span class="scbox">'+(scDone.has(i)?"✓":"")+'</span><span>'+it[0]+" "+it[1]+'</span></button>').join("")
+ +(all?'<div class="fcsub" style="font-size:19px;font-weight:800;color:#15803d">都檢查好了，宇樂自己做到了！⭐</div>':"")
+ +'<button class="fcwide" id="scok" '+(all?"":"disabled style=\"opacity:.45\"")+'>檢查完成</button>'
+ +'<button class="fcwide g" id="scskip">'+(scAfter?"略過，直接記錄提醒":"先不要")+'</button>';
+ document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sc;
+  scDone.has(i)?scDone.delete(i):scDone.add(i);if(typeof beep==="function")beep(660,.12);scDraw()});
+ $id("scskip").onclick=()=>{const a=scAfter;scClose();if(a)a()};
+ $id("scok").onclick=async()=>{
+  if(scDone.size<3)return;
+  const a=scAfter;scClose();
+  if(!(typeof v42NeedLogin==="function"&&v42NeedLogin())){
+   if(sumKind("selfcheck")>=4){
+    await txn(q=>({res:1,log:[{t:"🪞我檢查好了",k:0,kind:"selfcheck"}]}));
+    pop("🪞","自己檢查好了！","宇樂自己提醒自己，真棒！今天自我檢查里程已達上限，次數有記下來。");
+   }else{
+    const r=await change(2,"🪞我檢查好了",{src:"beh",kind:"selfcheck"});
+    pop("🪞","自己檢查好了！","宇樂自己提醒自己，不用等老師說，+"+((r&&r.real)||0)+" 公里 ⭐");
+   }
+  }
+  if(a)a();
+ };
+}
+/* 提醒流程整合：按提醒先跳自我檢查（可略過） */
+["v67remind","fabremind"].forEach(id=>{const b=$id(id);if(!b)return;
+ b.onclick=e=>{const btn=e.currentTarget;scOpen(()=>v67Remind(btn))}});
+
+/* ---------- 🎒 小一預演（虛擬教室新情境組） ---------- */
+const G1_SCENES=[
+ {id:"g1hand",icon:"🙋",title:"舉手再說話",mate:"小葵",prop:"🙋",act:"words",bubble:"老師！我我我！",
+  intro:"換你當老師：老師正在說話，小葵一直喊「老師！我我我！」，老師的話被打斷了。",
+  feelQ:"一直被打斷，老師的心裡是什麼感覺？",
+  bridge:"原來想說話時一直喊，別人會聽不清楚，也會有點困擾呀。",
+  repairQ:"下次想跟老師說話，可以怎麼做？",
+  options:[["🙋","舉手，等老師點我",1],["📣","喊得更大聲",0],["🏃","跑到老師面前",0]],
+  hint:"喊更大聲，大家都聽不清楚。試試看舉手等一下。",
+  happy:"舉起手，老師點你了！你說的話大家都聽得好清楚。"},
+ {id:"g1queue",icon:"🧍",title:"排隊等待",mate:"阿哲",prop:"👣",act:"push",bubble:"好慢喔，我要先！",
+  intro:"換你當同學：大家排隊等喝水，阿哲一直往前擠，宇樂被擠得晃來晃去。",
+  feelQ:"排隊被擠，你的心裡是什麼感覺？",
+  bridge:"原來排隊時往前擠，前面的同學會不舒服呀。",
+  repairQ:"下次排隊等很久，可以怎麼做？",
+  options:[["🧍","站在自己的位置，數一數前面有幾個人",1],["🖐️","推前面的人快一點",0],["🏃","跑到最前面",0]],
+  hint:"推別人，別人會晃來晃去。試試看站在位置上等，數一數就快到了。",
+  happy:"一個一個來，很快就輪到你了，大家都開心！"},
+ {id:"g1listen",icon:"👂",title:"聽完指令再動",mate:"小雨",prop:"📖",act:"words",bubble:"我先做！",
+  intro:"換你當同學：老師說「先把書放好，再拿鉛筆」，小雨沒聽完就跑去拿鉛筆，撞翻了書。",
+  feelQ:"書被撞翻，你的心裡是什麼感覺？",
+  bridge:"原來沒聽完就動，事情會亂掉，同學也會嚇一跳呀。",
+  repairQ:"下次老師說話時，可以怎麼做？",
+  options:[["👂","聽完再動，心裡唸一次",1],["🏃","先跑先贏",0],["🙈","不聽，做自己的",0]],
+  hint:"先跑，事情容易亂掉。試試看聽完，心裡唸一次再動。",
+  happy:"聽完再動，一次就做對了，老師說你好專心！"},
+ {id:"g1hello",icon:"👋",title:"跟新同學打招呼",mate:"小葵",prop:"💛",act:"words",bubble:"……",
+  intro:"換你當新同學：第一天到新教室，誰都不認識，宇樂走過來跟你說「你好，我是宇樂」。",
+  feelQ:"有人跟你打招呼，你的心裡是什麼感覺？",
+  bridge:"原來被打招呼時，心裡會暖暖的，不那麼緊張了呀。",
+  repairQ:"下次遇到新同學，可以怎麼做？",
+  options:[["👋","笑著說：你好，我是宇樂",1],["🙈","躲起來不說話",0],["😝","做鬼臉嚇他",0]],
+  hint:"躲起來，新同學會更緊張。試試看笑著說你好。",
+  happy:"「你好！」新同學笑了，你們變成朋友了！"}
+];
+const BAG_ITEMS=[["✏️","鉛筆盒"],["💧","水壺"],["📒","聯絡簿"],["🧥","外套"]];
+function g1Bag(){
+ const done=new Set();
+ const draw=()=>{
+  const all=done.size===BAG_ITEMS.length;
+  $id("vcbody").innerHTML='<h2>🎒 收書包檢查</h2><div class="vc-sub">一樣一樣檢查，點一點勾起來<br>自己檢查，不用大人提醒</div>'
+  +'<div style="width:100%;display:flex;flex-direction:column;gap:10px">'
+  +BAG_ITEMS.map((it,i)=>'<button class="sccard'+(done.has(i)?" done":"")+'" data-bag="'+i+'"><span class="scbox">'+(done.has(i)?"✓":"")+'</span><span>'+it[0]+" "+it[1]+'</span></button>').join("")
+  +'</div>'
+  +(all?'<div class="vc-sub" style="font-weight:800;color:#15803d">都收好了，書包準備完成！⭐</div>':"")
+  +'<button class="vc-wide" id="bagok" '+(all?"":"disabled style=\"opacity:.45\"")+'>收好了！</button>'
+  +'<button class="vc-wide" id="bagback" style="background:#fff;color:#4a6b80;border:2px solid #bcd8ea">回情境選單</button>';
+  document.querySelectorAll("[data-bag]").forEach(b=>b.onclick=()=>{const i=+b.dataset.bag;
+   done.has(i)?done.delete(i):done.add(i);if(typeof beep==="function")beep(660,.12);draw()});
+  $id("bagback").onclick=()=>vcHome();
+  $id("bagok").onclick=()=>{
+   if(done.size<BAG_ITEMS.length)return;
+   const st=vcStarsAdd("g1bag");if(typeof chime==="function")chime();
+   $id("vcbody").innerHTML='<h2>⭐ 收書包完成</h2><div class="vc-sub">鉛筆盒、水壺、聯絡簿、外套都檢查好了<br>宇樂自己準備好上學的東西，真棒！</div>'
+   +'<div class="vc-stars" style="margin-bottom:10px">同理心星星共 '+st.total+' 顆・今天 '+(st.days[today()]||0)+' 顆</div>'
+   +'<button class="vc-wide" id="bagnext">再玩一個情境 🌻</button>';
+   $id("bagnext").onclick=()=>vcHome();vcCardUI();
+   if(typeof vcSay==="function")vcSay("收書包完成，自己檢查好了，真棒");
+  };
+ };
+ draw();
+ if(typeof vcSay==="function")vcSay("收書包檢查。鉛筆盒、水壺、聯絡簿、外套，一樣一樣勾起來");
+}
+/* vcHome 後附加小一預演區 */
+const _vcHome=vcHome;
+vcHome=function(silent){
+ _vcHome(silent);
+ const body=$id("vcbody");if(!body||$id("g1sec"))return;
+ const st=vcStarsGet();
+ const sec=document.createElement("div");sec.id="g1sec";sec.style.width="100%";
+ sec.innerHTML='<div class="vc-h3">🎒 小一預演</div><div class="vc-sub" style="font-size:14px">練習上小學會用到的事，慢慢來</div>'
+ +'<div class="vc-grid">'
+ +G1_SCENES.map((sc,i)=>'<button class="vc-card" data-g1="'+i+'"><span class="vc-thumb vc-icobg" style="font-size:44px;display:grid;place-items:center">'+sc.icon+'</span><span class="vc-lab">'+esc(sc.title)+(st.done[sc.id]?" ⭐":"")+'</span></button>').join("")
+ +'<button class="vc-card" id="g1bagbtn"><span class="vc-thumb vc-icobg" style="font-size:44px;display:grid;place-items:center">🎒</span><span class="vc-lab">收書包檢查清單'+(st.done["g1bag"]?" ⭐":"")+'</span></button>'
+ +'</div>';
+ body.appendChild(sec);
+ sec.querySelectorAll("[data-g1]").forEach(b=>b.onclick=()=>vcPlayScene(G1_SCENES[+b.dataset.g1]));
+ $id("g1bagbtn").onclick=g1Bag;
+};
+
+/* ---------- 管理頁趨勢：專注分鐘＋自我檢查 vs 被提醒 ---------- */
+function v88Stats(){
+ const el=$id("v88stats");if(!el)return;
+ const cut=Date.now()-7*864e5, wk=live().filter(l=>(l.ts||0)>=cut);
+ const fmins=wk.filter(l=>l.kind==="focus").reduce((a,l)=>a+(+l.mins||0),0);
+ const fcnt=wk.filter(l=>l.kind==="focus").length;
+ const sc=wk.filter(l=>l.kind==="selfcheck").length;
+ const rm=wk.filter(l=>l.kind==="reminder").length;
+ const tmins=todayLogs().filter(l=>l.kind==="focus").reduce((a,l)=>a+(+l.mins||0),0);
+ el.innerHTML='<b>🎯 專注與自我檢查（近 7 天）</b><div class="sub" style="line-height:1.7">'
+ +'專注任務 '+fcnt+' 次・共 '+fmins+' 分鐘（今天 '+tmins+' 分鐘，目前挑戰 '+fcLevel()+' 分鐘）<br>'
+ +'🪞 自己檢查 '+sc+' 次・🔔 被提醒 '+rm+' 次'
+ +(sc+rm?'（自己檢查占 '+Math.round(sc/(sc+rm)*100)+'%，越高代表越能自己提醒自己）':"")
+ +'</div>';
+}
+(function(){
+ const st=$id("v67stats");
+ if(st&&!$id("v88stats")){const d=document.createElement("div");d.id="v88stats";d.style.marginTop="8px";st.parentNode.insertBefore(d,st.nextSibling)}
+ const _ui=v67UI;v67UI=function(){_ui();v88Stats();fcCardUI()};
+ v88Stats();
+})();
+window.fcOpen=fcOpen;window.scOpen=scOpen;
+})();
+</script></body>
 </html>
