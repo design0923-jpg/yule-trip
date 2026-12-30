@@ -1266,7 +1266,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v93</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v94</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -4331,7 +4331,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v93",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v94",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5647,7 +5647,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v93・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v94・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -8551,5 +8551,64 @@ window.__v93measure=measure;window.__v93brief=brief;
 })();
 </script>
 
+
+<style>/* ===== v94 登機證：航線字與小地圖不重疊 =====
+   v93 把 #bp-route 放大到 9vw（390 寬=35px），但左欄只剩約182px，
+   "KHH → OKA" 字寬約210px，溢出到小地圖下，A 被遮。
+   v94：bp-top 改 grid 固定小地圖欄寬，航線字級封頂，
+   再用 JS 量測自動縮字（第三趟 KHH → OKA → SDJ 長航線也保證放得下）。 */
+#routecard .bp-top{display:grid!important;grid-template-columns:minmax(0,1fr) 108px;gap:10px;align-items:center}
+#routecard .bp-top-main{min-width:0;overflow:hidden}
+#routecard #bp-route{font-size:30px!important;letter-spacing:0!important;white-space:nowrap;max-width:100%}
+#routecard #fly{white-space:normal!important}
+#routecard #mapbox{width:108px!important;max-width:108px!important;flex:none!important;justify-self:end}
+#routecard #mapbox.big{transform:scale(2.3);z-index:60}
+@media(max-width:360px){
+  #routecard .bp-top{grid-template-columns:minmax(0,1fr) 96px;gap:8px}
+  #routecard #bp-route{font-size:27px!important}
+  #routecard #mapbox{width:96px!important;max-width:96px!important}
+}
+@media(min-width:430px) and (max-width:899px){
+  #routecard .bp-top{grid-template-columns:minmax(0,1fr) 118px}
+  #routecard #bp-route{font-size:32px!important}
+  #routecard #mapbox{width:118px!important;max-width:118px!important}
+}
+@media(min-width:900px){
+  #routecard .bp-top{grid-template-columns:minmax(0,1fr) 128px;gap:10px}
+  #routecard #bp-route{font-size:32px!important}
+  #routecard #mapbox{width:128px!important;max-width:128px!important}
+}
+</style>
+<script>/* v94 航線字自動縮放：量測 scrollWidth，超過左欄就縮小，保證 OKA/SDJ 不被小地圖遮。
+   classic script 自成一體，不碰 Firebase/計分/紀錄；tap toggle 沿用原 mapbox handler。 */
+(function(){
+"use strict";
+function fit(){
+  try{
+    var r=document.getElementById("bp-route");if(!r)return;
+    var main=r.parentElement;if(!main)return;
+    r.style.removeProperty("font-size"); /* 先回 CSS 基準字級再量 */
+    var avail=main.clientWidth;if(!avail)return;
+    var size=parseFloat(getComputedStyle(r).fontSize)||30;
+    var guard=0;
+    while(r.scrollWidth>avail&&size>17&&guard++<24){
+      size-=1;r.style.setProperty("font-size",size+"px","important"); /* CSS 有 !important，inline 也要 important 才生效 */
+    }
+    window.__v94route={avail:avail,scroll:r.scrollWidth,size:size,text:r.textContent};
+  }catch(e){}
+}
+var pend=false;
+function queue(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;fit()})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",queue);else queue();
+window.addEventListener("resize",queue);
+window.addEventListener("orientationchange",function(){setTimeout(queue,150)});
+[80,400,1200].forEach(function(t){setTimeout(queue,t)});
+try{
+  var r=document.getElementById("bp-route");
+  if(r)new MutationObserver(queue).observe(r,{childList:true,characterData:true,subtree:true});
+}catch(e){}
+window.__v94fitRoute=fit;
+})();
+</script>
 </body>
 </html>
