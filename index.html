@@ -1266,7 +1266,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v89</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v91</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1410,6 +1410,8 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
 <div id="wxov"></div>
 <div id="gmov" role="dialog" aria-modal="true" aria-label="小遊戲"><div id="gmt" style="font-size:20px;font-weight:700;line-height:1.5"></div><div id="gmb"></div><button class="btn g" id="gmx" style="max-width:200px">先不要</button></div>
 <div id="brov" role="dialog" aria-modal="true" aria-label="深呼吸練習"><div id="brt" style="font-size:20px;font-weight:700;line-height:1.5"></div><div class="brf" id="brf"></div><div class="bre" id="bre"><div class="brp" id="brp"></div></div><div id="brc" style="font-size:26px;font-weight:700;min-height:36px"></div><button class="btn g" id="brx" style="max-width:200px">先不要</button></div>
+<script>/* v90: THREE 兩個 CDN 都失敗時用空殼頂著，絕不讓 3D 載入失敗拖死後面所有遊戲/按鈕綁定 */
+if(typeof THREE==="undefined"){var __mk=function(){var f=function(){return __p};var __p=new Proxy(f,{get:function(t,k){if(k==="length")return 0;if(k===Symbol.toPrimitive)return function(){return 0};return __p},apply:function(){return __p},construct:function(){return __p},set:function(){return true}});return __p};window.THREE=__mk();window.__threeStub=true}</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -4329,7 +4331,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v89",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v91",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5036,7 +5038,7 @@ function startGameNow(){
   }
  },200);
 }
-$("gstart").onclick=()=>{ensureAudio();if(g.on||g.counting)return;gameCountdown(startGameNow)};
+$("gstart").onclick=()=>{ensureAudio();if(g.on||g.counting){v39Sub(g.counting?"⏳ 倒數中，馬上開始…":"🎮 任務進行中，先完成這一趟喔",2200);beep(520,.12);return}gameCountdown(startGameNow)};
 
 /* 消防水砲按住噴水事件 */
 const pbtn=$("pbtn");
@@ -5211,9 +5213,12 @@ function toothless(o){
 /* ---------- 馴龍學院三個新玩法：餵魚、龍的語言、飛行指令 ---------- */
 const dayCnt=tag=>{const u=new Set(S.log.filter(l=>l.undoOf).map(l=>l.undoOf));return S.log.filter(l=>l.d===today()&&(l.t||"").includes(tag)&&!l.undoOf&&!u.has(l.ts)).length};
 let gmRun=0,gmPick=null;
-function gmOpen(title){gmRun++;$("gmov").style.display="flex";$("gmt").textContent=title;$("gmb").innerHTML="";v39FabUI()}
+function gmOpen(title){gmRun++;try{$("brov").style.display="none"}catch(e){}$("gmov").style.display="flex";$("gmt").textContent=title;$("gmb").innerHTML="";v39FabUI()}
 function gmClose(){gmRun++;$("gmov").style.display="none";v39FabUI();if(gmPick){const f=gmPick;gmPick=null;f(null)}}
 $("gmx").onclick=gmClose;
+/* v90: 遊戲選項委派保險——個別綁定若被重繪洗掉，點選項仍能回應 waitPick，不靜默 */
+$("gmb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(gmPick){const f=gmPick;gmPick=null;try{beep(660,.12)}catch(_){}f(b.dataset&&b.dataset.d!==undefined?b.dataset.d:b)}});
 const waitPick=()=>new Promise(r=>{gmPick=r});
 function dragonGate(tag){
  if(user<0){pop("🔑","請先登入","登入後才能記錄公里");return false}
@@ -5642,7 +5647,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v89・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v91・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7938,7 +7943,7 @@ if($("hlvoice"))$("hlvoice").onclick=()=>{
 };
 try{hlUI()}catch(e){}
 
-/* v89: 橋接給附加 script（module 內函式外面拿不到；附加 script 先跑、點擊時才取用） */
+/* v90: 橋接給附加 script（module 內函式外面拿不到；附加 script 先跑、點擊時才取用） */
 window.__yule={txn,change,today,esc,pop,speak,stopSpeak,beep,chime,v42NeedLogin,v67Live,vcStarsAdd,vcStarsGet,vcPlayScene,vcSay,vcCardUI,vcHome,get S(){return S}};
 cfg();render();setTimeout(resize,120);
 </script>
@@ -7946,7 +7951,11 @@ cfg();render();setTimeout(resize,120);
 /* v60: body scroll lock while any fullscreen overlay open (fallback for :has) */
 (function(){var ids=["vcov","cpov","calmov"];function sync(){var open=ids.some(function(id){var e=document.getElementById(id);return e&&e.classList.contains("on")});document.body.style.overflow=open?"hidden":""}var mo=new MutationObserver(sync);ids.forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});sync()})();
 </script>
-<style>/* v88 教育功能：專注任務/自我監控/小一預演 */
+<style>/* v90 全按鈕可見回饋 */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.97);filter:brightness(1.08)}
+button:disabled{opacity:.55}
+</style><style>/* v88 教育功能：專注任務/自我監控/小一預演 */
 #fcov,#scov{position:fixed;inset:0;z-index:74;display:none;overflow-y:auto;background:linear-gradient(180deg,#eaf6fb,#fdfaf0 60%,#eef6ee);color:#274b63;padding:max(16px,env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
 #fcov.on,#scov.on{display:block}
 .fcwrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -8081,7 +8090,7 @@ function fcCardUI(){const el=$id("dockfcsub");if(!el)return;
  const mins=todayLogs().filter(l=>l.kind==="focus").reduce((a,l)=>a+(+l.mins||0),0);
  el.textContent=mins?("今天專注 "+mins+" 分鐘"):("一次一件事・"+fcLevel()+" 分鐘")}
 
-/* v89: 專注卡已整合進主 featrow 生成（dockfc），不再事後注入 */
+/* v90: 專注卡已整合進主 featrow 生成（dockfc），不再事後注入 */
 fcCardUI();
 
 /* ---------- 🪞 自我監控「我檢查好了嗎」 ---------- */
@@ -8118,7 +8127,7 @@ function scDraw(){
   if(a)a();
  };
 }
-/* v89: 提醒→自我檢查綁定已整合進主流程（v67remind/fabremind onclick），不再事後覆寫 */
+/* v90: 提醒→自我檢查綁定已整合進主流程（v67remind/fabremind onclick），不再事後覆寫 */
 
 /* ---------- 🎒 小一預演（虛擬教室新情境組） ---------- */
 const G1_SCENES=[
@@ -8183,7 +8192,7 @@ function g1Bag(){
  draw();
  if(typeof vcSay==="function")vcSay("收書包檢查。鉛筆盒、水壺、聯絡簿、外套，一樣一樣勾起來");
 }
-/* v89: 小一預演區由主 vcHome 直接呼叫 g1Append，不再包裝覆寫 vcHome */
+/* v90: 小一預演區由主 vcHome 直接呼叫 g1Append，不再包裝覆寫 vcHome */
 window.g1Append=function(){
  const body=$id("vcbody");if(!body||$id("g1sec"))return;
  const st=vcStarsGet();
@@ -8220,5 +8229,135 @@ function v88Stats(){
  v88Stats();
 })();
 })();
-</script></body>
+</script>
+<style>/* v91 進化層：清新視覺/效能/iPhone/無障礙（不改計分/Firebase/紀錄） */
+:root{--v91-mint:#dff5ec;--v91-sky:#e3f2fd;--v91-sun:#fff3c4}
+*{-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior-y:none}
+button,.btn,input,select,textarea{touch-action:manipulation}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.btn,button{min-height:44px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 180px}
+html.v91-hidden *,html.v91-hidden *::before,html.v91-hidden *::after{animation-play-state:paused!important}
+.feat-card,.feat{box-shadow:0 6px 18px rgba(90,140,170,.14)}
+#v91challenge{display:block;width:100%;margin:8px 0;padding:13px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--v91-mint),var(--v91-sky));color:#24506b;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(90,140,170,.16)}
+#v91challenge:active{transform:scale(.98)}
+#v91modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(27,63,154,.45);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#v91modal.open{display:flex}
+#v91box{background:#fffdf5;border-radius:24px;max-width:520px;width:100%;max-height:92dvh;overflow:auto;padding:20px;text-align:center;color:#24506b;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#v91seq{font-size:44px;letter-spacing:6px;min-height:64px;margin:10px 0}
+#v91opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#v91opts button{font-size:36px;padding:14px 0;border-radius:18px;border:2px solid #cfe8f5;background:#fff}
+#v91opts button:active{transform:scale(.96);background:var(--v91-sun)}
+#v91msg{font-size:18px;font-weight:700;min-height:28px}
+.v91wide{width:100%;padding:13px;border:0;border-radius:16px;background:#2f9e6e;color:#fff;font-size:17px;font-weight:800;margin-top:8px}
+.v91ghost{background:#eef6fb;color:#24506b}
+#v91toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;background:#24506b;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:700;display:none;max-width:92vw;text-align:center}
+@media (prefers-reduced-motion:reduce){#v91challenge:active,#v91opts button:active{transform:none}}
+</style>
+<div id="v91toast" role="status" aria-live="polite"></div>
+<div id="v91modal" role="dialog" aria-modal="true" aria-labelledby="v91title"><div id="v91box">
+<h2 id="v91title" style="margin:4px 0">🧠 機長挑戰：記順序</h2>
+<div id="v91level" style="font-weight:800"></div>
+<div id="v91seq" aria-live="polite"></div>
+<div id="v91msg">看好順序，再照順序點出來</div>
+<div id="v91opts"></div>
+<button class="v91wide" id="v91start">▶️ 開始這一關</button>
+<button class="v91wide v91ghost" id="v91close">關閉</button>
+<div style="font-size:13px;opacity:.75;margin-top:8px">挑戰星星只存在這台裝置，不影響里程</div>
+</div></div>
+<script>/* v91: 自成一體的進化層。classic script 先於 module 執行，只用 DOM/委派/觀察器，不碰 Firebase/計分/紀錄 */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+/* 效能：背景暫停 CSS 動畫、圖片非同步解碼 */
+document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("v91-hidden",document.hidden)});
+function polish(root){
+  (root||document).querySelectorAll("img:not([data-v91])").forEach(function(im){im.dataset.v91="1";im.decoding="async";if(!im.hasAttribute("alt"))im.alt=""});
+  (root||document).querySelectorAll("button:not([aria-label])").forEach(function(b){
+    var t=(b.textContent||"").trim();
+    if(t&&t.length<=3&&b.title)b.setAttribute("aria-label",b.title);
+  });
+}
+var pending=false;
+new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;polish(document)})})
+  .observe(document.documentElement,{childList:true,subtree:true});
+/* 可靠性：離線/上線與未預期錯誤不再靜默 */
+var toastT=null;
+function toast(msg){var el=$("v91toast");if(!el)return;el.textContent=msg;el.style.display="block";clearTimeout(toastT);toastT=setTimeout(function(){el.style.display="none"},3200)}
+window.addEventListener("offline",function(){toast("📴 網路斷了，先不要加扣分，恢復後再操作")});
+window.addEventListener("online",function(){toast("✅ 網路恢復了")});
+var errShown=false;
+window.addEventListener("error",function(){if(errShown)return;errShown=true;toast("⚠️ 有個小狀況，紀錄不會不見；若按鈕沒反應請完全關閉再重開")});
+/* 遊戲觸感回饋（只震動，不攔截點擊） */
+document.addEventListener("pointerdown",function(e){
+  if(e.target.closest&&e.target.closest("#gstart,.start-btn,#v91opts button")&&navigator.vibrate)navigator.vibrate(10);
+},{passive:true});
+/* 🧠 機長挑戰：五歲難度遞增的記憶順序遊戲，星星只存 localStorage */
+var POOL=["✈️","🚀","🌻","🍎","🚂","🐳","🎈","🍓","🦋","🚒","🪐","🧩"];
+var level=3,seq=[],pos=0,playing=false;
+try{level=Math.min(8,Math.max(3,+localStorage.getItem("yule_v91_level")||3))}catch(e){}
+function stars(){try{return +localStorage.getItem("yule_v91_stars")||0}catch(e){return 0}}
+function renderLevel(){$("v91level").textContent="第 "+(level-2)+" 關・記 "+level+" 個・⭐ "+stars()}
+function openGame(){renderLevel();$("v91seq").textContent="❓".repeat(level);$("v91opts").innerHTML="";$("v91msg").textContent="看好順序，再照順序點出來";$("v91modal").classList.add("open");$("v91start").focus()}
+function closeGame(){playing=false;$("v91modal").classList.remove("open")}
+function startRound(){
+  if(playing)return;playing=true;pos=0;seq=[];
+  var pool=POOL.slice();
+  for(var i=0;i<level;i++){seq.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
+  $("v91opts").innerHTML="";$("v91msg").textContent="👀 看好順序…";
+  var shown=0;$("v91seq").textContent="";
+  var iv=setInterval(function(){
+    if(shown<seq.length){$("v91seq").textContent=seq.slice(0,shown+1).join(" ");shown++}
+    else{clearInterval(iv);
+      setTimeout(function(){
+        $("v91seq").textContent="❓".repeat(level);
+        $("v91msg").textContent="👉 照順序點出來（1 / "+level+"）";
+        var opts=seq.concat(POOL.filter(function(x){return seq.indexOf(x)<0}).slice(0,Math.max(0,6-level)));
+        opts.sort(function(){return Math.random()-.5});
+        $("v91opts").innerHTML=opts.map(function(o){return '<button type="button" data-v91opt="'+o+'" aria-label="選 '+o+'">'+o+"</button>"}).join("");
+      },700);
+    }
+  },650);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-v91opt]"):null;
+  if(!b||!playing)return;
+  if(b.dataset.v91opt===seq[pos]){
+    pos++;b.style.background="#dff5ec";b.disabled=true;
+    if(pos>=seq.length){
+      playing=false;
+      try{localStorage.setItem("yule_v91_stars",String(stars()+1));
+          level=Math.min(8,level+1);localStorage.setItem("yule_v91_level",String(level))}catch(err){}
+      $("v91seq").textContent=seq.join(" ");
+      $("v91msg").textContent="🎉 全對！機長記憶超棒，下一關更長一點";
+      renderLevel();
+    }else $("v91msg").textContent="👉 照順序點出來（"+(pos+1)+" / "+level+"）";
+  }else{
+    $("v91msg").textContent="💪 差一點點，再看一次順序就好";
+    playing=false;
+    setTimeout(startRound,900);
+  }
+});
+function mount(){
+  polish(document);
+  var g=$("gstart");
+  if(g&&!$("v91challenge")){
+    var btn=document.createElement("button");
+    btn.id="v91challenge";btn.type="button";
+    btn.textContent="🧠 機長挑戰（記順序，越來越長）";
+    btn.setAttribute("aria-label","開啟機長挑戰記憶遊戲");
+    btn.addEventListener("click",openGame);
+    g.parentNode.insertBefore(btn,g.nextSibling);
+  }
+  var c=$("v91close");if(c)c.addEventListener("click",closeGame);
+  var s=$("v91start");if(s)s.addEventListener("click",startRound);
+  var m=$("v91modal");if(m)m.addEventListener("click",function(e){if(e.target===m)closeGame()});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGame()});
+})();
+</script>
+
+</body>
 </html>
