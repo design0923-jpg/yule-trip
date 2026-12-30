@@ -1266,7 +1266,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v92</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v93</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -4331,7 +4331,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v92",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v93",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5647,7 +5647,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v92・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v93・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -8413,6 +8413,141 @@ document.addEventListener("click",function(e){
 });
 window.__v92mount=mount;if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGame()});
+})();
+</script>
+
+
+<style>/* ===== v93 大進化：滿版貼底 + 首頁資訊層次 =====
+   底部空條根源：舊量測把 --app-h 壓到 min(innerHeight, visualViewport)，
+   iOS 主畫面 App 的 visualViewport/innerHeight 有時不含底部安全區，
+   App 比螢幕矮一截，nav 下就露 manifest 深色底。
+   v93：高度 = max(inner, visual+offset, lvh, standalone 螢幕高)，封頂螢幕高，
+   絕不加倍 safe-area（v83 爆框教訓）；html 底色 = nav 底色，殘條也同色。 */
+html{background:var(--card)!important}
+body{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;
+  height:100dvh;height:var(--app-h)!important;margin:0!important;background:var(--bg)}
+#app{height:100%!important;min-height:0!important}
+#side{min-height:0!important}
+#tabs{flex:0 0 auto!important;margin:0!important;background:var(--card);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(27,63,154,.10)}
+#tabs button{border-radius:16px!important;padding:6px 2px!important;min-height:52px}
+#tabs button.on{background:linear-gradient(135deg,#fff3c4,#ffe0b2);color:#9a3412!important;box-shadow:inset 0 0 0 1.5px #ffb25e}
+@media(prefers-color-scheme:dark){#tabs button.on{background:linear-gradient(135deg,#4a3418,#5c3d14);color:#fdba74!important;box-shadow:inset 0 0 0 1.5px #b45309}}
+:root[data-theme="dark"] #tabs button.on{background:linear-gradient(135deg,#4a3418,#5c3d14);color:#fdba74!important;box-shadow:inset 0 0 0 1.5px #b45309}
+#bootsplash,.ov,.sheetov,#wxov,#gmov,#brov,#calmov,#transov,#vcov,#cpov,#hlov,#fcov,#scov,.confetti-wrap,#v91modal{
+  top:0!important;bottom:auto!important;height:100dvh;height:var(--app-h)!important}
+/* 首頁底色與卡片層次 */
+#content{background:linear-gradient(180deg,rgba(125,211,252,.14),rgba(255,243,196,.10) 320px,transparent 560px)}
+.card{border-radius:22px!important;box-shadow:0 10px 26px rgba(39,75,99,.13)!important;border:1px solid var(--line)}
+/* 今日飛行簡報（v93 新增，讀登機證文字彙整，不碰資料） */
+#v93brief{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:14px 16px;border-radius:22px;
+  background:linear-gradient(120deg,#dff5ec,#e3f2fd 55%,#fff3c4);color:#1d3a4d;
+  box-shadow:0 10px 24px rgba(90,140,170,.20);border:1.5px solid rgba(255,255,255,.85)}
+#v93brief .v93ic{font-size:34px;line-height:1;flex:0 0 auto}
+#v93brief b{font-size:18px;display:block;line-height:1.25}
+#v93brief small{font-size:13.5px;font-weight:700;color:#40657e;display:block;margin-top:2px;line-height:1.4}
+@media(prefers-color-scheme:dark){#v93brief{background:linear-gradient(120deg,#123a33,#14324a 55%,#4a3a14);color:#eaf6ff;border-color:#34506b}#v93brief small{color:#b7d3e6}}
+:root[data-theme="dark"] #v93brief{background:linear-gradient(120deg,#123a33,#14324a 55%,#4a3a14);color:#eaf6ff;border-color:#34506b}
+:root[data-theme="dark"] #v93brief small{color:#b7d3e6}
+/* 登機證升級 */
+#routecard{border:2px solid rgba(255,178,94,.65)!important;overflow:hidden;position:relative}
+#routecard::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;
+  background:linear-gradient(90deg,#38bdf8,#2bb673,#facc15,#ff7a1a)}
+#bp-route{font-size:clamp(30px,9vw,40px)!important;letter-spacing:.5px}
+#routecard .track{height:14px!important;border-radius:9px!important}
+#routecard #nxt{font-size:16px;font-weight:700}
+#shipst{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(43,182,115,.14)}
+/* 功能小站：大卡、徽章、滑動感 */
+#featrow{gap:14px!important;padding:4px 6px 10px!important;scroll-snap-type:x mandatory}
+.feat-card{flex-basis:76%!important;border-radius:26px!important;border:2px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 14px 30px rgba(39,75,99,.20)!important;position:relative}
+.feat-img{height:132px!important}
+.feat-body{padding:14px 18px 18px!important}
+.feat-body b{font-size:21px!important}
+.feat-body small{font-size:13.5px!important}
+.feat-body::after{content:"點我開始 ›";display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;
+  background:linear-gradient(135deg,#ff9440,#ff7a1a);color:#fff;font-size:14px;font-weight:800}
+#featdots{gap:7px!important}
+#featdots i{width:9px!important;height:9px!important}#featdots i.on{width:24px!important;background:#ff7a1a!important}
+@media(min-width:900px){.feat-card{flex-basis:64%!important}}
+/* 舞台下緣圓角陰影，與下方內容分層 */
+#stage{box-shadow:0 10px 24px rgba(13,47,82,.25);z-index:2}
+@media(max-width:899px){#stage{flex:0 0 37%!important;min-height:214px!important}}
+@media(max-width:899px) and (max-height:700px){#stage{flex-basis:33%!important;min-height:188px!important}}
+</style>
+<script>/* v93 滿版量測 + 今日簡報。classic script，自成一體，不碰 Firebase/計分/紀錄 */
+(function(){
+"use strict";
+function probe(css){try{var d=document.createElement("div");
+  d.style.cssText="position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;"+css;
+  (document.body||document.documentElement).appendChild(d);
+  var v=parseFloat(getComputedStyle(d).height)||0;d.remove();return v}catch(e){return 0}}
+var lastH=0;
+function measure(){
+  try{
+    var ih=window.innerHeight||document.documentElement.clientHeight||0;
+    var vv=window.visualViewport?(window.visualViewport.height+(window.visualViewport.offsetTop||0)):0;
+    var lvh=probe("height:100lvh"), dvh=probe("height:100dvh");
+    var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+    var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    var portrait=(window.innerHeight||0)>=(window.innerWidth||0);
+    var screenH=portrait?(screen.height||0):(screen.width||0);
+    var target;
+    if(standalone&&ios&&screenH>0){
+      /* 主畫面 App：補到實體螢幕高，封頂 screenH，絕不超過、不加倍 safe-area */
+      target=Math.max(ih,vv,lvh,dvh);
+      if(screenH-ih<=160)target=Math.max(target,screenH);
+      target=Math.min(target,screenH);
+    }else{
+      /* 瀏覽器：以 innerHeight/dvh 為準，不用 lvh，避免工具列下爆框 */
+      target=Math.max(ih,Math.min(dvh||ih,ih+2));
+      if(vv>target&&vv-ih<=2)target=vv;
+    }
+    if(target>0&&Math.abs(target-lastH)>0.5){
+      lastH=target;
+      document.documentElement.style.setProperty("--app-h",target+"px");
+      document.documentElement.style.setProperty("--app-extra",Math.max(0,target-ih)+"px");
+      window.__v93appH=target;
+    }
+  }catch(e){}
+}
+measure();
+window.addEventListener("resize",function(){requestAnimationFrame(measure)});
+window.addEventListener("orientationchange",function(){setTimeout(measure,120);setTimeout(measure,500)});
+window.addEventListener("pageshow",measure);
+if(window.visualViewport)window.visualViewport.addEventListener("resize",function(){requestAnimationFrame(measure)});
+document.addEventListener("DOMContentLoaded",measure);
+[60,320,700,1250,2500].forEach(function(t){setTimeout(measure,t)}); /* 蓋過舊量測的 300/1200ms */
+/* 舊量測若把 --app-h 改小，立刻補回 */
+try{new MutationObserver(function(){
+  var cur=parseFloat(document.documentElement.style.getPropertyValue("--app-h"))||0;
+  if(lastH&&cur&&cur<lastH-0.5){document.documentElement.style.setProperty("--app-h",lastH+"px")}
+}).observe(document.documentElement,{attributes:true,attributeFilter:["style"]})}catch(e){}
+/* 今日飛行簡報：彙整登機證現有文字 */
+function brief(){
+  try{
+    var p1=document.getElementById("p1"),rc=document.getElementById("routecard");
+    if(!p1||!rc)return;
+    var el=document.getElementById("v93brief");
+    if(!el){el=document.createElement("div");el.id="v93brief";el.setAttribute("role","status");
+      p1.insertBefore(el,rc)}
+    var fly=(document.getElementById("fly")||{}).textContent||"";
+    var nxt=(document.getElementById("nxt")||{}).textContent||"";
+    var h=new Date().getHours();
+    var greet=h<11?"早安，宇樂機長！":h<18?"午安，宇樂機長！":"晚安，宇樂機長！";
+    var main=fly.trim()||"今天也一起穩穩飛";
+    var sub=nxt.trim()||"完成今天的小任務，飛機就往前飛一點";
+    function esc(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+    var html='<div class="v93ic" aria-hidden="true">🧑‍✈️</div><div><b>'+greet+'</b><small>'+esc(main)+(sub?"<br>"+esc(sub):"")+"</small></div>";
+    if(el.innerHTML!==html)el.innerHTML=html;
+  }catch(e){}
+}
+var pend=false;
+function queue(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;brief();measure()})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",queue);else queue();
+try{new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}
+window.__v93measure=measure;window.__v93brief=brief;
 })();
 </script>
 
