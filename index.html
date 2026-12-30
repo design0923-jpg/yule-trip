@@ -1266,7 +1266,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v91</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v92</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -4331,7 +4331,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v91",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v92",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5647,7 +5647,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v91・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v92・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -8240,8 +8240,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .card{content-visibility:auto;contain-intrinsic-size:auto 180px}
 html.v91-hidden *,html.v91-hidden *::before,html.v91-hidden *::after{animation-play-state:paused!important}
 .feat-card,.feat{box-shadow:0 6px 18px rgba(90,140,170,.14)}
-#v91challenge{display:block;width:100%;margin:8px 0;padding:13px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--v91-mint),var(--v91-sky));color:#24506b;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(90,140,170,.16)}
-#v91challenge:active{transform:scale(.98)}
+.v92challenge-btn{display:block;width:100%;margin:8px 0;padding:13px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--v91-mint),var(--v91-sky));color:#24506b;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(90,140,170,.16)}
+.v92challenge-btn:active{transform:scale(.98)}
 #v91modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(27,63,154,.45);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 #v91modal.open{display:flex}
 #v91box{background:#fffdf5;border-radius:24px;max-width:520px;width:100%;max-height:92dvh;overflow:auto;padding:20px;text-align:center;color:#24506b;box-shadow:0 18px 50px rgba(0,0,0,.25)}
@@ -8253,11 +8253,11 @@ html.v91-hidden *,html.v91-hidden *::before,html.v91-hidden *::after{animation-p
 .v91wide{width:100%;padding:13px;border:0;border-radius:16px;background:#2f9e6e;color:#fff;font-size:17px;font-weight:800;margin-top:8px}
 .v91ghost{background:#eef6fb;color:#24506b}
 #v91toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;background:#24506b;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:700;display:none;max-width:92vw;text-align:center}
-@media (prefers-reduced-motion:reduce){#v91challenge:active,#v91opts button:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.v92challenge-btn:active,#v91opts button:active{transform:none}}
 </style>
 <div id="v91toast" role="status" aria-live="polite"></div>
 <div id="v91modal" role="dialog" aria-modal="true" aria-labelledby="v91title"><div id="v91box">
-<h2 id="v91title" style="margin:4px 0">🧠 機長挑戰：記順序</h2>
+<h2 id="v91title" style="margin:4px 0">挑戰</h2>
 <div id="v91level" style="font-weight:800"></div>
 <div id="v91seq" aria-live="polite"></div>
 <div id="v91msg">看好順序，再照順序點出來</div>
@@ -8280,7 +8280,7 @@ function polish(root){
   });
 }
 var pending=false;
-new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;polish(document)})})
+new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;if(window.__v92mount)window.__v92mount();else polish(document)})})
   .observe(document.documentElement,{childList:true,subtree:true});
 /* 可靠性：離線/上線與未預期錯誤不再靜默 */
 var toastT=null;
@@ -8293,68 +8293,125 @@ window.addEventListener("error",function(){if(errShown)return;errShown=true;toas
 document.addEventListener("pointerdown",function(e){
   if(e.target.closest&&e.target.closest("#gstart,.start-btn,#v91opts button")&&navigator.vibrate)navigator.vibrate(10);
 },{passive:true});
-/* 🧠 機長挑戰：五歲難度遞增的記憶順序遊戲，星星只存 localStorage */
-var POOL=["✈️","🚀","🌻","🍎","🚂","🐳","🎈","🍓","🦋","🚒","🪐","🧩"];
-var level=3,seq=[],pos=0,playing=false;
-try{level=Math.min(8,Math.max(3,+localStorage.getItem("yule_v91_level")||3))}catch(e){}
-function stars(){try{return +localStorage.getItem("yule_v91_stars")||0}catch(e){return 0}}
-function renderLevel(){$("v91level").textContent="第 "+(level-2)+" 關・記 "+level+" 個・⭐ "+stars()}
-function openGame(){renderLevel();$("v91seq").textContent="❓".repeat(level);$("v91opts").innerHTML="";$("v91msg").textContent="看好順序，再照順序點出來";$("v91modal").classList.add("open");$("v91start").focus()}
-function closeGame(){playing=false;$("v91modal").classList.remove("open")}
+/* v92: 每個遊戲各自相關的挑戰（不再每頁同一個機長挑戰）。
+   駕駛艙只保留一個入口，標籤/主題/玩法隨目前模式切換；馴龍、跑車在各自卡片內有專屬挑戰。
+   星星/關卡只存 localStorage（每主題分開），不影響里程/計分/Firebase。 */
+var THEMES={
+ plane:{btn:"🧠 機長挑戰：記航線順序",title:"🧠 機長挑戰：記航線",type:"seq",pool:["✈️","🛫","🌤️","☁️","🗼","🏝️","🧳","🎫"],win:"🎉 航線記對了，機長超棒！"},
+ ship:{btn:"🚢 船長挑戰：避開冰山",title:"🚢 船長挑戰：避開冰山",type:"spot",target:"🧊",pool:["🌊","🐳","⛵","🐠","⚓","🌊","🐬"],ask:"👉 點冰山，避開它！",win:"🎉 冰山都避開了，船長好厲害！"},
+ fire:{btn:"🚒 消防挑戰：找火焰滅火",title:"🚒 消防挑戰：找火焰滅火",type:"spot",target:"🔥",pool:["💧","🚒","🧯","🌳","🏠","💦","🪣"],ask:"👉 找到火焰，點它滅火！",win:"🎉 火都滅了，消防隊長超棒！"},
+ truck:{btn:"🏗️ 吊車挑戰：記貨櫃順序",title:"🏗️ 吊車挑戰：記貨櫃順序",type:"seq",pool:["🟥","🟦","🟩","🟨","🟪","🟧","⬜","⬛"],win:"🎉 貨櫃順序記對了，吊車高手！"},
+ rocket:{btn:"🚀 火箭挑戰：等綠燈發射",title:"🚀 火箭挑戰：等綠燈發射",type:"wait",win:"🎉 發射成功，耐心等待做到了！"},
+ op:{btn:"🤖 柯博文挑戰：記變形順序",title:"🤖 柯博文挑戰：記變形順序",type:"seq",pool:["🚛","🛞","💡","🦾","🦿","🔋","⚙️","🛡️"],win:"🎉 變形順序記對了，柯博文出發！"},
+ op2:{btn:"⚡ 合體挑戰：記裝甲順序",title:"⚡ 合體挑戰：記裝甲順序",type:"seq",pool:["🪽","🎯","🪓","🎒","💎","🔥","⚡","🛡️"],win:"🎉 裝甲順序記對了，終極合體完成！"},
+ dragon:{btn:"🐉 馴龍挑戰：記飛行指令",title:"🐉 馴龍挑戰：記飛行指令",type:"seq",pool:["🐉","🐟","🌬️","⭐","🌙","☁️","🔥","💙"],win:"🎉 飛行指令記對了，沒牙聽懂了！"},
+ car:{btn:"🚗 跑車挑戰：停・看・翻順序",title:"🚗 跑車挑戰：停・看・翻順序",type:"seq",pool:["🛑","👀","🔄","🚗","🔋","🏁","🛞","💨"],win:"🎉 停看翻順序記對了，跑車出發！"}
+};
+var curTheme="plane",seq=[],pos=0,playing=false,spotLeft=0,waitState="",waitTimer=null;
+function theme(){return THEMES[curTheme]||THEMES.plane}
+function tLevel(){try{return Math.min(8,Math.max(3,+localStorage.getItem("yule_v92_"+curTheme+"_level")||3))}catch(e){return 3}}
+function tStars(){try{return +localStorage.getItem("yule_v92_"+curTheme+"_stars")||0}catch(e){return 0}}
+function saveWin(){try{localStorage.setItem("yule_v92_"+curTheme+"_stars",String(tStars()+1));
+  localStorage.setItem("yule_v92_"+curTheme+"_level",String(Math.min(8,tLevel()+1)))}catch(e){}}
+function renderLevel(){var lv=tLevel();
+  $("v91level").textContent="第 "+(lv-2)+" 關・"+(theme().type==="seq"?"記 "+lv+" 個":theme().type==="spot"?"找 "+lv+" 次":"耐心等綠燈")+"・⭐ "+tStars()}
+function openGame(key){curTheme=THEMES[key]?key:"plane";playing=false;waitState="";clearTimeout(waitTimer);
+  $("v91title").textContent=theme().title;renderLevel();
+  $("v91seq").textContent=theme().type==="wait"?"🚀":"❓".repeat(tLevel());
+  $("v91opts").innerHTML="";
+  $("v91msg").textContent=theme().type==="seq"?"看好順序，再照順序點出來":theme().type==="spot"?theme().ask:"等綠燈亮起才能點發射喔";
+  $("v91start").textContent="▶️ 開始這一關";
+  $("v91modal").classList.add("open");$("v91start").focus()}
+function closeGame(){playing=false;waitState="";clearTimeout(waitTimer);$("v91modal").classList.remove("open")}
+function finishWin(){$("v91msg").textContent=theme().win;saveWin();renderLevel();playing=false;waitState=""}
 function startRound(){
-  if(playing)return;playing=true;pos=0;seq=[];
-  var pool=POOL.slice();
-  for(var i=0;i<level;i++){seq.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
+  if(playing)return;playing=true;pos=0;var lv=tLevel(),th=theme();
+  if(th.type==="wait"){
+    waitState="red";$("v91opts").innerHTML="";$("v91seq").textContent="🔴";
+    $("v91msg").textContent="🔴 紅燈…耐心等，不要點喔";
+    $("v91opts").innerHTML='<button type="button" data-v92wait="1" aria-label="發射" style="grid-column:1/-1;font-size:22px;font-weight:800">🚀 發射</button>';
+    waitTimer=setTimeout(function(){if(waitState!=="red")return;waitState="green";
+      $("v91seq").textContent="🟢";$("v91msg").textContent="🟢 綠燈！點發射！"},1500+Math.random()*(2500+lv*300));
+    return;
+  }
+  if(th.type==="spot"){
+    spotLeft=lv;$("v91seq").textContent=th.target.repeat(lv);
+    $("v91msg").textContent=th.ask+"（還剩 "+spotLeft+"）";spotGrid();return;
+  }
+  seq=[];var pool=th.pool.slice();
+  for(var i=0;i<lv;i++){seq.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
   $("v91opts").innerHTML="";$("v91msg").textContent="👀 看好順序…";
   var shown=0;$("v91seq").textContent="";
   var iv=setInterval(function(){
     if(shown<seq.length){$("v91seq").textContent=seq.slice(0,shown+1).join(" ");shown++}
     else{clearInterval(iv);
       setTimeout(function(){
-        $("v91seq").textContent="❓".repeat(level);
-        $("v91msg").textContent="👉 照順序點出來（1 / "+level+"）";
-        var opts=seq.concat(POOL.filter(function(x){return seq.indexOf(x)<0}).slice(0,Math.max(0,6-level)));
+        $("v91seq").textContent="❓".repeat(lv);
+        $("v91msg").textContent="👉 照順序點出來（1 / "+lv+"）";
+        var opts=seq.concat(th.pool.filter(function(x){return seq.indexOf(x)<0}).slice(0,Math.max(0,6-lv)));
         opts.sort(function(){return Math.random()-.5});
         $("v91opts").innerHTML=opts.map(function(o){return '<button type="button" data-v91opt="'+o+'" aria-label="選 '+o+'">'+o+"</button>"}).join("");
       },700);
     }
   },650);
 }
+function spotGrid(){var th=theme(),cells=[th.target];
+  for(var i=0;i<8;i++)cells.push(th.pool[Math.floor(Math.random()*th.pool.length)]);
+  cells.sort(function(){return Math.random()-.5});
+  $("v91opts").innerHTML=cells.map(function(o){return '<button type="button" data-v92spot="'+o+'" aria-label="選 '+o+'">'+o+"</button>"}).join("")}
 document.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-v91opt]"):null;
+  if(!e.target.closest)return;
+  var w=e.target.closest("[data-v92wait]");
+  if(w&&playing){if(waitState==="green"){clearTimeout(waitTimer);$("v91seq").textContent="🚀";finishWin()}
+    else{clearTimeout(waitTimer);playing=false;waitState="";$("v91seq").textContent="🔴";
+      $("v91msg").textContent="💪 太早了，等綠燈再發射，再試一次";setTimeout(startRound,1000)}return}
+  var sp=e.target.closest("[data-v92spot]");
+  if(sp&&playing){if(sp.dataset.v92spot===theme().target){spotLeft--;
+      $("v91seq").textContent=theme().target.repeat(Math.max(0,spotLeft));
+      if(spotLeft<=0)finishWin();else{$("v91msg").textContent=theme().ask+"（還剩 "+spotLeft+"）";spotGrid()}}
+    else $("v91msg").textContent="💪 那個不是喔，再找找看";return}
+  var b=e.target.closest("[data-v91opt]");
   if(!b||!playing)return;
   if(b.dataset.v91opt===seq[pos]){
     pos++;b.style.background="#dff5ec";b.disabled=true;
-    if(pos>=seq.length){
-      playing=false;
-      try{localStorage.setItem("yule_v91_stars",String(stars()+1));
-          level=Math.min(8,level+1);localStorage.setItem("yule_v91_level",String(level))}catch(err){}
-      $("v91seq").textContent=seq.join(" ");
-      $("v91msg").textContent="🎉 全對！機長記憶超棒，下一關更長一點";
-      renderLevel();
-    }else $("v91msg").textContent="👉 照順序點出來（"+(pos+1)+" / "+level+"）";
+    if(pos>=seq.length){$("v91seq").textContent=seq.join(" ");finishWin()}
+    else $("v91msg").textContent="👉 照順序點出來（"+(pos+1)+" / "+seq.length+"）";
   }else{
     $("v91msg").textContent="💪 差一點點，再看一次順序就好";
-    playing=false;
-    setTimeout(startRound,900);
+    playing=false;setTimeout(startRound,900);
   }
 });
+function curMode(){var on=document.querySelector("[data-gm].on")||document.querySelector('[data-gm][aria-pressed="true"]');
+  return on&&THEMES[on.dataset.gm]?on.dataset.gm:"plane"}
+function makeBtn(key){var btn=document.createElement("button");
+  btn.type="button";btn.className="v92challenge-btn";btn.dataset.v92theme=key;
+  btn.textContent=THEMES[key].btn;btn.setAttribute("aria-label","開啟"+THEMES[key].title);
+  btn.addEventListener("click",function(){openGame(btn.dataset.v92theme)});return btn}
+function syncCockpitBtn(){var btn=document.querySelector('.v92challenge-btn[data-v92cockpit="1"]');if(!btn)return;
+  var g=$("gstart");btn.style.display=(g&&g.style.display==="none")?"none":"";
+  var key=curMode();if(btn.dataset.v92theme!==key){btn.dataset.v92theme=key;
+    btn.textContent=THEMES[key].btn;btn.setAttribute("aria-label","開啟"+THEMES[key].title)}}
 function mount(){
   polish(document);
   var g=$("gstart");
-  if(g&&!$("v91challenge")){
-    var btn=document.createElement("button");
-    btn.id="v91challenge";btn.type="button";
-    btn.textContent="🧠 機長挑戰（記順序，越來越長）";
-    btn.setAttribute("aria-label","開啟機長挑戰記憶遊戲");
-    btn.addEventListener("click",openGame);
+  if(g&&!document.querySelector('.v92challenge-btn[data-v92cockpit="1"]')){
+    var btn=makeBtn(curMode());btn.dataset.v92cockpit="1";
     g.parentNode.insertBefore(btn,g.nextSibling);
   }
-  var c=$("v91close");if(c)c.addEventListener("click",closeGame);
-  var s=$("v91start");if(s)s.addEventListener("click",startRound);
-  var m=$("v91modal");if(m)m.addEventListener("click",function(e){if(e.target===m)closeGame()});
+  syncCockpitBtn();
+  [["drcard","dragon"],["carcard","car"]].forEach(function(pair){
+    var card=$(pair[0]);
+    if(card&&!card.querySelector('.v92challenge-btn[data-v92theme="'+pair[1]+'"]'))card.appendChild(makeBtn(pair[1]));
+  });
+  var c=$("v91close");if(c&&!c.dataset.v92){c.dataset.v92="1";c.addEventListener("click",closeGame)}
+  var s=$("v91start");if(s&&!s.dataset.v92){s.dataset.v92="1";s.addEventListener("click",startRound)}
+  var m=$("v91modal");if(m&&!m.dataset.v92){m.dataset.v92="1";m.addEventListener("click",function(e){if(e.target===m)closeGame()})}
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+/* 切換駕駛艙模式時，挑戰入口跟著換主題（委派，不攔截原按鈕） */
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("[data-gm]"))setTimeout(syncCockpitBtn,0);
+});
+window.__v92mount=mount;if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGame()});
 })();
 </script>
