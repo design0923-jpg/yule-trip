@@ -973,6 +973,54 @@ img,svg,canvas,video{max-width:100%}
 .stat-box,.st{padding-left:8px;padding-right:8px}
 @media(min-width:900px){.feat-body{padding:14px 20px 18px}.feat-img{padding:12px 20px 4px}}
 </style>
+<style>/* v95/v96 宇樂小錢包（v96：首頁膠囊入口＋管理快捷＋家長管理按鈕） */
+.feat-wallet .feat-img{background:linear-gradient(180deg,#fff7d6,#ffe9ec)}
+#walletov{position:fixed;inset:0;z-index:61;display:none;overflow-y:auto;background:linear-gradient(180deg,#fff8e6,#eaf6fb);color:#274b63;padding:18px 14px calc(110px + env(safe-area-inset-bottom))}
+#walletov.on{display:block}
+#walletwrap{max-width:560px;margin:0 auto}
+.wbal{background:linear-gradient(150deg,#fff,#fff3cf);border:2px solid #ffe1a8;border-radius:24px;padding:18px;text-align:center;box-shadow:0 6px 18px rgba(90,140,170,.15)}
+.wbal b{font-size:40px}
+.wjars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.wjar{background:#fff;border:1.5px solid #dceef5;border-radius:18px;padding:12px 6px;text-align:center}
+.wjar .e{font-size:34px}.wjar b{display:block;font-size:19px;margin:4px 0 2px}.wjar small{color:#5b7a8c}
+.wgoal,.wwish,.wtx{background:#fff;border:1.5px solid #dceef5;border-radius:18px;padding:14px;margin:10px 0}
+.wbar{height:16px;background:#e8f2f7;border-radius:99px;overflow:hidden;margin:8px 0}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,#7fd8be,#ffd166);border-radius:99px;transition:width .4s}
+.wwish{display:flex;gap:12px;align-items:center}.wwish img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+.wwish .ph{width:64px;height:64px;border-radius:14px;background:#fff3cf;display:flex;align-items:center;justify-content:center;font-size:32px;flex:0 0 auto}
+.wrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.wrow input,.wrow select{flex:1;min-width:90px;padding:12px;border:1.5px solid #cfe3ee;border-radius:12px;font-size:16px;font-family:inherit}
+.wbtn{flex:1;min-height:52px;border:0;border-radius:14px;background:#ffb703;color:#5c3d00;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;padding:10px}
+.wbtn.g{background:#e8f2f7;color:#274b63}.wbtn:active{transform:scale(.97)}.wbtn:disabled{opacity:.55}
+.wtx{display:flex;justify-content:space-between;gap:10px;padding:10px 14px}
+.wplus{color:#1a936f;font-weight:800}.wminus{color:#d1495b;font-weight:800}
+#walletx{width:100%;min-height:54px;border:0;border-radius:16px;background:#274b63;color:#fff;font-size:16px;font-weight:700;font-family:inherit;margin-top:14px;cursor:pointer}
+.wnote{color:#5b7a8c;line-height:1.7;font-size:14px}
+/* v96 入口：首頁膠囊（簡報與登機證之間，order 與登機證同級、DOM 在前） */
+#walletpill{order:1;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 16px;min-height:64px;border:2px solid #ffd166;border-radius:999px;background:linear-gradient(120deg,#fff7d6,#ffe9ec);color:#5c3d00;font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(255,183,3,.28)}
+#walletpill:active{transform:scale(.98)}
+#walletpill .wp-ic{font-size:34px;line-height:1;flex:0 0 auto}
+#walletpill .wp-main{flex:1;min-width:0}
+#walletpill .wp-main b{display:block;font-size:18px;line-height:1.25}
+#walletpill .wp-main small{display:block;font-size:14px;font-weight:700;color:#8a6d1f;margin-top:2px}
+#walletpill .wp-go{flex:0 0 auto;background:#ffb703;color:#5c3d00;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px}
+@media(prefers-color-scheme:dark){#walletpill{background:linear-gradient(120deg,#4a3a14,#4a2432);color:#ffe9b8;border-color:#b45309}#walletpill .wp-main small{color:#f3d38a}}
+:root[data-theme="dark"] #walletpill{background:linear-gradient(120deg,#4a3a14,#4a2432);color:#ffe9b8;border-color:#b45309}
+:root[data-theme="dark"] #walletpill .wp-main small{color:#f3d38a}
+/* v96 管理頁頂部快捷 */
+#wadminjump{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;min-height:64px;border:2px solid #ffd166;border-radius:20px;background:linear-gradient(120deg,#fff7d6,#ffe9ec);color:#5c3d00;font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(255,183,3,.25)}
+#wadminjump:active{transform:scale(.98)}
+#wadminjump b{font-size:18px;display:block;line-height:1.25}
+#wadminjump small{display:block;font-size:14px;font-weight:700;color:#8a6d1f;margin-top:2px}
+#wadminjump .wp-go{margin-left:auto;flex:0 0 auto;background:#ffb703;color:#5c3d00;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px}
+@media(prefers-color-scheme:dark){#wadminjump{background:linear-gradient(120deg,#4a3a14,#4a2432);color:#ffe9b8;border-color:#b45309}#wadminjump small{color:#f3d38a}}
+:root[data-theme="dark"] #wadminjump{background:linear-gradient(120deg,#4a3a14,#4a2432);color:#ffe9b8;border-color:#b45309}
+:root[data-theme="dark"] #wadminjump small{color:#f3d38a}
+/* v96 小錢包底部家長管理按鈕＋跳轉閃爍提示 */
+#wparentbtn{width:100%;min-height:58px;border:2px solid #ffd166;border-radius:16px;background:linear-gradient(120deg,#fff7d6,#ffe9ec);color:#5c3d00;font-size:17px;font-weight:800;font-family:inherit;margin-top:10px;cursor:pointer;padding:12px}
+#wparentbtn:active{transform:scale(.98)}
+@keyframes wflash{0%,100%{box-shadow:0 0 0 0 rgba(255,183,3,0)}30%{box-shadow:0 0 0 5px rgba(255,183,3,.75)}}
+#walletcard.wflash{animation:wflash 1s ease-in-out 2}
+</style>
 </head>
 <body>
 <div id="bootsplash" role="status" aria-label="載入中"><div class="bp-plane">✈️</div><div class="bp-title">宇樂飛行哩程</div><div class="bp-msg" id="bootmsg">載入中…</div></div>
@@ -993,6 +1041,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
  <div id="side">
   <div id="content">
    <div class="pn on" id="p1">
+      <button id="walletpill" aria-label="打開宇樂小錢包"><span class="wp-ic" aria-hidden="true">👛</span><span class="wp-main"><b>宇樂小錢包</b><small id="walletpillsub">點我打開・慢慢存錢</small></span><span class="wp-go">打開 ›</span></button>
       <div class="card" id="routecard"><div class="bp-head"><span>BOARDING PASS・宇樂機長</span><span id="bp-flight">YL-001</span></div><div class="bp-top"><div class="bp-top-main"><div id="bp-route">KHH → NRT</div><div id="fly"></div></div><div id="mapbox" title="點擊可放大地圖" role="button" aria-label="小地圖，點擊放大或縮小" aria-expanded="false">
    <svg id="mm" viewBox="0 0 300 104">
     <defs>
@@ -1266,13 +1315,14 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v94</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v96</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
      <div class="card"><b>📒 最近詳細紀錄</b><div id="alog"></div></div>
    </div>
    <div class="pn" id="p5">
+    <button id="wadminjump" class="adminonly" aria-label="跳到小錢包管理，發零用錢和買東西扣款"><span style="font-size:32px;line-height:1" aria-hidden="true">👛</span><span><b>小錢包管理</b><small id="wadminjumpsub">發零用錢・買東西扣款</small></span><span class="wp-go">去管理 ›</span></button>
     <div class="card" id="customcard"><h2 style="margin-top:0">✏️ 自訂加扣分（老師最常用）</h2>
     <div class="custchips" id="cchips"><button data-cv="5">5</button><button data-cv="10" class="on">10</button><button data-cv="20">20</button><button data-cv="30">30</button></div>
     <div class="custrow"><input id="cn" type="number" value="10" inputmode="numeric" aria-label="公里數"><input id="cm" type="text" placeholder="原因(選填)" aria-label="加扣分原因"></div>
@@ -1282,6 +1332,27 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
     <button class="gb" id="hlbtn">✨ 記錄亮點<br><small>選分類＋一句話，30 秒完成</small></button>
     <div class="sub" id="hladminstat" style="margin-top:8px;font-weight:700"></div><div id="hladminlist"></div>
     <button class="btn g" id="hlopenadmin" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
+        <div class="card adminonly" id="walletcard"><h2 style="margin-top:0">👛 宇樂小錢包（爸爸媽媽操作）</h2>
+    <div class="sub" style="line-height:1.7">一週零用錢 50 元，固定發放，不跟哩程連動：好行為不賺錢、碰撞不罰錢。額外收入只限家事幫忙。</div>
+    <div id="wadminsum" style="font-weight:700;margin:8px 0"></div>
+    <div class="wnote" id="wrateinfo"></div>
+    <button class="wbtn" id="wallow" style="width:100%">💵 發這週零用錢 50 元（存30・花15・分享5）</button>
+    <div class="wrow"><input id="wweekly" type="number" inputmode="numeric" aria-label="每週零用錢金額" placeholder="每週金額"><input id="wratemanual" type="number" step="0.01" inputmode="decimal" aria-label="手動匯率" placeholder="手動匯率（空白=自動）"><button class="wbtn g" id="wsetbasic">存設定</button></div>
+    <h3>🧹 家事幫忙收入</h3>
+    <div class="wrow"><input id="wchoreamt" type="number" inputmode="numeric" aria-label="家事收入金額" placeholder="金額"><input id="wchorenote" type="text" aria-label="家事內容" placeholder="做了什麼家事"><select id="wchorejar" aria-label="放進哪個罐子"><option value="save">🏦 存起來</option><option value="spend">🛍️ 花掉</option><option value="share">💝 分享</option></select><button class="wbtn" id="wchorebtn">加進錢包</button></div>
+    <h3>🛒 直接扣款購買</h3>
+    <div class="wrow"><input id="wbuyamt" type="number" inputmode="numeric" aria-label="購買金額" placeholder="金額"><input id="wbuynote" type="text" aria-label="買了什麼" placeholder="買了什麼"><select id="wbuyjar" aria-label="從哪個罐子扣"><option value="spend">🛍️ 花掉</option><option value="save">🏦 存起來</option><option value="share">💝 分享</option></select><button class="wbtn" id="wbuybtn">扣款</button></div>
+    <h3>🔀 罐子之間搬錢</h3>
+    <div class="wrow"><select id="wfrom" aria-label="從哪個罐子"><option value="save">🏦 存起來</option><option value="spend">🛍️ 花掉</option><option value="share">💝 分享</option></select><select id="wto" aria-label="搬到哪個罐子"><option value="spend">🛍️ 花掉</option><option value="save">🏦 存起來</option><option value="share">💝 分享</option></select><input id="wmoveamt" type="number" inputmode="numeric" aria-label="搬多少" placeholder="金額"><button class="wbtn g" id="wmovebtn">搬過去</button></div>
+    <h3>🎯 存錢目標</h3>
+    <div class="wrow"><input id="wgoalname" type="text" aria-label="目標名稱" placeholder="例如：日本玩具"><input id="wgoalamt" type="number" inputmode="numeric" aria-label="目標金額" placeholder="目標金額"><button class="wbtn g" id="wgoalbtn">設目標</button></div>
+    <h3>⭐ 願望清單（先存清單，隔天再決定）</h3>
+    <div class="wrow"><input id="wwishname" type="text" aria-label="願望名稱" placeholder="想要什麼"><input id="wwishprice" type="number" inputmode="numeric" aria-label="願望價格" placeholder="價格（台幣）"></div>
+    <div class="wrow"><input id="wwishphoto" type="file" accept="image/*" aria-label="願望照片"><button class="wbtn" id="wwishbtn">加入願望清單</button></div>
+    <div class="wnote" id="wphotonote"></div>
+    <div id="wadminwishes"></div>
+    <h3>🧾 最近紀錄</h3><div id="wadmintx"></div>
+    <button class="btn g" id="wopenadmin" style="margin-top:8px;min-height:52px">👛 打開小錢包（宇樂看的畫面）</button></div>
     <div class="card" id="v67card"><h2 style="margin-top:0">👩‍🏫 老師這樣按就好</h2>
     <div class="todaystrip" id="v67note"></div>
     <div class="big4">
@@ -1384,6 +1455,12 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
 <div id="hlov" role="dialog" aria-modal="true" aria-label="亮點故事書"><div id="hlwrap">
 <h2 style="margin:4px 0">✨ 我的亮點</h2><div class="sub" style="color:#5b7a8c">老師和家人看到的，宇樂做得很棒的時刻</div>
 <div id="hlbook"></div><button id="hlx">先休息，離開亮點故事書</button></div></div>
+<div id="walletov" role="dialog" aria-modal="true" aria-label="宇樂小錢包"><div id="walletwrap">
+<h2 style="margin:4px 0">👛 宇樂小錢包</h2><div class="sub" style="color:#5b7a8c">慢慢存，喜歡的東西先放願望清單，睡一覺再決定</div>
+<div id="walletbody"></div>
+<button class="wbtn g" id="wsay" style="width:100%;margin-top:10px">🔊 唸給宇樂聽</button>
+<button id="wparentbtn">👨‍👩‍👦 爸爸媽媽管理（發零用錢・買東西扣款）</button>
+<button id="walletx">先休息，離開小錢包</button></div></div>
 <div class="sheetov" id="ctxsheet" role="dialog" aria-modal="true" aria-label="選擇發生情境"><div class="sheet"><button class="sheetx" id="ctxx" aria-label="關閉情境選擇">✕</button><h3>🕐 這是什麼時候發生的？</h3><div class="chips" id="ctxchips"></div><button class="btn g" id="ctxskip" style="min-height:52px">跳過，不記錄情境</button></div></div>
 <div class="sheetov" id="usersheet" role="dialog" aria-modal="true" aria-label="使用者設定"><div class="sheet"><button class="sheetx" id="userx" aria-label="關閉使用者設定">✕</button><h3 id="usertitle">⚙️ 設定</h3>
 <div class="uopt"><span class="ulab">🎥 鏡頭</span><button id="camv" aria-label="切換鏡頭遠近">🎥 遠景</button></div>
@@ -1460,7 +1537,7 @@ const FIREBASE_CONFIG={
   measurementId: "G-34FWFJ214Z"
 };
 const UID=["dad","mom","songen","nemo","principal","xiaotian"];
-const DEF={km:0,good:[{e:"🧦",n:"襪子帶回家",k:20},{e:"🧸",n:"玩具自己收好",k:20},{e:"🤝",n:"不碰撞同學",k:30},{e:"🙏",n:"好好說對不起",k:30},{e:"💪",n:"主動幫忙",k:30}],bad:[{e:"💥",n:"碰撞/推同學",k:30},{e:"🧺",n:"丟玩具不收",k:20},{e:"😤",n:"大吵不聽勸",k:20}],rw:["挑一台玩具車","看飛機起降","吃一頓喜歡的餐","畫一架自己的飛機","搭一次高鐵","日本機票!"],tickets:[],gd:{d:"",n:0},log:[]};
+const DEF={km:0,good:[{e:"🧦",n:"襪子帶回家",k:20},{e:"🧸",n:"玩具自己收好",k:20},{e:"🤝",n:"不碰撞同學",k:30},{e:"🙏",n:"好好說對不起",k:30},{e:"💪",n:"主動幫忙",k:30}],bad:[{e:"💥",n:"碰撞/推同學",k:30},{e:"🧺",n:"丟玩具不收",k:20},{e:"😤",n:"大吵不聽勸",k:20}],rw:["挑一台玩具車","看飛機起降","吃一頓喜歡的餐","畫一架自己的飛機","搭一次高鐵","日本機票!"],tickets:[],gd:{d:"",n:0},log:[],wallet:null};
 let S=JSON.parse(JSON.stringify(DEF));
 const cfgOK=!String(FIREBASE_CONFIG.apiKey).startsWith("貼上");
 let app,auth,db;if(cfgOK){app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);db=getFirestore(app)}
@@ -1775,7 +1852,8 @@ function start(){if(unsubs.length)return;const er=e=>{$("net").textContent="連�
   if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")cfg();render()},er));
  unsubs.push(onSnapshot(doc(db,"settings","trip"),s=>{S.trip=s.exists()?s.data():null;render()},er));
  unsubs.push(onSnapshot(doc(db,"settings","checklist"),s=>{const d=s.exists()?s.data():null;S.chk=(d&&Array.isArray(d.items)&&d.items.length)?d.items:null;render()},er));
- unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.log=s.docs.map(x=>x.data());logsReady=true;render()},er))}
+ unsubs.push(onSnapshot(doc(db,"settings","wallet"),s=>{S.wallet=s.exists()?s.data():null;walletUI()},er));
+  unsubs.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(300)),s=>{S.log=s.docs.map(x=>x.data());logsReady=true;render()},er))}
 function stop(){unsubs.forEach(f=>f());unsubs=[];firstSnap=true;stateReady=false;logsReady=false}
 function bootDone(){window.__bootDone=true;document.documentElement.classList.remove("booting");const b=$("bootsplash");if(b){b.classList.add("bp-hide");setTimeout(()=>b.remove(),400)}}
 if(cfgOK){$("login").style.display="flex";
@@ -4331,7 +4409,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v94",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v96",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -4491,7 +4569,7 @@ function render(){
  $("bd").innerHTML=S.bad.map((g,i)=>'<button class="gb r" data-b="'+i+'"><b>'+esc(g.e)+"</b>"+esc(g.n)+" −"+g.k+"</button>").join("");
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>v42Good(S.good[+b.dataset.g],b,false,"routine"));
  document.querySelectorAll("[data-hard]").forEach(b=>b.onclick=()=>v42Good(V65_HARD[+b.dataset.hard],b,false,"hard"));
- try{v67UI()}catch(e){}try{hlUI()}catch(e){}
+ try{v67UI()}catch(e){}try{hlUI()}catch(e){}try{walletUI()}catch(e){}
  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>deduct(S.bad[+b.dataset.b],b));
  const snaps=S.log.filter(l=>l.type==="settings"&&l.snap).slice(0,3);
  if($("setbak")){
@@ -5647,7 +5725,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v94・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v96・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -7736,14 +7814,16 @@ addEventListener("resize",()=>{if(CP.open)cpResize()});
   +card("dockcalm",vcIcon("calm"),"冷靜模式","生氣先來這","feat-calm")
   +card("dockfc",'<span style="font-size:64px">🎯</span>',"專注任務","一次一件事","feat-focus")
   +card("dockhl",'<span class="hl-star">✨</span>',"我的亮點","老師看到的美好時刻","feat-highlight")
+  +card("dockwallet",'<span style="font-size:64px">👛</span>',"宇樂小錢包","慢慢存錢","feat-wallet")
   +card("dockop",'<img src="'+REAL_IMG.op+'" alt="">',"柯博文","變形夥伴","feat-op")
   +card("dockdragon",'<img src="'+REAL_IMG.dragon+'" alt="">',"馴龍學院","餵沒牙","feat-dragon")
   +card("dockcar",'<img src="'+REAL_IMG.roadster+'" alt="">',"跑車學院","停看翻","feat-car")
-  +'</div><div id="featdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  +'</div><div id="featdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
  if(route.nextSibling)p1.insertBefore(dock,route.nextSibling);else p1.appendChild(dock);
  $("dockcalm").onclick=()=>openCalm();
  if($("dockfc"))$("dockfc").onclick=()=>{if(window.fcOpen)window.fcOpen()};
  if($("dockhl"))$("dockhl").onclick=()=>hlOpen();try{hlUI()}catch(e){}
+  if($("dockwallet"))$("dockwallet").onclick=()=>walletOpen();try{walletUI()}catch(e){}
  $("dockvc").onclick=()=>vcOpen();
  $("dockcp").onclick=()=>cpOpen();
  $("dockop").onclick=()=>{setSub("today");setTimeout(()=>{const e=$("opcard");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},80)};
@@ -7943,8 +8023,176 @@ if($("hlvoice"))$("hlvoice").onclick=()=>{
 };
 try{hlUI()}catch(e){}
 
+
+/* ===== v95/v96 宇樂小錢包：金錢教育，獨立於哩程（好行為不賺錢、碰撞不罰錢，額外收入只限家事）
+   資料存 Firestore settings/wallet（比照 settings/trip、settings/checklist 同步），不動 state/main 與 logs。
+   匯率：開啟時抓當日公開匯率，失敗用上次匯率並標日期；家長手動匯率為備用覆寫；抓取失敗不擋開啟/扣款。 */
+const WJARS={save:["🏦","存起來"],spend:["🛍️","花掉"],share:["💝","分享"]};
+let wPhoto="",wBusy=false,wRateFetch={rate:0,date:""};
+try{const c=JSON.parse(localStorage.getItem("yule_wallet_rate")||"{}");if(c.rate>0)wRateFetch=c}catch(e){}
+function wNorm(w){w=(w&&typeof w==="object")?w:{};
+ const num=(v,d)=>{v=+v;return isFinite(v)?v:d};
+ return {weekly:Math.max(0,Math.round(num(w.weekly,50))),rateManual:Math.max(0,num(w.rateManual,0)),
+  rateCache:(w.rateCache&&+w.rateCache.rate>0)?{rate:+w.rateCache.rate,date:String(w.rateCache.date||"")}:{rate:0,date:""},
+  jars:{save:Math.round(num(w.jars&&w.jars.save,0)),spend:Math.round(num(w.jars&&w.jars.spend,0)),share:Math.round(num(w.jars&&w.jars.share,0))},
+  goal:{name:String((w.goal&&w.goal.name)||"日本玩具").slice(0,40),amount:Math.max(0,Math.round(num(w.goal&&w.goal.amount,500)))},
+  wishes:Array.isArray(w.wishes)?w.wishes.slice(0,30):[],tx:Array.isArray(w.tx)?w.tx.slice(0,200):[],
+  lastAllowance:String(w.lastAllowance||"")}}
+function wData(){return wNorm(S.wallet)}
+function wRate(){const w=wData();if(w.rateManual>0)return{rate:w.rateManual,date:"家長手動設定"};
+ if(wRateFetch.rate>0)return wRateFetch;if(w.rateCache.rate>0)return w.rateCache;return{rate:5,date:"預設"}}
+function wYen(n){return "約¥"+Math.round(n*wRate().rate).toLocaleString()}
+function wMoney(n){return "NT$"+(+n).toLocaleString()+"（"+wYen(n)+"）"}
+function wTotal(w){return w.jars.save+w.jars.spend+w.jars.share}
+function wIsParent(){return user===0||user===1}
+async function wFetchRate(){ /* 背景抓當日匯率，失敗靜默用上次，不擋任何操作 */
+ const urls=[["https://open.er-api.com/v6/latest/TWD",d=>d&&d.rates&&d.rates.JPY],
+             ["https://api.frankfurter.app/latest?from=TWD&to=JPY",d=>d&&d.rates&&d.rates.JPY]];
+ for(const [url,get] of urls){try{
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);
+  const r=await fetch(url,{signal:ctl.signal});clearTimeout(tm);if(!r.ok)continue;
+  const rate=+get(await r.json());if(!(rate>0))continue;
+  wRateFetch={rate:Math.round(rate*100)/100,date:today()};
+  try{localStorage.setItem("yule_wallet_rate",JSON.stringify(wRateFetch))}catch(e){}
+  walletUI();return}catch(e){}}
+}
+async function wSave(mutator,okTitle,okBody){
+ if(wBusy){pop("⏳","等一下","上一筆還在存，馬上就好。");return false}
+ if(!wIsParent()){pop("👨‍👩‍👦","爸爸媽媽操作","小錢包的發錢和扣款，請爸爸媽媽登入後操作。宇樂可以看餘額和願望清單。");return false}
+ wBusy=true;
+ try{
+  let result;
+  if(db){result=await runTransaction(db,async t=>{const ref=doc(db,"settings","wallet"),s=await t.get(ref);
+    const w=wNorm(s.exists()?s.data():null);const r=mutator(w);if(r&&r.error)return r;
+    w.tx=w.tx.slice(0,200);t.set(ref,Object.assign({},w,{by:uName(),ts:Date.now()}));return{w}})}
+  else{const w=wData();const r=mutator(w);if(r&&r.error)result=r;else{S.wallet=w;result={w}}}
+  if(result&&result.error){pop("👛","先等一下",result.error);return false}
+  if(result&&result.w)S.wallet=result.w;
+  walletUI();if(okTitle)pop("👛",okTitle,(typeof okBody==="function"?okBody():okBody)||"");return true;
+ }catch(e){pop("⚠️","沒有存成功","網路可能不穩，錢沒有被扣掉，請再按一次。");return false}
+ finally{wBusy=false}
+}
+function wTx(w,type,amount,jar,note){w.tx.unshift({ts:Date.now(),d:today(),type,amount,jar,note:String(note||"").slice(0,60),by:uName()})}
+function wTxRows(w,limit){return w.tx.slice(0,limit).map(t=>'<div class="wtx"><span>'+esc((t.d||"").slice(5))+" "+esc(t.note||t.type)+'<br><small class="wnote">'+esc((WJARS[t.jar]||["",""])[1])+"</small></span><span class=\""+(t.amount>=0?"wplus":"wminus")+'">'+(t.amount>=0?"+":"−")+"NT$"+Math.abs(t.amount).toLocaleString()+"<br><small>"+wYen(Math.abs(t.amount))+"</small></span></div>").join("")||'<div class="wnote">還沒有紀錄。發第一次零用錢，就會出現在這裡。</div>'}
+function wWishRows(w,admin){return w.wishes.map(x=>{
+ const can=wTotal(w)>=x.price,todayWish=x.d===today();
+ const state=x.bought?"🎉 已買到":(todayWish?"🌙 先睡一覺，明天再決定":(can?"✅ 存夠了，可以和爸爸媽媽討論":"還差 "+wMoney(x.price-wTotal(w))));
+ return '<div class="wwish">'+(x.photo?'<img src="'+x.photo+'" alt="">':'<span class="ph">⭐</span>')
+  +'<div style="flex:1"><b>'+esc(x.name)+'</b><div>'+wMoney(x.price)+'</div><small class="wnote">'+state+"</small>"
+  +(admin&&!x.bought?'<div class="wrow"><select data-wjar="'+x.id+'" aria-label="從哪個罐子扣"><option value="spend">🛍️ 花掉罐</option><option value="save">🏦 存起來罐</option><option value="share">💝 分享罐</option></select><button class="wbtn" data-wbuy="'+x.id+'">買了，扣款</button></div>':"")
+  +(admin?'<div class="wrow"><button class="wbtn g" data-wedit="'+x.id+'">✏️ 改名稱/價格</button><button class="wbtn g" data-wdel="'+x.id+'">🗑️ 刪除願望</button></div>':"")
+  +"</div></div>"}).join("")||'<div class="wnote">願望清單是空的。看到喜歡的東西，先拍照放進來，睡一覺再決定要不要買。</div>'}
+function walletUI(){const w=wData(),r=wRate(),tot=wTotal(w);
+ const sub=$("dockwalletsub");if(sub)sub.textContent="有 NT$"+tot.toLocaleString()+"・"+wYen(tot);
+ const pill=$("walletpillsub");if(pill)pill.textContent="有 NT$"+tot.toLocaleString()+"・"+wYen(tot)+"・點我打開";
+ const jump=$("wadminjumpsub");if(jump)jump.textContent="餘額 NT$"+tot.toLocaleString()+"・"+wYen(tot)+"・發零用錢・買東西扣款";
+ const rateTxt=w.rateManual>0?("匯率：家長手動設定 1 台幣 ≈ "+r.rate+" 日圓")
+  :("今日匯率 1 台幣 ≈ "+r.rate+" 日圓（"+(r.date||"預設")+"）");
+ const ri=$("wrateinfo");if(ri)ri.textContent=rateTxt+"。日幣只是大概，買東西時再看店裡價格。";
+ const sum=$("wadminsum");if(sum)sum.innerHTML="餘額 "+wMoney(tot)+"｜🏦存 NT$"+w.jars.save.toLocaleString()+"・🛍️花 NT$"+w.jars.spend.toLocaleString()+"・💝分享 NT$"+w.jars.share.toLocaleString();
+ const wk=$("wweekly");if(wk&&document.activeElement!==wk)wk.value=w.weekly;
+ const rm=$("wratemanual");if(rm&&document.activeElement!==rm)rm.value=w.rateManual>0?w.rateManual:"";
+ const gn=$("wgoalname");if(gn&&document.activeElement!==gn)gn.value=w.goal.name;
+ const ga=$("wgoalamt");if(ga&&document.activeElement!==ga)ga.value=w.goal.amount||"";
+ const aw=$("wadminwishes");if(aw){aw.innerHTML=wWishRows(w,true);wBindWishBtns(aw)}
+ const at=$("wadmintx");if(at)at.innerHTML=wTxRows(w,10);
+ const body=$("walletbody");if(body){const pct=w.goal.amount>0?Math.min(100,Math.round(w.jars.save/w.goal.amount*100)):0;
+  body.innerHTML='<div class="wbal"><div>宇樂現在有</div><b>NT$'+tot.toLocaleString()+'</b><div>'+wYen(tot)+'</div><small class="wnote">'+esc(rateTxt)+"</small></div>"
+  +'<div class="wjars">'+Object.keys(WJARS).map(k=>'<div class="wjar"><span class="e">'+WJARS[k][0]+"</span>"+WJARS[k][1]+"<b>NT$"+w.jars[k].toLocaleString()+"</b><small>"+wYen(w.jars[k])+"</small></div>").join("")+"</div>"
+  +'<div class="wgoal"><b>🎯 存錢目標：'+esc(w.goal.name)+"</b><div>要存 "+wMoney(w.goal.amount)+"，存起來罐已經有 NT$"+w.jars.save.toLocaleString()+"（"+wYen(w.jars.save)+"）</div>"
+  +'<div class="wbar"><i style="width:'+pct+'%"></i></div><small class="wnote">'+(w.jars.save>=w.goal.amount?"🎉 存夠了！可以和爸爸媽媽討論什麼時候買。":"還差 "+wMoney(w.goal.amount-w.jars.save)+"，慢慢存就好。")+"</small></div>"
+  +"<h3>⭐ 我的願望清單</h3>"+wWishRows(w,false)
+  +"<h3>🧾 最近的錢包紀錄</h3>"+wTxRows(w,10)}
+}
+function wBindWishBtns(root){if(!root)return;
+ root.querySelectorAll("[data-wbuy]").forEach(b=>b.onclick=async()=>{const id=b.dataset.wbuy;
+  const sel=root.querySelector('[data-wjar="'+id+'"]'),jar=sel?sel.value:"spend";
+  const x=wData().wishes.find(v=>v.id===id);if(!x){pop("👛","找不到這個願望","可能已經買了或刪除了。");walletUI();return}
+  if(!confirm("買「"+x.name+"」"+wMoney(x.price)+"，從"+WJARS[jar][1]+"罐扣款嗎？"))return;
+  await wSave(w=>{const y=w.wishes.find(v=>v.id===id);if(!y)return{error:"找不到這個願望，可能已經買了。"};
+   if(w.jars[jar]<y.price)return{error:WJARS[jar][1]+"罐只有 NT$"+w.jars[jar].toLocaleString()+"，還不夠買「"+y.name+"」。可以先搬錢，或再存幾週。"};
+   w.jars[jar]-=y.price;y.bought=today();wTx(w,"wish",-y.price,jar,"買了願望："+y.name);return true},
+   "買到了！",()=>"「"+x.name+"」已扣款，餘額 "+wMoney(wTotal(wData()))+"。")});
+ root.querySelectorAll("[data-wdel]").forEach(b=>b.onclick=async()=>{const id=b.dataset.wdel;
+  const x=wData().wishes.find(v=>v.id===id);if(!x)return;
+  if(!confirm("刪除願望「"+x.name+"」嗎？錢不會被扣掉。"))return;
+  await wSave(w=>{w.wishes=w.wishes.filter(v=>v.id!==id);return true},"願望刪除了","錢包餘額沒有變。")});
+ root.querySelectorAll("[data-wedit]").forEach(b=>b.onclick=async()=>{const id=b.dataset.wedit;
+  const x=wData().wishes.find(v=>v.id===id);if(!x)return;
+  const name=prompt("願望名稱",x.name);if(name===null)return;
+  const price=parseInt(prompt("價格（台幣）",x.price),10);
+  if(!name.trim()||!(price>0)){pop("👛","先等一下","名稱和價格都要填，價格要大於 0。");return}
+  await wSave(w=>{const y=w.wishes.find(v=>v.id===id);if(!y)return{error:"找不到這個願望。"};
+   y.name=name.trim().slice(0,40);y.price=price;return true},"願望改好了",name.trim()+"："+wMoney(price))});
+}
+function walletOpen(){walletUI();const ov=$("walletov");if(ov)ov.classList.add("on");
+ try{v39FabUI()}catch(e){} wFetchRate();
+ if(typeof speak==="function")speak("宇樂小錢包。你現在有 "+wTotal(wData())+" 元，慢慢存，喜歡的東西先放願望清單，睡一覺再決定。")}
+function walletClose(){const ov=$("walletov");if(ov)ov.classList.remove("on");stopSpeak();try{v39FabUI()}catch(e){}}
+if($("walletx"))$("walletx").onclick=walletClose;
+if($("wopenadmin"))$("wopenadmin").onclick=walletOpen;
+if($("walletpill"))$("walletpill").onclick=walletOpen;
+/* v96：直達管理頁小錢包區（家長才可操作，老師點了提示；不改錢包資料） */
+function wGoAdmin(){if(!wIsParent()){pop("👨‍👩‍👦","爸爸媽媽操作","小錢包的發錢和扣款，請爸爸媽媽登入後操作。宇樂可以看餘額和願望清單。");return}
+ walletClose();setTab(5);
+ setTimeout(()=>{const c=$("walletcard");if(!c)return;c.scrollIntoView({behavior:"smooth",block:"start"});
+  c.classList.remove("wflash");void c.offsetWidth;c.classList.add("wflash");
+  setTimeout(()=>c.classList.remove("wflash"),2200)},90)}
+if($("wparentbtn"))$("wparentbtn").onclick=wGoAdmin;
+if($("wadminjump"))$("wadminjump").onclick=wGoAdmin;
+if($("wsay"))$("wsay").onclick=()=>{const w=wData();speak("宇樂現在有 "+wTotal(w)+" 元，約 "+Math.round(wTotal(w)*wRate().rate)+" 日圓。存錢目標是"+w.goal.name+"，要存 "+w.goal.amount+" 元，已經存了 "+w.jars.save+" 元。",true)};
+if($("wallow"))$("wallow").onclick=async()=>{const w=wData(),amt=w.weekly;
+ const save=Math.round(amt*0.6),share=Math.round(amt*0.1),spend=amt-save-share;
+ if(w.lastAllowance&&((Date.parse(today())-Date.parse(w.lastAllowance))/864e5)<6
+   &&!confirm("上次發零用錢是 "+w.lastAllowance+"，還不到一週。確定再發 "+amt+" 元嗎？"))return;
+ await wSave(x=>{x.jars.save+=save;x.jars.spend+=spend;x.jars.share+=share;x.lastAllowance=today();
+  if(wRateFetch.rate>0)x.rateCache=wRateFetch;
+  wTx(x,"allowance",amt,"save","這週零用錢（存"+save+"・花"+spend+"・分享"+share+"）");return true},
+  "零用錢發好了",()=>"這週 "+wMoney(amt)+"：存起來 "+save+"、花掉 "+spend+"、分享 "+share+"。餘額 "+wMoney(wTotal(wData()))+"。")};
+if($("wsetbasic"))$("wsetbasic").onclick=async()=>{const wk=parseInt($("wweekly").value,10);
+ const rm=parseFloat($("wratemanual").value);
+ if(!(wk>=0)){pop("👛","先等一下","每週金額請填 0 或更大的數字。");return}
+ await wSave(w=>{w.weekly=wk;w.rateManual=(rm>0)?rm:0;return true},"設定存好了",
+  "每週零用錢 NT$"+wk+"；"+(rm>0?("匯率手動覆寫 1 台幣 ≈ "+rm+" 日圓。"):"匯率用當天自動抓的。"))};
+if($("wchorebtn"))$("wchorebtn").onclick=async()=>{const amt=parseInt($("wchoreamt").value,10),note=$("wchorenote").value.trim(),jar=$("wchorejar").value;
+ if(!(amt>0)||!note){pop("👛","先等一下","家事收入要填金額，也要寫做了什麼家事。");return}
+ if(await wSave(w=>{w.jars[jar]+=amt;wTx(w,"chore",amt,jar,"家事幫忙："+note);return true},
+  "家事收入加好了",note+"：+"+wMoney(amt)+"，放進"+WJARS[jar][1]+"罐。")){$("wchoreamt").value="";$("wchorenote").value=""}};
+if($("wbuybtn"))$("wbuybtn").onclick=async()=>{const amt=parseInt($("wbuyamt").value,10),note=$("wbuynote").value.trim(),jar=$("wbuyjar").value;
+ if(!(amt>0)||!note){pop("👛","先等一下","扣款要填金額，也要寫買了什麼。");return}
+ if(!confirm("買「"+note+"」"+wMoney(amt)+"，從"+WJARS[jar][1]+"罐扣款嗎？"))return;
+ if(await wSave(w=>{if(w.jars[jar]<amt)return{error:WJARS[jar][1]+"罐只有 NT$"+w.jars[jar].toLocaleString()+"，還不夠。可以先搬錢，或再存幾週。"};
+  w.jars[jar]-=amt;wTx(w,"buy",-amt,jar,"買了："+note);return true},
+  "扣款好了",()=>"「"+note+"」−"+wMoney(amt)+"，餘額 "+wMoney(wTotal(wData()))+"。")){$("wbuyamt").value="";$("wbuynote").value=""}};
+if($("wmovebtn"))$("wmovebtn").onclick=async()=>{const amt=parseInt($("wmoveamt").value,10),from=$("wfrom").value,to=$("wto").value;
+ if(!(amt>0)||from===to){pop("👛","先等一下","請選兩個不同的罐子，金額要大於 0。");return}
+ await wSave(w=>{if(w.jars[from]<amt)return{error:WJARS[from][1]+"罐只有 NT$"+w.jars[from].toLocaleString()+"，搬不了這麼多。"};
+  w.jars[from]-=amt;w.jars[to]+=amt;wTx(w,"move",0,to,"搬錢："+WJARS[from][1]+" → "+WJARS[to][1]+" NT$"+amt);return true},
+  "搬好了",WJARS[from][1]+"罐搬 "+wMoney(amt)+" 到"+WJARS[to][1]+"罐。")};
+if($("wgoalbtn"))$("wgoalbtn").onclick=async()=>{const name=$("wgoalname").value.trim(),amt=parseInt($("wgoalamt").value,10);
+ if(!name||!(amt>0)){pop("👛","先等一下","目標名稱和金額都要填，金額要大於 0。");return}
+ await wSave(w=>{w.goal={name:name.slice(0,40),amount:amt};return true},"目標設好了","存錢目標："+name+"，要存 "+wMoney(amt)+"。")};
+if($("wwishphoto"))$("wwishphoto").onchange=e=>{const f=e.target.files&&e.target.files[0];wPhoto="";
+ if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{try{const sc=Math.min(1,480/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);wPhoto=c.toDataURL("image/jpeg",0.72);
+  if(wPhoto.length>180000)wPhoto=c.toDataURL("image/jpeg",0.5);
+  $("wphotonote").textContent="照片準備好了，加入願望清單就會一起存。"}catch(err){$("wphotonote").textContent="照片讀不到，沒關係，先用名稱和價格加入。"}
+  URL.revokeObjectURL(url)};
+ img.onerror=()=>{$("wphotonote").textContent="照片讀不到，沒關係，先用名稱和價格加入。";URL.revokeObjectURL(url)};
+ img.src=url};
+if($("wwishbtn"))$("wwishbtn").onclick=async()=>{const name=$("wwishname").value.trim(),price=parseInt($("wwishprice").value,10);
+ if(!name||!(price>0)){pop("👛","先等一下","願望名稱和價格都要填，價格要大於 0。");return}
+ const photo=wPhoto;
+ if(await wSave(w=>{if(w.wishes.length>=30)return{error:"願望清單滿了，先買或刪掉一些再加。"};
+  w.wishes.unshift({id:"w"+Date.now(),name:name.slice(0,40),price,photo:photo||"",d:today(),bought:""});return true},
+  "放進願望清單了","「"+name+"」"+wMoney(price)+"。先睡一覺，明天再決定要不要買。"))
+  {$("wwishname").value="";$("wwishprice").value="";$("wwishphoto").value="";wPhoto="";$("wphotonote").textContent=""}};
+try{walletUI()}catch(e){}
+
 /* v90: 橋接給附加 script（module 內函式外面拿不到；附加 script 先跑、點擊時才取用） */
-window.__yule={txn,change,today,esc,pop,speak,stopSpeak,beep,chime,v42NeedLogin,v67Live,vcStarsAdd,vcStarsGet,vcPlayScene,vcSay,vcCardUI,vcHome,get S(){return S}};
+window.__yule={txn,change,today,esc,pop,speak,stopSpeak,beep,chime,v42NeedLogin,v67Live,vcStarsAdd,vcStarsGet,vcPlayScene,vcSay,vcCardUI,vcHome,walletOpen,walletClose,walletUI,get S(){return S}};
 cfg();render();setTimeout(resize,120);
 </script>
 <script>
