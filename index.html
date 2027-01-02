@@ -973,7 +973,7 @@ img,svg,canvas,video{max-width:100%}
 .stat-box,.st{padding-left:8px;padding-right:8px}
 @media(min-width:900px){.feat-body{padding:14px 20px 18px}.feat-img{padding:12px 20px 4px}}
 </style>
-<style>/* v95/v96 宇樂小錢包（v96：首頁膠囊入口＋管理快捷＋家長管理按鈕） */
+<style>/* v95-v99 宇樂小錢包（v99：台幣/日幣一鍵切換＋擬真日幣圖示） */
 .feat-wallet .feat-img{background:linear-gradient(180deg,#fff7d6,#ffe9ec)}
 #walletov{position:fixed;inset:0;z-index:61;display:none;overflow-y:auto;background:linear-gradient(180deg,#fff8e6,#eaf6fb);color:#274b63;padding:18px 14px calc(110px + env(safe-area-inset-bottom))}
 #walletov.on{display:block}
@@ -1020,6 +1020,37 @@ img,svg,canvas,video{max-width:100%}
 #wparentbtn:active{transform:scale(.98)}
 @keyframes wflash{0%,100%{box-shadow:0 0 0 0 rgba(255,183,3,0)}30%{box-shadow:0 0 0 5px rgba(255,183,3,.75)}}
 #walletcard.wflash{animation:wflash 1s ease-in-out 2}
+/* v98 擬真台幣圖示：風格化 SVG 繪製（新台幣圖像受中央銀行著作權保護、無自由授權原圖，故不使用官方掃描圖） */
+.wbreak{margin:10px auto 4px;max-width:480px;text-align:left}
+.wbrow{display:flex;align-items:center;gap:10px;padding:5px 2px;border-top:1px dashed #f0dcb0}
+.wbrow:first-child{border-top:0}
+.wicons{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0;align-items:center}
+.wmoney{font-style:normal;display:inline-flex;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(90,70,20,.35))}
+.wmoney svg{width:100%;height:100%;display:block}
+.wmoney.bill{width:82px;height:46px}
+.wmoney.coin{border-radius:50%}
+.wmoney.coin.d50{width:44px;height:44px}
+.wmoney.coin.d10{width:42px;height:42px}
+.wmoney.coin.d5{width:40px;height:40px}
+.wmoney.coin.d1{width:38px;height:38px}
+.wblabel{flex:0 0 auto;font-weight:800;color:#7a5a12;font-size:15px;white-space:nowrap}
+.wbreak.wempty{text-align:center;color:#8a6d1f;font-weight:700;padding:6px 0}
+.wjar .wbreak{margin:8px 0 2px}
+.wjar .wbrow{flex-direction:column;gap:4px;padding:6px 0}
+.wjar .wicons{justify-content:center;flex:none}
+.wjar .wmoney.bill{width:60px;height:34px}
+.wjar .wmoney.coin.d50{width:36px;height:36px}.wjar .wmoney.coin.d10{width:34px;height:34px}
+.wjar .wmoney.coin.d5{width:33px;height:33px}.wjar .wmoney.coin.d1{width:32px;height:32px}
+.wjar .wblabel{font-size:13px}
+.wbreakline{display:block;color:#8a6d1f;font-weight:700;font-size:13px;line-height:1.6;margin-top:2px}
+.wtx .wbreakline{text-align:right}
+/* v99 台幣/日幣一鍵切換 */
+.wcurtoggle{display:flex;gap:8px;margin:12px 0 4px;background:#fff;border:2px solid #ffe1a8;border-radius:999px;padding:6px;box-shadow:0 4px 12px rgba(90,140,170,.12)}
+.wcurtoggle button{flex:1;min-height:54px;border:0;border-radius:999px;background:transparent;color:#5b7a8c;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;padding:8px}
+.wcurtoggle button.on{background:linear-gradient(120deg,#ffb703,#ffcf56);color:#5c3d00;box-shadow:0 4px 10px rgba(255,183,3,.45)}
+.wmoney.coin.d500{width:46px;height:46px}
+.wmoney.coin.d100{width:44px;height:44px}
+.wjar .wmoney.coin.d500{width:37px;height:37px}.wjar .wmoney.coin.d100{width:36px;height:36px}
 </style>
 </head>
 <body>
@@ -1315,7 +1346,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
      <button class="btn g" id="csvbtn">📥 匯出完整紀錄 CSV（Excel 可開）</button>
       <button class="btn g" id="wkcopy" style="margin-top:6px">📋 複製週報文字（給治療師／老師）</button>
       <button class="btn g adminonly" id="bakbtn" style="margin-top:6px">💾 備份全部資料（JSON）</button>
-      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v96</div>
+      <div class="sub" style="text-align:center;margin-top:8px">宇樂飛行 v99</div>
     </div>
     <div class="card" id="hlweekcard"><b>✨ 本週亮點</b><div id="hlweek"></div><button class="btn g" id="hlopenrec" style="margin-top:6px;min-height:52px">📖 打開亮點故事書</button></div>
     <div class="card" id="trendcard"></div>
@@ -1457,6 +1488,7 @@ setTimeout(function(){if(window.__bootDone)return;var m=document.getElementById(
 <div id="hlbook"></div><button id="hlx">先休息，離開亮點故事書</button></div></div>
 <div id="walletov" role="dialog" aria-modal="true" aria-label="宇樂小錢包"><div id="walletwrap">
 <h2 style="margin:4px 0">👛 宇樂小錢包</h2><div class="sub" style="color:#5b7a8c">慢慢存，喜歡的東西先放願望清單，睡一覺再決定</div>
+<div class="wcurtoggle" role="group" aria-label="切換台幣或日幣顯示"><button id="wcurtwd" aria-pressed="true">🇹🇼 台幣 NT$</button><button id="wcurjpy" aria-pressed="false">🇯🇵 日幣 ¥</button></div>
 <div id="walletbody"></div>
 <button class="wbtn g" id="wsay" style="width:100%;margin-top:10px">🔊 唸給宇樂聽</button>
 <button id="wparentbtn">👨‍👩‍👦 爸爸媽媽管理（發零用錢・買東西扣款）</button>
@@ -4409,7 +4441,7 @@ function renderWeeklyReport(){
  $("wrep").innerHTML=html;
 }
 $("bakbtn").onclick=()=>{
- const data={app:"宇樂飛行",version:"v96",exportedAt:new Date().toISOString(),state:S};
+ const data={app:"宇樂飛行",version:"v99",exportedAt:new Date().toISOString(),state:S};
  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="宇樂飛行備份_"+today()+".json";a.click();
@@ -5725,7 +5757,7 @@ function powerStep(){
  santaConvoy.scale.setScalar(.82);santaConvoy.visible=xmasOn&&!lowPower;
 }
 function sysUpdate(){
- $("sysver").textContent="宇樂飛行 v96・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
+ $("sysver").textContent="宇樂飛行 v99・"+(lowPower?"省電模式開啟中（隱藏夜煞、跑車、雲朵、聖誕老人、柯博文與鋼鐵人伴飛）":"一般模式");
  $("lowbtn").textContent=lowPower?"🔋 省電模式：開（點一下關閉）":"🔋 省電模式：關（點一下開啟，舊手機比較順）";
  const er=S.log.filter(l=>l.type==="error").slice(0,5);
  $("syserr").innerHTML=er.length?er.map(l=>esc((l.d||"").slice(5))+" "+esc(l.u||"")+" "+esc(l.t||"")).join("<br>"):"目前沒有錯誤 ✅";
@@ -8024,7 +8056,7 @@ if($("hlvoice"))$("hlvoice").onclick=()=>{
 try{hlUI()}catch(e){}
 
 
-/* ===== v95/v96 宇樂小錢包：金錢教育，獨立於哩程（好行為不賺錢、碰撞不罰錢，額外收入只限家事）
+/* ===== v95-v99 宇樂小錢包：金錢教育，獨立於哩程（好行為不賺錢、碰撞不罰錢，額外收入只限家事）
    資料存 Firestore settings/wallet（比照 settings/trip、settings/checklist 同步），不動 state/main 與 logs。
    匯率：開啟時抓當日公開匯率，失敗用上次匯率並標日期；家長手動匯率為備用覆寫；抓取失敗不擋開啟/扣款。 */
 const WJARS={save:["🏦","存起來"],spend:["🛍️","花掉"],share:["💝","分享"]};
@@ -8041,9 +8073,66 @@ function wNorm(w){w=(w&&typeof w==="object")?w:{};
 function wData(){return wNorm(S.wallet)}
 function wRate(){const w=wData();if(w.rateManual>0)return{rate:w.rateManual,date:"家長手動設定"};
  if(wRateFetch.rate>0)return wRateFetch;if(w.rateCache.rate>0)return w.rateCache;return{rate:5,date:"預設"}}
-function wYen(n){return "約¥"+Math.round(n*wRate().rate).toLocaleString()}
-function wMoney(n){return "NT$"+(+n).toLocaleString()+"（"+wYen(n)+"）"}
+/* v99 顯示模式：台幣/日幣一鍵切換（記住選擇；只換顯示，帳戶仍以台幣記帳、扣款邏輯不變） */
+let wCurMode="twd";try{if(localStorage.getItem("yule_wallet_cur")==="jpy")wCurMode="jpy"}catch(e){}
+function wIsJpy(){return wCurMode==="jpy"}
+function wYenAmt(n){return Math.round((+n||0)*wRate().rate)}
+function wYen(n){return "約¥"+wYenAmt(n).toLocaleString()}
+function wAmt(n){return wIsJpy()?wYen(n):"NT$"+(+n).toLocaleString()}
+function wAlt(n){return wIsJpy()?"台幣 NT$"+(+n).toLocaleString():wYen(n)}
+function wMoney(n){return wIsJpy()?wYen(n)+"（NT$"+(+n).toLocaleString()+"）":"NT$"+(+n).toLocaleString()+"（"+wYen(n)+"）"}
+function wSetCur(m){wCurMode=m==="jpy"?"jpy":"twd";try{localStorage.setItem("yule_wallet_cur",wCurMode)}catch(e){}walletUI()}
 function wTotal(w){return w.jars.save+w.jars.spend+w.jars.share}
+/* v97-v98 金額拆成鈔票硬幣：台灣面額貪婪拆法，如 5555=5張1000+1張500+1個50+1個5 */
+const WDENOMS_TWD=[{v:1000,unit:"張",kind:"bill"},{v:500,unit:"張",kind:"bill"},{v:100,unit:"張",kind:"bill"},{v:50,unit:"個",kind:"coin"},{v:10,unit:"個",kind:"coin"},{v:5,unit:"個",kind:"coin"},{v:1,unit:"個",kind:"coin"}];
+const WDENOMS_JPY=[{v:10000,unit:"張",kind:"bill"},{v:5000,unit:"張",kind:"bill"},{v:1000,unit:"張",kind:"bill"},{v:500,unit:"個",kind:"coin"},{v:100,unit:"個",kind:"coin"},{v:50,unit:"個",kind:"coin"},{v:10,unit:"個",kind:"coin"},{v:5,unit:"個",kind:"coin"},{v:1,unit:"個",kind:"coin"}];
+function wDispAmt(n){return wIsJpy()?wYenAmt(n):Math.max(0,Math.round(+n||0))}
+function wUnitWord(){return wIsJpy()?"円":"元"}
+function wBreak(n){let rem=Math.max(0,wDispAmt(n));const out=[],denoms=wIsJpy()?WDENOMS_JPY:WDENOMS_TWD;
+ for(const d of denoms){const c=Math.floor(rem/d.v);rem-=c*d.v;if(c>0)out.push({v:d.v,unit:d.unit,kind:d.kind,c,cur:wIsJpy()?"jpy":"twd"})}
+ return out}
+function wBreakText(n){const p=wBreak(n);return p.length?p.map(x=>x.c+x.unit+x.v+wUnitWord()).join("、"):"還沒有錢，是0"+wUnitWord()}
+function wBreakLine(n){const p=wBreak(n);return p.length?("🪙 "+p.map(x=>x.c+x.unit+x.v+wUnitWord()).join("＋")):"🪙 還沒有錢"}
+
+/* v98 擬真風格台幣 SVG：1000藍（四小朋友+玉山）/500棕（少棒）/100紅（孫中山肖像意象）/50金幣/10・5・1銀幣 */
+function wIconSVG(v,cur){
+ const T=(x,y,t,sz,fill,anchor)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="800" fill="'+fill+'" text-anchor="'+(anchor||"middle")+'" font-family="inherit">'+t+"</text>";
+ const bill=(bg,edge,inner)=>'<svg viewBox="0 0 120 68" aria-hidden="true"><rect x="1" y="1" width="118" height="66" rx="5" fill="'+bg+'" stroke="'+edge+'" stroke-width="2"/><rect x="6" y="6" width="108" height="56" rx="3" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/><circle cx="60" cy="34" r="26" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="7"/><circle cx="60" cy="34" r="17" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/>'+inner+"</svg>";
+ const coin=(face,rim,inner)=>'<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="'+face+'" stroke="'+rim+'" stroke-width="2.5"/><circle cx="36" cy="36" r="29" fill="none" stroke="'+rim+'" stroke-width="2" stroke-dasharray="2.5 2.2" opacity=".65"/><circle cx="36" cy="36" r="24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/><ellipse cx="25" cy="20" rx="15" ry="8" fill="rgba(255,255,255,.45)" transform="rotate(-25 25 20)"/>'+inner+"</svg>";
+ if(cur==="jpy"){ /* v99 擬真風格日幣 SVG：10000藍灰（福澤諭吉意象）/5000紫（樋口一葉意象）/1000藍（野口英世意象+富士山）/500雙色/100銀櫻花/50銀有孔/10銅/5金有孔/1銀小 */
+  if(v===10000){const bust='<ellipse cx="92" cy="34" rx="15" ry="21" fill="#e8ecf2" stroke="rgba(255,255,255,.8)"/><circle cx="92" cy="27" r="7.5" fill="#e8b48f"/><path d="M84 24 Q92 15 100 24 L100 28 Q92 21 84 28Z" fill="#3a3f4a"/><path d="M80 54 Q92 41 104 54Z" fill="#333a48"/><path d="M89 45 L92 52 L95 45" fill="#fff"/><path d="M30 46 Q20 30 34 18 Q30 32 40 36 Q28 38 30 46Z" fill="rgba(255,215,130,.85)"/><circle cx="42" cy="20" r="4" fill="rgba(255,215,130,.85)"/>';
+   return bill("#7d8aa0","#46536b",bust+T(24,20,"10000",14,"#fff")+T(30,60,"壱万円",11,"#eef2f8")+T(60,16,"日本銀行",9,"#eef2f8"))}
+  if(v===5000){const bust='<ellipse cx="92" cy="34" rx="15" ry="21" fill="#f3e8f7" stroke="rgba(255,255,255,.8)"/><circle cx="92" cy="27" r="7.5" fill="#f0c39c"/><path d="M83 30 Q82 16 92 15 Q102 16 101 30 Q98 21 92 21 Q86 21 83 30Z" fill="#3a2a3a"/><circle cx="92" cy="14" r="3.5" fill="#3a2a3a"/><path d="M80 54 Q92 42 104 54Z" fill="#6b4a7a"/><g fill="#c9a7e0"><ellipse cx="30" cy="26" rx="5" ry="10"/><ellipse cx="20" cy="34" rx="5" ry="10" transform="rotate(-40 20 34)"/><ellipse cx="40" cy="34" rx="5" ry="10" transform="rotate(40 40 34)"/></g><path d="M30 38 L30 56" stroke="#7a9a6a" stroke-width="2.5"/>';
+   return bill("#9b7bb8","#5f4378",bust+T(22,20,"5000",14,"#fff")+T(30,60,"伍千円",11,"#f6eefc")+T(58,16,"日本銀行",9,"#f6eefc"))}
+  if(v===1000){const bust='<ellipse cx="92" cy="34" rx="15" ry="21" fill="#e6f0f7" stroke="rgba(255,255,255,.8)"/><circle cx="92" cy="27" r="7.5" fill="#e8b48f"/><path d="M84 24 Q92 15 100 24 L100 28 Q92 21 84 28Z" fill="#2e2e2e"/><path d="M80 54 Q92 41 104 54Z" fill="#2f3e50"/><path d="M89 45 L92 52 L95 45" fill="#fff"/><polygon points="10,54 34,26 44,38 52,30 66,54" fill="#dceeff" opacity=".92"/><polygon points="28,34 34,26 40,34 34,31" fill="#fff"/>';
+   return bill("#6fa8c9","#38617f",bust+T(22,20,"1000",14,"#fff")+T(30,63,"壱千円",11,"#eef6fc")+T(58,16,"日本銀行",9,"#eef6fc"))}
+  if(v===500)return coin("#e3c878","#9a7b24",'<circle cx="36" cy="36" r="19" fill="#e8ebec" stroke="#9a7b24" stroke-width="1.6"/>'+T(36,42,"500",17,"#6b5510")+T(36,60,"五百円",9,"#6b5510")+'<circle cx="36" cy="14" r="2.4" fill="#9a7b24"/><circle cx="20" cy="22" r="2" fill="#9a7b24"/><circle cx="52" cy="22" r="2" fill="#9a7b24"/>');
+  if(v===100){let petals="";for(let k=0;k<5;k++){const a=k*72*Math.PI/180,px=36+13*Math.cos(a),py=30+13*Math.sin(a);petals+='<ellipse cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" rx="6" ry="8" fill="#f4c6d4" stroke="#c98aa0" stroke-width=".8" transform="rotate('+(k*72+90)+' '+px.toFixed(1)+' '+py.toFixed(1)+')"/>'}
+   return coin("#e8ebec","#8a949c",petals+T(36,34,"100",15,"#5c686f")+T(36,60,"百円",11,"#5c686f"))}
+  if(v===50)return coin("#e8ebec","#8a949c",'<circle cx="36" cy="36" r="8" fill="#fff8e6" stroke="#8a949c" stroke-width="2"/>'+T(36,22,"50",16,"#5c686f")+T(36,60,"五十円",10,"#5c686f")+'<path d="M15 48 Q20 36 15 24 M57 48 Q52 36 57 24" stroke="#8a949c" stroke-width="2" fill="none"/>');
+  if(v===10)return coin("#c47b4a","#7e4a22",'<path d="M18 26 L54 26 L50 32 L22 32Z" fill="#8a5326"/><rect x="24" y="32" width="4" height="16" fill="#8a5326"/><rect x="44" y="32" width="4" height="16" fill="#8a5326"/><rect x="20" y="48" width="32" height="3.5" fill="#8a5326"/>'+T(36,20,"10",15,"#5e3410")+T(36,63,"十円",11,"#5e3410"));
+  if(v===5)return coin("#d9b45b","#96762a",'<circle cx="36" cy="36" r="8" fill="#fff8e6" stroke="#96762a" stroke-width="2"/>'+T(36,22,"5",17,"#6b5510")+T(36,60,"五円",11,"#6b5510")+'<path d="M16 52 Q14 36 20 22 M56 52 Q58 36 52 22" stroke="#96762a" stroke-width="2" fill="none"/><circle cx="20" cy="20" r="2.4" fill="#96762a"/><circle cx="52" cy="20" r="2.4" fill="#96762a"/>');
+  return coin("#eef0f1","#939da4",'<path d="M36 54 L36 34" stroke="#7a9a6a" stroke-width="3" stroke-linecap="round"/><path d="M36 38 Q24 36 22 24 Q34 26 36 38Z" fill="#8fbf7a"/><path d="M36 34 Q48 32 50 20 Q38 22 36 34Z" fill="#a8d18f"/>'+T(36,20,"1",16,"#5c686f")+T(36,64,"一円",11,"#5c686f"));
+ }
+ if(v===1000){let kids="";const cols=["#ffd166","#ef476f","#06d6a0","#f78c6b"];
+  for(let k=0;k<4;k++){const x=30+k*15;kids+='<circle cx="'+x+'" cy="30" r="5.2" fill="#ffe0bd" stroke="#7a4a21" stroke-width=".7"/><path d="M'+(x-5)+' 48 Q'+x+' 34 '+(x+5)+' 48 Z" fill="'+cols[k]+'"/>'}
+  return bill("#3d7ac2","#1d4e89",'<polygon points="78,52 96,20 104,34 110,26 116,52" fill="#dceeff" opacity=".9"/><polygon points="90,30 96,20 101,30 96,27" fill="#fff"/>'+kids+T(16,18,"1000",13,"#fff")+T(104,62,"1000",11,"#eaf4ff")+T(58,63,"壹仟圓",10,"#eaf4ff"))}
+ if(v===500){const player='<circle cx="52" cy="20" r="6" fill="#ffe0bd" stroke="#6b3f22" stroke-width=".8"/><path d="M52 26 L46 40 L38 52 M52 26 L60 38 L68 50 M50 30 L66 18" stroke="#fff7ea" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M66 18 L84 8" stroke="#5b3418" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="22" r="4" fill="#fff" stroke="#c0392b" stroke-width="1.2"/><path d="M24 54 Q60 40 98 54" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none"/>';
+  return bill("#9a6a44","#5f3d22",player+T(16,18,"500",14,"#fff")+T(104,62,"500",11,"#fff1df")+T(30,63,"伍佰圓",10,"#fff1df"))}
+ if(v===100){const bust='<ellipse cx="34" cy="34" rx="17" ry="23" fill="#f6c9c9" stroke="rgba(255,255,255,.8)"/><circle cx="34" cy="27" r="8" fill="#e8b48f"/><path d="M25 24 Q34 15 43 24 L43 28 Q34 21 25 28Z" fill="#4a2c2c"/><path d="M20 55 Q34 40 48 55Z" fill="#5b2a2a"/><path d="M31 46 L34 53 L37 46" fill="#fff"/><rect x="66" y="30" width="38" height="22" fill="rgba(255,255,255,.35)"/><polygon points="63,30 85,18 107,30" fill="rgba(255,255,255,.55)"/>';
+  return bill("#c94f4f","#7e2424",bust+T(104,18,"100",14,"#fff")+T(104,62,"100",11,"#ffe9e9")+T(72,63,"壹佰圓",10,"#ffe9e9"))}
+ if(v===50)return coin("#f2c94c","#a87400",T(36,40,"50",24,"#7a5200")+T(36,56,"伍拾圓",10,"#7a5200")+'<path d="M14 50 Q20 34 15 20 M58 50 Q52 34 57 20" stroke="#a87400" stroke-width="2" fill="none"/>');
+ if(v===10)return coin("#dfe3e6","#8a949c",'<circle cx="36" cy="27" r="8" fill="#b9c1c7"/><path d="M24 46 Q36 34 48 46Z" fill="#9aa6ae"/>'+T(36,60,"拾圓",11,"#5c686f")+T(57,24,"10",12,"#5c686f"));
+ if(v===5)return coin("#e3e6e8","#8a949c",'<circle cx="36" cy="27" r="8" fill="#bcc4ca"/><path d="M24 46 Q36 34 48 46Z" fill="#9aa6ae"/>'+T(36,60,"伍圓",11,"#5c686f")+T(58,24,"5",13,"#5c686f"));
+ return coin("#e8ebec","#939da4",'<circle cx="36" cy="27" r="8" fill="#c2c9ce"/><path d="M24 46 Q36 34 48 46Z" fill="#a3aeb6"/>'+T(36,60,"壹圓",11,"#5c686f")+T(58,24,"1",13,"#5c686f"));
+}
+function wBreakHTML(n){const p=wBreak(n);
+ if(!p.length)return '<div class="wbreak wempty" role="img" aria-label="0'+wUnitWord()+'，還沒有錢">🪙 還沒有錢，慢慢存就會有了</div>';
+ return '<div class="wbreak" role="img" aria-label="組成：'+esc(wBreakText(n))+'">'+p.map(x=>{
+  const show=Math.min(x.c,20);let icons="";
+  for(let i=0;i<show;i++)icons+='<i class="wmoney '+x.kind+" d"+x.v+'" aria-hidden="true">'+wIconSVG(x.v,x.cur)+"</i>";
+  if(x.c>show)icons+='<span class="wblabel">…共'+x.c+x.unit+"</span>";
+  return '<div class="wbrow"><span class="wicons">'+icons+'</span><span class="wblabel">'+x.c+x.unit+x.v+wUnitWord()+"</span></div>"}).join("")+"</div>"}
 function wIsParent(){return user===0||user===1}
 async function wFetchRate(){ /* 背景抓當日匯率，失敗靜默用上次，不擋任何操作 */
  const urls=[["https://open.er-api.com/v6/latest/TWD",d=>d&&d.rates&&d.rates.JPY],
@@ -8073,23 +8162,26 @@ async function wSave(mutator,okTitle,okBody){
  finally{wBusy=false}
 }
 function wTx(w,type,amount,jar,note){w.tx.unshift({ts:Date.now(),d:today(),type,amount,jar,note:String(note||"").slice(0,60),by:uName()})}
-function wTxRows(w,limit){return w.tx.slice(0,limit).map(t=>'<div class="wtx"><span>'+esc((t.d||"").slice(5))+" "+esc(t.note||t.type)+'<br><small class="wnote">'+esc((WJARS[t.jar]||["",""])[1])+"</small></span><span class=\""+(t.amount>=0?"wplus":"wminus")+'">'+(t.amount>=0?"+":"−")+"NT$"+Math.abs(t.amount).toLocaleString()+"<br><small>"+wYen(Math.abs(t.amount))+"</small></span></div>").join("")||'<div class="wnote">還沒有紀錄。發第一次零用錢，就會出現在這裡。</div>'}
+function wTxRows(w,limit){return w.tx.slice(0,limit).map(t=>'<div class="wtx"><span>'+esc((t.d||"").slice(5))+" "+esc(t.note||t.type)+'<br><small class="wnote">'+esc((WJARS[t.jar]||["",""])[1])+"</small></span><span class=\""+(t.amount>=0?"wplus":"wminus")+'">'+(t.amount>=0?"+":"−")+wAmt(Math.abs(t.amount))+"<br><small>"+wAlt(Math.abs(t.amount))+"</small>"+(t.amount?'<small class="wbreakline">'+wBreakLine(Math.abs(t.amount))+"</small>":"")+"</span></div>").join("")||'<div class="wnote">還沒有紀錄。發第一次零用錢，就會出現在這裡。</div>'}
 function wWishRows(w,admin){return w.wishes.map(x=>{
  const can=wTotal(w)>=x.price,todayWish=x.d===today();
- const state=x.bought?"🎉 已買到":(todayWish?"🌙 先睡一覺，明天再決定":(can?"✅ 存夠了，可以和爸爸媽媽討論":"還差 "+wMoney(x.price-wTotal(w))));
+  const state=x.bought?"🎉 已買到":(todayWish?"🌙 先睡一覺，明天再決定":(can?"✅ 存夠了，可以和爸爸媽媽討論":"還差 "+wMoney(x.price-wTotal(w))+"<br>"+wBreakLine(x.price-wTotal(w))));
  return '<div class="wwish">'+(x.photo?'<img src="'+x.photo+'" alt="">':'<span class="ph">⭐</span>')
-  +'<div style="flex:1"><b>'+esc(x.name)+'</b><div>'+wMoney(x.price)+'</div><small class="wnote">'+state+"</small>"
+   +'<div style="flex:1"><b>'+esc(x.name)+'</b><div>'+wMoney(x.price)+'</div><small class="wbreakline">'+wBreakLine(x.price)+'</small><small class="wnote">'+state+"</small>"
   +(admin&&!x.bought?'<div class="wrow"><select data-wjar="'+x.id+'" aria-label="從哪個罐子扣"><option value="spend">🛍️ 花掉罐</option><option value="save">🏦 存起來罐</option><option value="share">💝 分享罐</option></select><button class="wbtn" data-wbuy="'+x.id+'">買了，扣款</button></div>':"")
   +(admin?'<div class="wrow"><button class="wbtn g" data-wedit="'+x.id+'">✏️ 改名稱/價格</button><button class="wbtn g" data-wdel="'+x.id+'">🗑️ 刪除願望</button></div>':"")
   +"</div></div>"}).join("")||'<div class="wnote">願望清單是空的。看到喜歡的東西，先拍照放進來，睡一覺再決定要不要買。</div>'}
 function walletUI(){const w=wData(),r=wRate(),tot=wTotal(w);
- const sub=$("dockwalletsub");if(sub)sub.textContent="有 NT$"+tot.toLocaleString()+"・"+wYen(tot);
- const pill=$("walletpillsub");if(pill)pill.textContent="有 NT$"+tot.toLocaleString()+"・"+wYen(tot)+"・點我打開";
- const jump=$("wadminjumpsub");if(jump)jump.textContent="餘額 NT$"+tot.toLocaleString()+"・"+wYen(tot)+"・發零用錢・買東西扣款";
+ const sub=$("dockwalletsub");if(sub)sub.textContent="有 "+wAmt(tot)+"・"+wAlt(tot);
+ const pill=$("walletpillsub");if(pill)pill.textContent="有 "+wAmt(tot)+"・"+wAlt(tot)+"・點我打開";
+ const jump=$("wadminjumpsub");if(jump)jump.textContent="餘額 "+wAmt(tot)+"・"+wAlt(tot)+"・發零用錢・買東西扣款";
+ const ct=$("wcurtwd"),cj=$("wcurjpy");
+ if(ct){ct.classList.toggle("on",!wIsJpy());ct.setAttribute("aria-pressed",String(!wIsJpy()))}
+ if(cj){cj.classList.toggle("on",wIsJpy());cj.setAttribute("aria-pressed",String(wIsJpy()))}
  const rateTxt=w.rateManual>0?("匯率：家長手動設定 1 台幣 ≈ "+r.rate+" 日圓")
   :("今日匯率 1 台幣 ≈ "+r.rate+" 日圓（"+(r.date||"預設")+"）");
  const ri=$("wrateinfo");if(ri)ri.textContent=rateTxt+"。日幣只是大概，買東西時再看店裡價格。";
- const sum=$("wadminsum");if(sum)sum.innerHTML="餘額 "+wMoney(tot)+"｜🏦存 NT$"+w.jars.save.toLocaleString()+"・🛍️花 NT$"+w.jars.spend.toLocaleString()+"・💝分享 NT$"+w.jars.share.toLocaleString();
+  const sum=$("wadminsum");if(sum)sum.innerHTML="餘額 "+wMoney(tot)+"｜🏦存 "+wAmt(w.jars.save)+"・🛍️花 "+wAmt(w.jars.spend)+"・💝分享 "+wAmt(w.jars.share)+'<small class="wbreakline">'+wBreakLine(tot)+"</small>";
  const wk=$("wweekly");if(wk&&document.activeElement!==wk)wk.value=w.weekly;
  const rm=$("wratemanual");if(rm&&document.activeElement!==rm)rm.value=w.rateManual>0?w.rateManual:"";
  const gn=$("wgoalname");if(gn&&document.activeElement!==gn)gn.value=w.goal.name;
@@ -8097,10 +8189,10 @@ function walletUI(){const w=wData(),r=wRate(),tot=wTotal(w);
  const aw=$("wadminwishes");if(aw){aw.innerHTML=wWishRows(w,true);wBindWishBtns(aw)}
  const at=$("wadmintx");if(at)at.innerHTML=wTxRows(w,10);
  const body=$("walletbody");if(body){const pct=w.goal.amount>0?Math.min(100,Math.round(w.jars.save/w.goal.amount*100)):0;
-  body.innerHTML='<div class="wbal"><div>宇樂現在有</div><b>NT$'+tot.toLocaleString()+'</b><div>'+wYen(tot)+'</div><small class="wnote">'+esc(rateTxt)+"</small></div>"
-  +'<div class="wjars">'+Object.keys(WJARS).map(k=>'<div class="wjar"><span class="e">'+WJARS[k][0]+"</span>"+WJARS[k][1]+"<b>NT$"+w.jars[k].toLocaleString()+"</b><small>"+wYen(w.jars[k])+"</small></div>").join("")+"</div>"
-  +'<div class="wgoal"><b>🎯 存錢目標：'+esc(w.goal.name)+"</b><div>要存 "+wMoney(w.goal.amount)+"，存起來罐已經有 NT$"+w.jars.save.toLocaleString()+"（"+wYen(w.jars.save)+"）</div>"
-  +'<div class="wbar"><i style="width:'+pct+'%"></i></div><small class="wnote">'+(w.jars.save>=w.goal.amount?"🎉 存夠了！可以和爸爸媽媽討論什麼時候買。":"還差 "+wMoney(w.goal.amount-w.jars.save)+"，慢慢存就好。")+"</small></div>"
+   body.innerHTML='<div class="wbal"><div>宇樂現在有</div><b>'+wAmt(tot)+'</b><div>'+wAlt(tot)+"</div>"+wBreakHTML(tot)+'<small class="wnote">'+esc(rateTxt)+"</small></div>"
+   +'<div class="wjars">'+Object.keys(WJARS).map(k=>'<div class="wjar"><span class="e">'+WJARS[k][0]+"</span>"+WJARS[k][1]+"<b>"+wAmt(w.jars[k])+"</b><small>"+wAlt(w.jars[k])+"</small>"+wBreakHTML(w.jars[k])+"</div>").join("")+"</div>"
+   +'<div class="wgoal"><b>🎯 存錢目標：'+esc(w.goal.name)+"</b><div>要存 "+wMoney(w.goal.amount)+"，存起來罐已經有 "+wMoney(w.jars.save)+"</div>"+'<small class="wbreakline">目標組成 '+wBreakLine(w.goal.amount)+"</small>"
+   +'<div class="wbar"><i style="width:'+pct+'%"></i></div><small class="wnote">'+(w.jars.save>=w.goal.amount?"🎉 存夠了！可以和爸爸媽媽討論什麼時候買。":"還差 "+wMoney(w.goal.amount-w.jars.save)+"，慢慢存就好。<br>"+wBreakLine(w.goal.amount-w.jars.save))+"</small></div>"
   +"<h3>⭐ 我的願望清單</h3>"+wWishRows(w,false)
   +"<h3>🧾 最近的錢包紀錄</h3>"+wTxRows(w,10)}
 }
@@ -8127,11 +8219,13 @@ function wBindWishBtns(root){if(!root)return;
 }
 function walletOpen(){walletUI();const ov=$("walletov");if(ov)ov.classList.add("on");
  try{v39FabUI()}catch(e){} wFetchRate();
- if(typeof speak==="function")speak("宇樂小錢包。你現在有 "+wTotal(wData())+" 元，慢慢存，喜歡的東西先放願望清單，睡一覺再決定。")}
+  if(typeof speak==="function")speak(wIsJpy()?("宇樂小錢包。你現在有約 "+wYenAmt(wTotal(wData()))+" 日圓，是"+wBreakText(wTotal(wData()))+"。台幣是 "+wTotal(wData())+" 元。慢慢存，喜歡的東西先放願望清單，睡一覺再決定。"):("宇樂小錢包。你現在有 "+wTotal(wData())+" 元，是"+wBreakText(wTotal(wData()))+"。慢慢存，喜歡的東西先放願望清單，睡一覺再決定。"))}
 function walletClose(){const ov=$("walletov");if(ov)ov.classList.remove("on");stopSpeak();try{v39FabUI()}catch(e){}}
 if($("walletx"))$("walletx").onclick=walletClose;
 if($("wopenadmin"))$("wopenadmin").onclick=walletOpen;
 if($("walletpill"))$("walletpill").onclick=walletOpen;
+if($("wcurtwd"))$("wcurtwd").onclick=()=>wSetCur("twd");
+if($("wcurjpy"))$("wcurjpy").onclick=()=>wSetCur("jpy");
 /* v96：直達管理頁小錢包區（家長才可操作，老師點了提示；不改錢包資料） */
 function wGoAdmin(){if(!wIsParent()){pop("👨‍👩‍👦","爸爸媽媽操作","小錢包的發錢和扣款，請爸爸媽媽登入後操作。宇樂可以看餘額和願望清單。");return}
  walletClose();setTab(5);
@@ -8140,7 +8234,9 @@ function wGoAdmin(){if(!wIsParent()){pop("👨‍👩‍👦","爸爸媽媽操�
   setTimeout(()=>c.classList.remove("wflash"),2200)},90)}
 if($("wparentbtn"))$("wparentbtn").onclick=wGoAdmin;
 if($("wadminjump"))$("wadminjump").onclick=wGoAdmin;
-if($("wsay"))$("wsay").onclick=()=>{const w=wData();speak("宇樂現在有 "+wTotal(w)+" 元，約 "+Math.round(wTotal(w)*wRate().rate)+" 日圓。存錢目標是"+w.goal.name+"，要存 "+w.goal.amount+" 元，已經存了 "+w.jars.save+" 元。",true)};
+if($("wsay"))$("wsay").onclick=()=>{const w=wData();
+ if(wIsJpy())speak("宇樂現在有約 "+wYenAmt(wTotal(w))+" 日圓，是"+wBreakText(wTotal(w))+"，台幣是 "+wTotal(w)+" 元。存起來罐有約 "+wYenAmt(w.jars.save)+" 日圓，是"+wBreakText(w.jars.save)+"。存錢目標是"+w.goal.name+"，要存約 "+wYenAmt(w.goal.amount)+" 日圓，是"+wBreakText(w.goal.amount)+"。",true);
+ else speak("宇樂現在有 "+wTotal(w)+" 元，是"+wBreakText(wTotal(w))+"，約 "+wYenAmt(wTotal(w))+" 日圓。存起來罐有 "+w.jars.save+" 元，是"+wBreakText(w.jars.save)+"。存錢目標是"+w.goal.name+"，要存 "+w.goal.amount+" 元，是"+wBreakText(w.goal.amount)+"。",true)};
 if($("wallow"))$("wallow").onclick=async()=>{const w=wData(),amt=w.weekly;
  const save=Math.round(amt*0.6),share=Math.round(amt*0.1),spend=amt-save-share;
  if(w.lastAllowance&&((Date.parse(today())-Date.parse(w.lastAllowance))/864e5)<6
@@ -8192,7 +8288,7 @@ if($("wwishbtn"))$("wwishbtn").onclick=async()=>{const name=$("wwishname").value
 try{walletUI()}catch(e){}
 
 /* v90: 橋接給附加 script（module 內函式外面拿不到；附加 script 先跑、點擊時才取用） */
-window.__yule={txn,change,today,esc,pop,speak,stopSpeak,beep,chime,v42NeedLogin,v67Live,vcStarsAdd,vcStarsGet,vcPlayScene,vcSay,vcCardUI,vcHome,walletOpen,walletClose,walletUI,get S(){return S}};
+window.__yule={txn,change,today,esc,pop,speak,stopSpeak,beep,chime,v42NeedLogin,v67Live,vcStarsAdd,vcStarsGet,vcPlayScene,vcSay,vcCardUI,vcHome,walletOpen,walletClose,walletUI,wSetCur,get S(){return S}};
 cfg();render();setTimeout(resize,120);
 </script>
 <script>
